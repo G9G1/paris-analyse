@@ -1,26 +1,142 @@
 {
- "jours": [],
+ "jours": [
+  "2026-12-19"
+ ],
  "total": {
-  "n": 0,
-  "gagnes": 0,
-  "taux": null,
-  "attendu": null,
-  "roi": null
+  "n": 9,
+  "gagnes": 8,
+  "taux": 0.8888888888888888,
+  "attendu": 0.7017,
+  "roi": 0.36344444444444446
  },
  "categories": {
-  "etiquette": {},
-  "marche": {},
-  "type": {},
-  "competition": {}
+  "etiquette": {
+   "SOLIDE": {
+    "n": 6,
+    "gagnes": 6,
+    "taux": 1.0,
+    "attendu": 0.7681333333333334,
+    "roi": 0.3228333333333333
+   },
+   "VALUE": {
+    "n": 5,
+    "gagnes": 4,
+    "taux": 0.8,
+    "attendu": 0.65486,
+    "roi": 0.4234
+   }
+  },
+  "marche": {
+   "Buts (plus/moins)": {
+    "n": 4,
+    "gagnes": 4,
+    "taux": 1.0,
+    "attendu": 0.698725,
+    "roi": 0.49924999999999997
+   },
+   "Double chance": {
+    "n": 4,
+    "gagnes": 4,
+    "taux": 1.0,
+    "attendu": 0.73065,
+    "roi": 0.5685
+   },
+   "Victoire sèche": {
+    "n": 1,
+    "gagnes": 0,
+    "taux": 0.0,
+    "attendu": 0.5978,
+    "roi": -1.0
+   }
+  },
+  "type": {
+   "championnat": {
+    "n": 6,
+    "gagnes": 5,
+    "taux": 0.8333333333333334,
+    "attendu": 0.7173833333333333,
+    "roi": 0.1761666666666666
+   },
+   "coupe": {
+    "n": 3,
+    "gagnes": 3,
+    "taux": 1.0,
+    "attendu": 0.6703333333333333,
+    "roi": 0.738
+   }
+  },
+  "competition": {
+   "Coupe de France": {
+    "n": 1,
+    "gagnes": 1,
+    "taux": 1.0,
+    "attendu": 0.7828,
+    "roi": 0.32699999999999996
+   },
+   "Coupe du Roi": {
+    "n": 2,
+    "gagnes": 2,
+    "taux": 1.0,
+    "attendu": 0.6141,
+    "roi": 0.9435
+   },
+   "LaLiga": {
+    "n": 1,
+    "gagnes": 1,
+    "taux": 1.0,
+    "attendu": 0.742,
+    "roi": 0.5529999999999999
+   },
+   "Ligue 1": {
+    "n": 2,
+    "gagnes": 2,
+    "taux": 1.0,
+    "attendu": 0.71915,
+    "roi": 0.4684999999999999
+   },
+   "Serie A": {
+    "n": 3,
+    "gagnes": 2,
+    "taux": 0.6666666666666666,
+    "attendu": 0.7080000000000001,
+    "roi": -0.14433333333333334
+   }
+  }
  },
- "combines": {},
+ "combines": {
+  "Combiné sécurité": {
+   "n": 1,
+   "gagnes": 1,
+   "attendu": 0.3343,
+   "mise": 5.0,
+   "retour": 15.98,
+   "taux": 1.0,
+   "net": 10.98
+  },
+  "Combiné équilibré": {
+   "n": 1,
+   "gagnes": 0,
+   "attendu": 0.2141,
+   "mise": 5.0,
+   "retour": 0.0,
+   "taux": 0.0,
+   "net": -5.0
+  }
+ },
  "euros": {
-  "mise": 0,
-  "retour": 0,
-  "net": 0,
-  "seances": 0,
-  "evolution": []
+  "mise": 10.0,
+  "retour": 15.98,
+  "net": 5.98,
+  "seances": 1,
+  "evolution": [
+   {
+    "date": "2026-12-19",
+    "mise": 10.0,
+    "retour": 15.98,
+    "cumul": 5.98
+   }
+  ]
  },
  "corrections": [],
- "resume": null
+ "resume": "8/9 paris gagnés (89 %, prévu 70 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)"
 }
