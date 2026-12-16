@@ -54,9 +54,9 @@ pondérés par leur priorité) à celui des jours restants de la semaine (1 requ
 - sinon on attend (« Samedi sera plus intéressant… ») ; une semaine sans rien de fiable = 0 € joué ;
 - **une semaine sans jouer → la semaine suivante, 2 séances possibles** (2 × 20 €), par exemple un
   soir de Ligue des champions / Ligue Europa puis le week-end.
-- **trêve** (`semaine.treves` dans config.yaml, ex. les fêtes) : le budget des semaines où tu ne
-  joueras pas est avancé sur la semaine juste avant (jusqu'à 3 séances), et aucune séance n'est
-  proposée pendant la trêve.
+- **semaine suivante vide** (fêtes, trêve) : à partir du jeudi, l'outil lit le programme réel de la
+  semaine d'après (7 requêtes). S'il y a moins de 5 matchs suivis (`semaine.semaine_vide_matchs`), son
+  budget est avancé : 2 séances possibles cette semaine, et pas de report en plus après la trêve.
 
 Les séances décidées sont notées dans `history/semaine.json`. **Tu n'as finalement pas joué ?** Sur la
 page, clique « 🙅 Je n'ai pas joué cette semaine » : GitHub s'ouvre avec la note déjà remplie

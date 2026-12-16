@@ -80,7 +80,7 @@ def test_programme_cache_et_quota(cfg):
     mettre_a_jour_programme(Client(), cfg, e, MERCREDI)
     assert Client.appels == 4 and set(e["programme"]) == {"2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"}
     mettre_a_jour_programme(Client(), cfg, e, date(2026, 12, 17))  # cache de 2 jours : aucune requête
-    assert Client.appels == 4
+    assert Client.appels == 4 + 7  # le jeudi 17, on lit aussi la semaine suivante (7 jours)
 
 
 def test_semaine_marquee_pas_jouee(tmp_path):
@@ -99,11 +99,34 @@ def test_semaine_marquee_pas_jouee(tmp_path):
     assert d["semaine_pas_jouee"] and d["lundi"] == "2026-12-14"
 
 
-def test_treve_des_fetes_avance_le_budget():
-    cfg = {"semaine": {"max_seances_semaine": 3, "treves": [{"debut": "2026-12-21", "fin": "2027-01-03"}]}}
-    e = etat({"2026-12-19": prog(30), "2026-12-20": prog(30)}, seances=[{"date": "2026-12-09", "mise": 20}])
+def test_semaine_suivante_vide_avance_le_budget():
+    # Fêtes : la semaine du 21/12 n'a presque pas de matchs dans le programme réel.
+    vide = {f"2026-12-{j}": prog(0) for j in range(21, 28)}
+    vide["2026-12-26"] = prog(2)
+    e = etat({"2026-12-19": prog(30), "2026-12-20": prog(30), **vide}, seances=[{"date": "2026-12-09", "mise": 20}])
     jeudi = date(2026, 12, 17)
-    d = decider(e, cfg, jeudi, prog(18), COMBIS)
-    assert d["seances_prevues"] == 3 and d["jouer"]  # 2 semaines de trêve avancées sur celle-ci
-    d = decider(etat(seances=[{"date": "2026-12-09", "mise": 20}]), cfg, date(2026, 12, 26), prog(30), COMBIS)
-    assert not d["jouer"] and "Trêve" in d["raison"]
+    d = decider(e, {}, jeudi, prog(28), COMBIS)
+    assert d["seances_prevues"] == 2 and d["jouer"] and "avancé" in d["raison"]
+    # La semaine d'après la trêve ne reçoit pas en plus un report pour « semaine sans jeu ».
+    d = decider(e, {}, date(2027, 1, 2), prog(30), COMBIS)
+    assert d["seances_prevues"] == 1
+
+
+def test_semaine_suivante_inconnue_ou_chargee():
+    e = etat({"2026-12-19": prog(30)}, seances=[{"date": "2026-12-09", "mise": 20}])
+    assert decider(e, {}, date(2026, 12, 17), prog(18), COMBIS)["seances_prevues"] == 1
+    e["programme"].update({f"2026-12-{j}": prog(4) for j in range(21, 28)})
+    assert decider(e, {}, date(2026, 12, 17), prog(18), COMBIS)["seances_prevues"] == 1
+
+
+def test_programme_semaine_suivante_des_jeudi(cfg):
+    class Client:
+        appels = 0
+
+        def get(self, endpoint, **p):
+            Client.appels += 1
+            return {"response": []}
+
+    e = etat()
+    mettre_a_jour_programme(Client(), cfg, e, date(2026, 12, 17))
+    assert Client.appels == 3 + 7 and "2026-12-27" in e["programme"]

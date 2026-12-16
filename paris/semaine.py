@@ -80,7 +80,13 @@ def jours_restants(aujourdhui: date) -> list[date]:
 def mettre_a_jour_programme(client, cfg: dict, etat: dict, aujourdhui: date) -> None:
     """Récupère le programme des jours restants de la semaine (cache de 2 jours)."""
     sc = cfg.get("semaine") or {}
-    for j in jours_restants(aujourdhui)[: sc.get("regarder_jours", 6)]:
+    jours = jours_restants(aujourdhui)[: sc.get("regarder_jours", 6)]
+    if aujourdhui.weekday() >= 3:
+        # À partir du jeudi : programme de la semaine prochaine (7 requêtes, gardé en mémoire)
+        # pour savoir si elle est vide (fêtes…) et avancer son budget sur celle-ci.
+        lundi_suiv = _lundi(aujourdhui) + timedelta(days=7)
+        jours += [lundi_suiv + timedelta(days=i) for i in range(7)]
+    for j in jours:
         cle = j.isoformat()
         deja = etat["programme"].get(cle)
         if deja and (aujourdhui - date.fromisoformat(deja["recupere_le"])).days < 2:
@@ -101,19 +107,15 @@ def _lundi(d: date) -> date:
     return d - timedelta(days=d.weekday())
 
 
-def semaines_de_treve_suivantes(lundi: date, treves: list[dict]) -> int:
-    """Nombre de semaines de trêve qui suivent immédiatement la semaine de `lundi`.
-
-    Une semaine compte si elle est entièrement comprise dans une trêve (config semaine.treves).
-    """
-    def en_treve(l: date) -> bool:
-        return any(date.fromisoformat(str(t["debut"])) <= l and l + timedelta(days=6) <= date.fromisoformat(str(t["fin"]))
-                   for t in treves)
-    n, l = 0, lundi + timedelta(days=7)
-    while en_treve(l) and n < 8:
-        n, l = n + 1, l + timedelta(days=7)
-    return n
-
+def semaine_suivante_vide(etat: dict, cfg: dict, lundi: date) -> bool:
+    """La semaine d'après (lue dans le vrai programme) n'a quasiment pas de matchs suivis
+    (fêtes, trêve internationale…) : son budget est avancé sur cette semaine.
+    Faux tant que ses 7 jours ne sont pas tous connus."""
+    seuil = (cfg.get("semaine") or {}).get("semaine_vide_matchs", 5)
+    jours = [(lundi + timedelta(days=7 + i)).isoformat() for i in range(7)]
+    if not all(j in etat["programme"] for j in jours):
+        return False
+    return sum(etat["programme"][j]["nb_matchs"] for j in jours) < seuil
 
 def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: dict) -> dict:
     """Faut-il jouer aujourd'hui ? Retourne la décision, sa raison et le programme de la semaine."""
@@ -128,9 +130,14 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
     # Report d'une semaine sans jeu (seulement si l'outil tournait déjà la semaine dernière).
     lundi_prec = lundi - timedelta(days=7)
     semaine_prec = [s for s in seances if lundi_prec.isoformat() <= s["date"] < lundi.isoformat()]
-    report = bool(etat.get("debut") and etat["debut"] <= lundi_prec.isoformat() and not semaine_prec)
-    # Trêve à venir (fêtes…) : le budget des semaines où tu ne joueras pas est avancé sur celle-ci.
-    avance = semaines_de_treve_suivantes(lundi, sc.get("treves") or [])
+    # (pas de report si la semaine dernière était vide : son budget a déjà été avancé)
+    vides = etat.setdefault("semaines_vides", [])
+    report = bool(etat.get("debut") and etat["debut"] <= lundi_prec.isoformat() and not semaine_prec
+                  and lundi_prec.isoformat() not in vides)
+    # Semaine prochaine sans matchs (vu dans le programme réel) : on avance son budget ici.
+    avance = semaine_suivante_vide(etat, cfg, lundi)
+    if avance and (lundi + timedelta(days=7)).isoformat() not in vides:
+        vides.append((lundi + timedelta(days=7)).isoformat())
     prevues = min(1 + report + avance, sc.get("max_seances_semaine", 2))
     restantes = prevues - len(jouees)
 
@@ -148,9 +155,6 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
                 "seances_jouees": len(jouees), "seance_numero": len(jouees) + 1 if jouer else None,
                 "nb_combines": nb_combines, "programme": programme}
 
-    if semaines_de_treve_suivantes(lundi - timedelta(days=7), sc.get("treves") or []):
-        # Cette semaine est elle-même en trêve : son budget a été avancé sur la semaine d'avant.
-        return res(False, "Trêve (fêtes) : pas de séance cette semaine, le budget a été joué avant.")
     if deja_aujourdhui:
         return res(True, "Séance du jour déjà décidée ce matin.")
     if restantes <= 0:
@@ -168,7 +172,9 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
            if not futurs or not meilleurs else
            f"Bonne journée ({prog_jour['nb_matchs']} matchs suivis) et il te reste {restantes} séances cette semaine.")
     if prevues > 1:
-        txt += f" Séance {len(jouees) + 1}/{prevues} de la semaine (la semaine dernière, tu n'as pas joué)."
+        txt += (f" Séance {len(jouees) + 1}/{prevues} de la semaine ("
+                + ("presque pas de matchs la semaine prochaine, son budget est avancé" if avance
+                   else "la semaine dernière, tu n'as pas joué") + ").")
     return res(True, txt)
 
 
