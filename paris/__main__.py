@@ -29,6 +29,7 @@ from .collecte import collecter, nouvelles_donnees
 from .exemples import SessionExemple
 from .memoire import Memoire
 from .rapport import ecrire
+from .site import ecrire_site
 from .suivi import charger_bilan, suivre
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -115,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         dossier_rapports = RACINE / "reports" / "exemple"
         dossier_donnees = RACINE / "data" / "exemple"
         dossier_history = RACINE / "history" / "exemple"
+        dossier_site = RACINE / "site" / "exemple"
     else:
         session = None
         maintenant = (datetime.fromisoformat(args.maintenant).replace(tzinfo=PARIS)
@@ -124,14 +126,18 @@ def main(argv: list[str] | None = None) -> int:
         dossier_rapports = RACINE / "reports"
         dossier_donnees = RACINE / "data"
         dossier_history = RACINE / "history"
+        dossier_site = RACINE / "site"
         if args.sans_collecte:
             chemin = dossier_donnees / f"{date}.json"
             if not chemin.exists():
                 print(f"ERREUR : {chemin} introuvable.")
                 return 1
             donnees = json.loads(chemin.read_text(encoding="utf-8"))
-            md, _ = ecrire(analyser(donnees, cfg, maintenant, charger_bilan(dossier_history)), cfg, dossier_rapports)
-            print(f"Rapport régénéré sans requête : {md.relative_to(RACINE)}")
+            bilan = charger_bilan(dossier_history)
+            rapport = analyser(donnees, cfg, maintenant, bilan)
+            md, _ = ecrire(rapport, cfg, dossier_rapports)
+            page = ecrire_site(rapport, cfg, bilan, dossier_site)
+            print(f"Rapport régénéré sans requête : {md.relative_to(RACINE)} et {page.relative_to(RACINE)}")
             return 0
         if not cle:
             print("ERREUR : la variable d'environnement API_FOOTBALL_KEY est vide. "
@@ -184,9 +190,12 @@ def main(argv: list[str] | None = None) -> int:
     dossier_donnees.mkdir(parents=True, exist_ok=True)
     chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
 
-    rapport = analyser(donnees, cfg, maintenant, charger_bilan(dossier_history))
+    bilan = charger_bilan(dossier_history)
+    rapport = analyser(donnees, cfg, maintenant, bilan)
     md, js = ecrire(rapport, cfg, dossier_rapports)
-    print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)}")
+    ecrire_site(rapport, cfg, bilan, dossier_site)
+    print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)} ; "
+          f"page web : {(dossier_site / 'index.html').relative_to(RACINE)}")
     print(f"{client.appels} requêtes utilisées, reste aujourd'hui : {client.restant_jour}")
     for a in donnees["alertes"]:
         print(f"ALERTE : {a}")

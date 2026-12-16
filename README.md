@@ -154,6 +154,24 @@ Repères :
 
 Le `.json` contient les mêmes informations, structurées (c'est lui que Claude lit).
 
+### La page web (`site/index.html`)
+À chaque passage, le script génère une petite page web autonome (un seul fichier, aucune connexion
+nécessaire) : `site/index.html` (dernier jour) et `site/AAAA-MM-JJ.html` (chaque jour).
+On l'ouvre d'un double-clic après `git pull`. Onglets :
+- **🎯 Ce soir** : ce qu'il faut jouer au total (4 × 5 €) et le gain maximum ;
+- **🛡️ Sécurité, 🔁 Système, 🚀 Audacieux, 🎰 Gros coup** : les paris exacts à saisir sur Betclic, avec
+  une case à cocher pour chaque pari saisi, la mise, le gain si ça passe et la chance de passer ;
+- **📋 Matchs** : les matchs jouables (division, favori, avertissements, meilleurs paris) ;
+- **📈 Bilan** : argent misé, récupéré, bilan, réussite par type de pari.
+
+```powershell
+git pull
+start site\index.html
+```
+
+Le dépôt étant privé, GitHub Pages n'est pas disponible avec un compte gratuit (il faut GitHub Pro,
+ou rendre le dépôt public, ce qui exposerait les rapports à tout le monde).
+
 ## 5. Réglages (`config.yaml`)
 
 Tout est modifiable sans toucher au code :
@@ -204,5 +222,6 @@ tests/            tests pytest
 reports/          rapports quotidiens (.md + .json)
 data/             données brutes du jour (réutilisées par les passages du soir)
 history/          résultats des paris conseillés, bilan, mémoire des équipes et des compos
+site/             page web locale (index.html = dernier jour)
 config.yaml       réglages
 ```

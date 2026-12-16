@@ -1,26 +1,58 @@
 {
  "date": "2026-12-19",
- "genere_le": "2026-12-19T18:00+01:00",
+ "genere_le": "2026-12-19T08:30+01:00",
  "passages": [
   {
    "mode": "matin",
    "heure": "2026-12-19T08:30+01:00",
    "appels": 25,
    "restant_jour": 75
-  },
-  {
-   "mode": "soir",
-   "heure": "2026-12-19T18:00+01:00",
-   "appels": 11,
-   "restant_jour": 89
   }
  ],
  "alertes": [],
  "corrections": [],
- "bilan_resume": null,
+ "bilan_resume": "8/10 paris gagnés (80 %, prévu 68 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)",
  "nb_matchs": 11,
- "nb_jouables": 5,
+ "nb_jouables": 10,
  "top_solides": [
+  {
+   "code": "1",
+   "famille": "Victoire sèche",
+   "libelle": "Victoire Bayern München (t. rég)",
+   "proba": 0.8331,
+   "cote": 1.183,
+   "proba_cote": 0.7922,
+   "ecart": 0.0409,
+   "esperance": -0.0144,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500003,
+   "match": "Bayern München - FSV Mainz 05",
+   "heure": "15:30",
+   "competition": "Bundesliga",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
+   "code": "12",
+   "famille": "Double chance",
+   "libelle": "Arsenal ou Everton (t. rég)",
+   "proba": 0.83,
+   "cote": 1.18,
+   "proba_cote": 0.7939,
+   "ecart": 0.0362,
+   "esperance": -0.0206,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500001,
+   "match": "Arsenal - Everton",
+   "heure": "13:30",
+   "competition": "Premier League",
+   "type": "championnat",
+   "risque_surprise": false
+  },
   {
    "code": "1N",
    "famille": "Double chance",
@@ -44,6 +76,26 @@
   {
    "code": "1N",
    "famille": "Double chance",
+   "libelle": "Lens ou nul (t. rég)",
+   "proba": 0.8248,
+   "cote": 1.263,
+   "proba_cote": 0.7426,
+   "ecart": 0.0822,
+   "esperance": 0.0417,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500005,
+   "match": "Lens - Nantes",
+   "heure": "17:00",
+   "competition": "Ligue 1",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
+   "code": "1N",
+   "famille": "Double chance",
    "libelle": "Paris Saint Germain ou nul (t. rég)",
    "proba": 0.8218,
    "cote": 1.16,
@@ -57,6 +109,45 @@
    "match": "Paris Saint Germain - Lyon",
    "heure": "21:00",
    "competition": "Ligue 1",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
+   "code": "1N",
+   "famille": "Double chance",
+   "libelle": "Saint Etienne ou nul (t. rég)",
+   "proba": 0.8058,
+   "cote": 1.287,
+   "proba_cote": 0.7473,
+   "ecart": 0.0585,
+   "esperance": 0.0371,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500002,
+   "match": "Saint Etienne - Red Star FC 93",
+   "heure": "15:00",
+   "competition": "Ligue 2",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
+   "code": "12",
+   "famille": "Double chance",
+   "libelle": "Al-Nassr ou Al-Fayha (t. rég)",
+   "proba": 0.8023,
+   "cote": 1.173,
+   "proba_cote": 0.8062,
+   "ecart": -0.0039,
+   "esperance": -0.0589,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500004,
+   "match": "Al-Nassr - Al-Fayha",
+   "heure": "16:00",
+   "competition": "Saudi Pro League",
    "type": "championnat",
    "risque_surprise": false
   },
@@ -161,6 +252,45 @@
    "risque_surprise": false
   },
   {
+   "code": "1",
+   "famille": "Victoire sèche",
+   "libelle": "Victoire Arsenal (t. rég)",
+   "proba": 0.7467,
+   "cote": 1.433,
+   "proba_cote": 0.6511,
+   "ecart": 0.0956,
+   "esperance": 0.07,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500001,
+   "match": "Arsenal - Everton",
+   "heure": "13:30",
+   "competition": "Premier League",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
+   "code": "1",
+   "famille": "Victoire sèche",
+   "libelle": "Victoire Lens (t. rég)",
+   "proba": 0.5665,
+   "cote": 1.96,
+   "proba_cote": 0.4824,
+   "ecart": 0.0841,
+   "esperance": 0.1104,
+   "etiquettes": [
+    "VALUE"
+   ],
+   "match_id": 1500005,
+   "match": "Lens - Nantes",
+   "heure": "17:00",
+   "competition": "Ligue 1",
+   "type": "championnat",
+   "risque_surprise": false
+  },
+  {
    "code": "-3.5",
    "famille": "Buts (plus/moins)",
    "libelle": "Moins de 3,5 buts (t. rég)",
@@ -197,11 +327,70 @@
    "competition": "Serie A",
    "type": "championnat",
    "risque_surprise": false
+  },
+  {
+   "code": "1",
+   "famille": "Victoire sèche",
+   "libelle": "Victoire Saint Etienne (t. rég)",
+   "proba": 0.5517,
+   "cote": 1.927,
+   "proba_cote": 0.4905,
+   "ecart": 0.0612,
+   "esperance": 0.063,
+   "etiquettes": [
+    "VALUE"
+   ],
+   "match_id": 1500002,
+   "match": "Saint Etienne - Red Star FC 93",
+   "heure": "15:00",
+   "competition": "Ligue 2",
+   "type": "championnat",
+   "risque_surprise": false
   }
  ],
  "combines": {
   "securite": {
    "selections": [
+    {
+     "code": "1N",
+     "famille": "Double chance",
+     "libelle": "Saint Etienne ou nul (t. rég)",
+     "proba": 0.8058,
+     "cote": 1.287,
+     "proba_cote": 0.7473,
+     "ecart": 0.0585,
+     "esperance": 0.0371,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500002,
+     "match": "Saint Etienne - Red Star FC 93",
+     "heure": "15:00",
+     "competition": "Ligue 2",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "1N",
+     "famille": "Double chance",
+     "libelle": "Lens ou nul (t. rég)",
+     "proba": 0.8248,
+     "cote": 1.263,
+     "proba_cote": 0.7426,
+     "ecart": 0.0822,
+     "esperance": 0.0417,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500005,
+     "match": "Lens - Nantes",
+     "heure": "17:00",
+     "competition": "Ligue 1",
+     "type": "championnat",
+     "risque_surprise": false
+    },
     {
      "code": "-3.5",
      "famille": "Buts (plus/moins)",
@@ -223,16 +412,17 @@
      "risque_surprise": false
     },
     {
-     "code": "-3.5",
-     "famille": "Buts (plus/moins)",
-     "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7004,
-     "cote": 1.337,
-     "proba_cote": 0.6915,
-     "ecart": 0.0089,
-     "esperance": -0.0635,
+     "code": "1N",
+     "famille": "Double chance",
+     "libelle": "Inter ou nul (t. rég)",
+     "proba": 0.8258,
+     "cote": 1.23,
+     "proba_cote": 0.7507,
+     "ecart": 0.075,
+     "esperance": 0.0157,
      "etiquettes": [
-      "SOLIDE"
+      "SOLIDE",
+      "VALUE"
      ],
      "match_id": 1500007,
      "match": "Inter - Lazio",
@@ -240,25 +430,175 @@
      "competition": "Serie A",
      "type": "championnat",
      "risque_surprise": false
+    }
+   ],
+   "cote_totale": 3.1,
+   "proba": 0.4072,
+   "esperance": 0.2645,
+   "comparaison": {
+    "nb_matchs": 10,
+    "proba": 0.1058,
+    "cote": 16.9
+   },
+   "mise": 5.0,
+   "gain_potentiel": 15.5,
+   "esperance_euros": 1.32
+  },
+  "systeme": {
+   "format": "3/4",
+   "k": 3,
+   "selections": [
+    {
+     "code": "1",
+     "famille": "Victoire sèche",
+     "libelle": "Victoire Arsenal (t. rég)",
+     "proba": 0.7467,
+     "cote": 1.433,
+     "proba_cote": 0.6511,
+     "ecart": 0.0956,
+     "esperance": 0.07,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500001,
+     "match": "Arsenal - Everton",
+     "heure": "13:30",
+     "competition": "Premier League",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "BTTS_non",
+     "famille": "Les 2 équipes marquent",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.5734,
+     "cote": 1.897,
+     "proba_cote": 0.5073,
+     "ecart": 0.0661,
+     "esperance": 0.0877,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500005,
+     "match": "Lens - Nantes",
+     "heure": "17:00",
+     "competition": "Ligue 1",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "-3.5",
+     "famille": "Buts (plus/moins)",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.742,
+     "cote": 1.553,
+     "proba_cote": 0.6218,
+     "ecart": 0.1203,
+     "esperance": 0.1524,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500006,
+     "match": "Real Madrid - Getafe",
+     "heure": "18:30",
+     "competition": "LaLiga",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "1",
+     "famille": "Victoire sèche",
+     "libelle": "Victoire Inter (t. rég)",
+     "proba": 0.5978,
+     "cote": 1.797,
+     "proba_cote": 0.5164,
+     "ecart": 0.0814,
+     "esperance": 0.0743,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500007,
+     "match": "Inter - Lazio",
+     "heure": "20:45",
+     "competition": "Serie A",
+     "type": "championnat",
+     "risque_surprise": false
+    }
+   ],
+   "nb_combinaisons": 4,
+   "mise_unitaire": 1.25,
+   "mise_totale": 5.0,
+   "gain_tout_passe": 23.0,
+   "gain_un_rate_min": 5.0,
+   "proba_au_moins_k": 0.5894,
+   "proba_tout": 0.1899,
+   "esperance": 0.3156,
+   "mise": 5.0,
+   "gain_potentiel": 23.0,
+   "esperance_euros": 1.58
+  },
+  "audacieux": {
+   "selections": [
+    {
+     "code": "1",
+     "famille": "Victoire sèche",
+     "libelle": "Victoire Arsenal (t. rég)",
+     "proba": 0.7467,
+     "cote": 1.433,
+     "proba_cote": 0.6511,
+     "ecart": 0.0956,
+     "esperance": 0.07,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500001,
+     "match": "Arsenal - Everton",
+     "heure": "13:30",
+     "competition": "Premier League",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "1",
+     "famille": "Victoire sèche",
+     "libelle": "Victoire Saint Etienne (t. rég)",
+     "proba": 0.5517,
+     "cote": 1.927,
+     "proba_cote": 0.4905,
+     "ecart": 0.0612,
+     "esperance": 0.063,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500002,
+     "match": "Saint Etienne - Red Star FC 93",
+     "heure": "15:00",
+     "competition": "Ligue 2",
+     "type": "championnat",
+     "risque_surprise": false
     },
     {
      "code": "1N",
      "famille": "Double chance",
-     "libelle": "Paris Saint Germain ou nul (t. rég)",
-     "proba": 0.8218,
-     "cote": 1.16,
-     "proba_cote": 0.8095,
-     "ecart": 0.0124,
-     "esperance": -0.0467,
+     "libelle": "Ourense CF ou nul (t. rég)",
+     "proba": 0.4922,
+     "cote": 2.557,
+     "proba_cote": 0.3676,
+     "ecart": 0.1246,
+     "esperance": 0.2585,
      "etiquettes": [
-      "SOLIDE"
+      "VALUE"
      ],
-     "match_id": 1500008,
-     "match": "Paris Saint Germain - Lyon",
-     "heure": "21:00",
-     "competition": "Ligue 1",
-     "type": "championnat",
-     "risque_surprise": false
+     "proba_prudente": 0.4922,
+     "match_id": 1500012,
+     "match": "Ourense CF - Atletico Madrid",
+     "heure": "19:00",
+     "competition": "Coupe du Roi",
+     "type": "coupe",
+     "risque_surprise": true
     },
     {
      "code": "1N",
@@ -278,23 +618,101 @@
      "competition": "Coupe de France",
      "type": "coupe",
      "risque_surprise": false
+    },
+    {
+     "code": "BTTS_non",
+     "famille": "Les 2 équipes marquent",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4425,
+     "cote": 2.55,
+     "proba_cote": 0.3699,
+     "ecart": 0.0726,
+     "esperance": 0.1285,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500008,
+     "match": "Paris Saint Germain - Lyon",
+     "heure": "21:00",
+     "competition": "Ligue 1",
+     "type": "championnat",
+     "risque_surprise": false
     }
    ],
-   "cote_totale": 3.2,
-   "proba": 0.3343,
-   "esperance": 0.0686,
+   "cote_totale": 23.89,
+   "proba": 0.0702,
+   "esperance": 0.6781,
    "comparaison": {
     "nb_matchs": 10,
-    "proba": 0.0646,
-    "cote": 18.3
+    "proba": 0.0049,
+    "cote": 570.7
    },
    "mise": 5.0,
-   "gain_potentiel": 16.0,
-   "esperance_euros": 0.34
+   "gain_potentiel": 119.45,
+   "esperance_euros": 3.39
   },
-  "systeme": null,
-  "audacieux": {
+  "gros_coup": {
    "selections": [
+    {
+     "code": "1",
+     "famille": "Victoire sèche",
+     "libelle": "Victoire Arsenal (t. rég)",
+     "proba": 0.7467,
+     "cote": 1.433,
+     "proba_cote": 0.6511,
+     "ecart": 0.0956,
+     "esperance": 0.07,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500001,
+     "match": "Arsenal - Everton",
+     "heure": "13:30",
+     "competition": "Premier League",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "1N",
+     "famille": "Double chance",
+     "libelle": "Saint Etienne ou nul (t. rég)",
+     "proba": 0.8058,
+     "cote": 1.287,
+     "proba_cote": 0.7473,
+     "ecart": 0.0585,
+     "esperance": 0.0371,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500002,
+     "match": "Saint Etienne - Red Star FC 93",
+     "heure": "15:00",
+     "competition": "Ligue 2",
+     "type": "championnat",
+     "risque_surprise": false
+    },
+    {
+     "code": "1N",
+     "famille": "Double chance",
+     "libelle": "Lens ou nul (t. rég)",
+     "proba": 0.8248,
+     "cote": 1.263,
+     "proba_cote": 0.7426,
+     "ecart": 0.0822,
+     "esperance": 0.0417,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500005,
+     "match": "Lens - Nantes",
+     "heure": "17:00",
+     "competition": "Ligue 1",
+     "type": "championnat",
+     "risque_surprise": false
+    },
     {
      "code": "-3.5",
      "famille": "Buts (plus/moins)",
@@ -316,18 +734,17 @@
      "risque_surprise": false
     },
     {
-     "code": "1N",
-     "famille": "Double chance",
-     "libelle": "Ourense CF ou nul (t. rég)",
-     "proba": 0.4922,
-     "cote": 2.557,
-     "proba_cote": 0.3676,
-     "ecart": 0.1246,
-     "esperance": 0.2585,
+     "code": "BTTS_oui",
+     "famille": "Les 2 équipes marquent",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.5265,
+     "cote": 2.037,
+     "proba_cote": 0.4691,
+     "ecart": 0.0574,
+     "esperance": 0.0724,
      "etiquettes": [
       "VALUE"
      ],
-     "proba_prudente": 0.4922,
      "match_id": 1500012,
      "match": "Ourense CF - Atletico Madrid",
      "heure": "19:00",
@@ -374,14 +791,14 @@
      "risque_surprise": false
     },
     {
-     "code": "BTTS_non",
-     "famille": "Les 2 équipes marquent",
-     "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.4425,
-     "cote": 2.55,
-     "proba_cote": 0.3699,
-     "ecart": 0.0726,
-     "esperance": 0.1285,
+     "code": "-3.5",
+     "famille": "Buts (plus/moins)",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.6165,
+     "cote": 1.777,
+     "proba_cote": 0.5341,
+     "ecart": 0.0824,
+     "esperance": 0.0955,
      "etiquettes": [
       "VALUE"
      ],
@@ -393,19 +810,13 @@
      "risque_surprise": false
     }
    ],
-   "cote_totale": 24.15,
-   "proba": 0.0756,
-   "esperance": 0.8261,
-   "comparaison": {
-    "nb_matchs": 10,
-    "proba": 0.0057,
-    "cote": 583.2
-   },
+   "cote_totale": 31.22,
+   "proba": 0.0559,
+   "esperance": 0.7465,
    "mise": 5.0,
-   "gain_potentiel": 120.75,
-   "esperance_euros": 4.13
-  },
-  "gros_coup": null
+   "gain_potentiel": 156.1,
+   "esperance_euros": 3.73
+  }
  },
  "matchs": [
   {
@@ -433,11 +844,11 @@
      "niveau": 1
     }
    },
-   "etat": "termine",
-   "etat_libelle": "⛔ TERMINÉ",
-   "statut_api": "FT",
-   "score": "2-0",
-   "jouable": false,
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
    "a_eviter": [],
    "avertissements": [],
    "risque_surprise": null,
@@ -780,11 +1191,11 @@
      "niveau": 2
     }
    },
-   "etat": "en_cours",
-   "etat_libelle": "⚠️ EN COURS",
-   "statut_api": "2H",
-   "score": "1-1",
-   "jouable": false,
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
    "a_eviter": [],
    "avertissements": [],
    "risque_surprise": null,
@@ -1064,11 +1475,11 @@
      "niveau": 1
     }
    },
-   "etat": "termine",
-   "etat_libelle": "⛔ TERMINÉ",
-   "statut_api": "FT",
-   "score": "4-1",
-   "jouable": false,
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
    "a_eviter": [],
    "avertissements": [],
    "risque_surprise": null,
@@ -1341,11 +1752,11 @@
      "niveau": 1
     }
    },
-   "etat": "termine",
-   "etat_libelle": "⛔ TERMINÉ",
-   "statut_api": "FT",
-   "score": "3-1",
-   "jouable": false,
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
    "a_eviter": [],
    "avertissements": [],
    "risque_surprise": null,
@@ -1616,11 +2027,11 @@
      "niveau": 1
     }
    },
-   "etat": "en_cours",
-   "etat_libelle": "⚠️ EN COURS",
-   "statut_api": "1H",
-   "score": "0-0",
-   "jouable": false,
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
    "a_eviter": [],
    "avertissements": [],
    "risque_surprise": null,
@@ -2008,72 +2419,7 @@
      }
     ]
    },
-   "compos": [
-    {
-     "equipe": "Real Madrid",
-     "equipe_id": 541,
-     "formation": "4-3-3",
-     "titulaires": [
-      "Courtois",
-      "Carvajal",
-      "Militão",
-      "Rüdiger",
-      "Mendy",
-      "Valverde",
-      "Tchouaméni",
-      "Bellingham",
-      "Rodrygo",
-      "Mbappé",
-      "Vinícius Júnior"
-     ],
-     "titulaires_ids": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-     ],
-     "entraineur": "Entraîneur Real Madrid"
-    },
-    {
-     "equipe": "Getafe",
-     "equipe_id": 546,
-     "formation": "5-3-2",
-     "titulaires": [
-      "Soria",
-      "Iglesias",
-      "Djené",
-      "Duarte",
-      "Alderete",
-      "Diego Rico",
-      "Milla",
-      "Uche",
-      "Maksimović",
-      "Mayoral",
-      "Sola"
-     ],
-     "titulaires_ids": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-     ],
-     "entraineur": "Entraîneur Getafe"
-    }
-   ],
+   "compos": null,
    "cotes_nb_bookmakers": {
     "1": 3,
     "N": 3,
@@ -2265,8 +2611,7 @@
    "jouable": true,
    "a_eviter": [],
    "avertissements": [
-    "⚠️ Match de Coupe : rotation probable. Atletico Madrid (D1) joue chez une équipe de D3 : risque surprise, -10 pts sur sa victoire.",
-    "Rotation Atletico Madrid : 6 remplaçants alignés (par rapport au onze habituel sur 1 match(s) connus)."
+    "⚠️ Match de Coupe : rotation probable. Atletico Madrid (D1) joue chez une équipe de D3 : risque surprise, -10 pts sur sa victoire."
    ],
    "risque_surprise": {
     "favori": "Atletico Madrid",
@@ -2274,19 +2619,9 @@
     "exterieur": true,
     "malus": 0.1,
     "niveau_favori": 1,
-    "niveau_adversaire": 3,
-    "rotation_confirmee": true
+    "niveau_adversaire": 3
    },
-   "rotation": {
-    "dom": {
-     "remplacants": 2,
-     "matchs_reference": 1
-    },
-    "ext": {
-     "remplacants": 6,
-     "matchs_reference": 1
-    }
-   },
+   "rotation": {},
    "notes": [
     "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées."
    ],
@@ -2378,72 +2713,7 @@
     "dom": [],
     "ext": []
    },
-   "compos": [
-    {
-     "equipe": "Ourense CF",
-     "equipe_id": 5301,
-     "formation": "4-4-2",
-     "titulaires": [
-      "Joueur Ourense 1",
-      "Joueur Ourense 2",
-      "Joueur Ourense 3",
-      "Joueur Ourense 4",
-      "Joueur Ourense 5",
-      "Joueur Ourense 6",
-      "Joueur Ourense 7",
-      "Joueur Ourense 8",
-      "Joueur Ourense 9",
-      "Joueur Ourense 12",
-      "Joueur Ourense 13"
-     ],
-     "titulaires_ids": [
-      201,
-      202,
-      203,
-      204,
-      205,
-      206,
-      207,
-      208,
-      209,
-      212,
-      213
-     ],
-     "entraineur": "Entraîneur Ourense CF"
-    },
-    {
-     "equipe": "Atletico Madrid",
-     "equipe_id": 530,
-     "formation": "4-4-2",
-     "titulaires": [
-      "Le Normand",
-      "Giménez",
-      "Koke",
-      "Griezmann",
-      "Julián Álvarez",
-      "Musso",
-      "Molina",
-      "Lenglet",
-      "Gallagher",
-      "Raspadori",
-      "Sørloth"
-     ],
-     "titulaires_ids": [
-      103,
-      104,
-      106,
-      110,
-      111,
-      121,
-      122,
-      123,
-      124,
-      125,
-      126
-     ],
-     "entraineur": "Entraîneur Atletico Madrid"
-    }
-   ],
+   "compos": null,
    "cotes_nb_bookmakers": {
     "1": 3,
     "N": 3,
