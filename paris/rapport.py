@@ -36,10 +36,13 @@ def _esp(x: float) -> str:
 
 
 def _lignes_selections(c: dict) -> list[str]:
-    L = ["| Heure | Match | Pari | Proba | Cote |", "|---|---|---|---|---|"]
+    """Les paris exactement comme on les clique sur Betclic : marché puis choix."""
+    L = ["| Heure | Match | Marché sur Betclic | Choix à cliquer | Cote | Chance |", "|---|---|---|---|---|---|"]
     for s in c["selections"]:
         alerte = " ⚠️ risque surprise" if s.get("risque_surprise") else ""
-        L.append(f"| {s['heure']} | {s['match']} | {s['libelle']}{alerte} | {pc(s['proba'])} | {co(s['cote'])} |")
+        marche = s.get("marche_betclic") or s["libelle"]
+        choix = s.get("choix_betclic") or ""
+        L.append(f"| {s['heure']} | {s['match']} | {marche} | **{choix}**{alerte} | {co(s['cote'])} | {pc(s['proba'])} |")
     return L
 
 
@@ -60,26 +63,26 @@ def _combine(titre: str, c: dict | None, fourchette: str) -> list[str]:
     return lignes + [""]
 
 
-def _systeme(s: dict | None) -> list[str]:
-    L = ["### Option « Système » (reste gagnant avec un match raté)", ""]
+NOMS = {"securite": "Sécurité", "equilibre": "Équilibré", "audacieux": "Audacieux", "gros_coup": "🎰 Gros coup"}
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def _semaine(s: dict | None) -> list[str]:
+    """Faut-il jouer aujourd'hui ? (budget de la semaine et programme des jours suivants)."""
     if not s:
-        return L + ["_Aucun système rentable avec un match raté parmi les paris disponibles "
-                    "(il faut 4 à 5 paris solides à des cotes d'environ 1,40 à 2,30)._", ""]
-    k, n = s["k"], len(s["selections"])
-    L += _lignes_selections(s)
-    L += ["",
-          f"**Système {s['format']}** : {s['nb_combinaisons']} combinés de {k} matchs × {eur(s['mise_unitaire'])} "
-          f"= **mise totale {eur(s['mise_totale'])}**.",
-          f"- Tout passe ({pc1(s['proba_tout'])}) : retour {eur(s['gain_tout_passe'])}.",
-          f"- Un seul match raté : retour d'au moins {eur(s['gain_un_rate_min'])} (pire cas), donc toujours gagnant.",
-          f"- Probabilité d'avoir au moins {k} bons sur {n} : **{pc1(s['proba_au_moins_k'])}** "
-          f"(espérance {_esp(s['esperance'])}).",
-          "- Sur Betclic : choisir « Système » dans le coupon et la formule "
-          f"{k}/{n}, avec {eur(s['mise_unitaire'])} par combinaison.", ""]
-    return L
-
-
-NOMS = {"securite": "Sécurité", "systeme": "Système", "audacieux": "Audacieux", "gros_coup": "🎰 Gros coup"}
+        return []
+    if s["jouer"]:
+        L = [f"## ✅ Aujourd'hui, on joue ({eur(s['budget_seance'])})", "", s["raison"], ""]
+    else:
+        L = ["## ⏸️ Aujourd'hui, on ne joue pas", "", s["raison"], ""]
+    L.append(f"Budget de la semaine : {s['seances_prevues']} séance(s) de {eur(s['budget_seance'])}, "
+             f"{s['seances_jouees']} déjà jouée(s).")
+    if s.get("programme"):
+        L += ["", "| Jour | Matchs suivis | Grosses affiches |", "|---|---|---|"]
+        for j in s["programme"]:
+            L.append(f"| {j['jour'].capitalize()} {j['date'][8:10]}/{j['date'][5:7]} | {j['nb_matchs']} | "
+                     f"{', '.join(j['competitions'][:4]) or '–'} |")
+    return L + [""]
 
 
 def eur(x: float) -> str:
@@ -105,10 +108,7 @@ def _tes_mises(r: dict, cc: dict) -> list[str]:
         nb += 1
         total += c["mise"]
         esp += c["esperance_euros"]
-        if cle == "systeme":
-            cote, chance = f"système {c['format']}", f"{pc1(c['proba_au_moins_k'])} (≥ {c['k']} bons)"
-        else:
-            cote, chance = co(c["cote_totale"]), pc1(c["proba"])
+        cote, chance = co(c["cote_totale"]), pc1(c["proba"])
         L.append(f"| {nom} | {len(c['selections'])} | {eur(c['mise'])} | {cote} | {eur(c['gain_potentiel'])} | "
                  f"{chance} | {'+' if c['esperance_euros'] >= 0 else ''}{eur(c['esperance_euros'])} |")
     if nb:
@@ -251,6 +251,7 @@ def generer_markdown(r: dict, cfg: dict) -> str:
         "en prolongation ou aux tirs au but. Le favori est toujours l'équipe à la **cote la plus basse**.",
         "",
     ]
+    L += _semaine(r.get("semaine"))
     if r.get("corrections"):
         L += ["## ⚠️ Catégories qui réussissent moins que prévu (confiance baissée)", ""]
         for c in r["corrections"]:
@@ -280,11 +281,11 @@ def generer_markdown(r: dict, cfg: dict) -> str:
           f"dans {cc.get('max_combines_par_match', 2)} combinés au maximum (une seule surprise ne fait pas tout tomber). "
           "Pas de match à risque surprise dans le combiné sécurité. Probabilité d'un combiné = produit des "
           "probabilités (matchs supposés indépendants)._", ""]
-    sc, au = cc["securite"], cc["audacieux"]
+    sc, eq, au = cc["securite"], cc["equilibre"], cc["audacieux"]
     L += _combine(f"Combiné sécurité (cote visée {co(sc['cote_min'])} à {co(sc['cote_max'])})",
                   r["combines"]["securite"], f"{sc['cote_min']}-{sc['cote_max']}")
-    if "systeme" in r["combines"]:
-        L += _systeme(r["combines"]["systeme"])
+    L += _combine(f"Combiné équilibré (cote visée {co(eq['cote_min'])} à {co(eq['cote_max'])})",
+                  r["combines"].get("equilibre"), f"{eq['cote_min']}-{eq['cote_max']}")
     L += _combine(f"Combiné audacieux (cote visée {co(au['cote_min'])} à {co(au['cote_max'])})",
                   r["combines"]["audacieux"], f"{au['cote_min']}-{au['cote_max']}")
     g = cc.get("gros_coup") or {}

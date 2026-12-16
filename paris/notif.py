@@ -19,7 +19,7 @@ import requests
 
 log = logging.getLogger(__name__)
 
-NOMS = [("securite", "🛡️", "Sécurité"), ("systeme", "🔁", "Système"),
+NOMS = [("securite", "🛡️", "Sécurité"), ("equilibre", "⚖️", "Équilibré"),
         ("audacieux", "🚀", "Audacieux"), ("gros_coup", "🎰", "Gros coup")]
 TAILLE_MAX = 4000  # octets, sous la limite de 4 096 de ntfy
 
@@ -65,29 +65,24 @@ def construire(r: dict, cfg: dict, mode: str = "matin") -> dict | None:
               if (r.get("combines") or {}).get(cle)]
     jj = f"{r['date'][8:10]}/{r['date'][5:7]}"
     lien = (ncfg.get("lien") or "").format(date=r["date"]) or None
-    if not combis:
-        if mode != "matin" or not ncfg.get("si_rien_a_jouer"):
-            return None
-        return {"title": f"⚽ {jj} : rien de fiable aujourd'hui",
-                "message": f"{r['nb_matchs']} matchs analysés, aucun combiné fiable. Garde ta mise pour une autre séance.",
-                "tags": ["soccer"], "priority": 2, "click": lien}
+    sem = r.get("semaine")
+    if not combis or (sem is not None and not sem["jouer"]):
+        return None  # pas un jour de jeu : on ne dérange pas
     total = sum(c["mise"] for *_, c in combis)
     gros = grosse_journee(r, cfg)
-    debut = "🔄 Mise à jour" if mode != "matin" else ("🔥 Grosse journée" if gros else "⚽ À jouer aujourd'hui")
+    debut = "🔄 Mise à jour" if mode != "matin" else ("🔥 Grosse journée" if gros else "⚽ On joue aujourd'hui")
     titre = f"{debut} {jj} : {len(combis)} combiné{'s' if len(combis) > 1 else ''} ({_eur(total)})"
     blocs = []
+    if sem and mode == "matin":
+        blocs.append(sem["raison"])
     for cle, ic, nom, c in sorted(combis, key=lambda x: heure_limite(x[3])):
-        if cle == "systeme":
-            tete = (f"{ic} {nom} {c['format']} — avant {heure_limite(c)} — {_eur(c['mise'])} "
-                    f"({c['nb_combinaisons']} × {_eur(c['mise_unitaire'])}) → jusqu'à {_eur(c['gain_potentiel'])} "
-                    f"({_pc(c['proba_au_moins_k'])} d'avoir ≥ {c['k']} bons)")
-        else:
-            tete = (f"{ic} {nom} — avant {heure_limite(c)} — {_eur(c['mise'])} → {_eur(c['gain_potentiel'])} "
-                    f"(cote {_co(c['cote_totale'])}, {_pc(c['proba'])})")
-        lignes = [tete] + [f"• {s['heure']} {s['match']} : {s['libelle'].replace(' (t. rég)', '')} ({_co(s['cote'])})"
+        tete = (f"{ic} {nom} — avant {heure_limite(c)} — {_eur(c['mise'])} → {_eur(c['gain_potentiel'])} "
+                f"(cote {_co(c['cote_totale'])}, {_pc(c['proba'])})")
+        lignes = [tete] + [f"• {s['heure']} {s['match']} → {s.get('marche_betclic', '')} : "
+                           f"{s.get('choix_betclic') or s['libelle']} ({_co(s['cote'])})"
                            for s in c["selections"]]
         blocs.append("\n".join(lignes))
-    pied = "Paris en temps réglementaire (90 min). Vérifie les cotes sur Betclic."
+    pied = "Tout est en temps réglementaire (90 min). Vérifie les cotes sur Betclic."
     message = "\n\n".join(blocs + [pied])
     if len(message.encode("utf-8")) > TAILLE_MAX:
         # Trop long (gros coup à 10 matchs…) : seulement les en-têtes des combinés.

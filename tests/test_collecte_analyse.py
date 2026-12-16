@@ -141,36 +141,28 @@ def test_combines(rapport, cfg):
 
 def test_un_match_dans_deux_combines_au_plus(rapport):
     from collections import Counter
-    usage = Counter(s["match_id"] for nom in ("securite", "systeme", "audacieux")
+    usage = Counter(s["match_id"] for nom in ("securite", "equilibre", "audacieux")
                     for s in (rapport["combines"][nom] or {}).get("selections", []))
     assert usage and max(usage.values()) <= 2
 
 
-def test_systeme_gagnant_avec_un_rate(rapport):
-    s = rapport["combines"]["systeme"]
-    assert s is not None and s["format"] in ("3/4", "4/5")
-    assert s["gain_un_rate_min"] >= s["mise_totale"]
-    assert s["nb_combinaisons"] == len(s["selections"])  # k = n - 1
-    assert s["mise_totale"] == pytest.approx(5.0)  # les 5 € répartis sur les combinaisons
-
+def test_equilibre_et_paris_betclic(rapport):
+    e = rapport["combines"]["equilibre"]
+    assert e is not None and 6.0 <= e["cote_totale"] <= 10.0 and len(e["selections"]) <= 5
+    for c in rapport["combines"].values():
+        for s in c["selections"]:
+            assert s["marche_betclic"] in ("Résultat du match", "Double chance", "Nombre de buts",
+                                           "Les 2 équipes marquent")
+            assert s["choix_betclic"]
 
 def test_mises_en_euros(rapport, cfg):
     for nom, c in rapport["combines"].items():
         assert c["mise"] == pytest.approx(5.0), nom
-        if nom != "systeme":
+        if True:
             assert c["gain_potentiel"] == pytest.approx(5 * c["cote_totale"], abs=0.01)
             assert c["esperance_euros"] == pytest.approx(5 * c["esperance"], abs=0.01)
     md = generer_markdown(rapport, cfg)
     assert "Tes mises (5,00 € par combiné)" in md and "Total joué : 20,00 €" in md
-
-
-def test_evaluer_systeme_calcul_exact():
-    from paris.analyse import evaluer_systeme
-    sel = [{"cote": 2.0, "proba": 0.5, "heure": "20:00"} for _ in range(4)]
-    s = evaluer_systeme(sel, 3, 1.0)
-    assert s["mise_totale"] == 4 and s["gain_tout_passe"] == 32 and s["gain_un_rate_min"] == 8
-    assert s["proba_au_moins_k"] == pytest.approx(5 / 16)  # 4 issues à 3 bons + 1 à 4 bons
-    assert s["esperance"] == pytest.approx((4 / 16 * 8 + 1 / 16 * 32) / 4 - 1)
 
 
 def test_suspect_exclu_des_tops_et_combines(cfg):

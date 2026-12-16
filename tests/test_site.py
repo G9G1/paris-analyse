@@ -29,7 +29,7 @@ def test_page_autonome(cfg, dossier_exemples):
     brut = html[debut:html.index(";\nconst pc")]
     assert "</" not in brut
     d = json.loads(brut.replace("<\\/", "</"))
-    assert set(d["combines"]) == {"securite", "systeme", "audacieux", "gros_coup"}
+    assert set(d["combines"]) == {"securite", "equilibre", "audacieux", "gros_coup"}
     assert d["mise_par_combine"] == 5.0
 
 

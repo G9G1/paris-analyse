@@ -13,12 +13,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-NOMS = [("securite", "🛡️", "Sécurité"), ("systeme", "🔁", "Système"),
+NOMS = [("securite", "🛡️", "Sécurité"), ("equilibre", "⚖️", "Équilibré"),
         ("audacieux", "🚀", "Audacieux"), ("gros_coup", "🎰", "Gros coup")]
 
 
 def _selection(s: dict) -> dict:
-    return {k: s.get(k) for k in ("match_id", "heure", "match", "competition", "libelle", "code",
+    return {k: s.get(k) for k in ("match_id", "heure", "match", "competition", "libelle", "code", "marche_betclic", "choix_betclic",
                                    "proba", "cote", "etiquettes", "risque_surprise")}
 
 
@@ -57,7 +57,7 @@ def donnees_site(r: dict, cfg: dict, bilan: dict | None) -> dict:
         "corrections": r.get("corrections") or [], "nb_matchs": r["nb_matchs"], "nb_jouables": r["nb_jouables"],
         "mise_par_combine": cfg["combines"].get("mise_par_combine", 5.0),
         "combines": combis, "top_solides": [_selection(s) for s in r["top_solides"]],
-        "matchs": matchs, "bilan": b,
+        "matchs": matchs, "bilan": b, "semaine": r.get("semaine"),
     }
 
 
@@ -116,6 +116,7 @@ section{display:none}section.actif{display:block}
 .combi{cursor:pointer;margin:0}.combi:hover{border-color:var(--bleu)}
 .combi h3{margin:0 0 6px;font-size:16px}
 .gain{color:var(--vert);font-weight:700}
+.carte.oui{border-left:5px solid var(--vert)}.carte.non{border-left:5px solid var(--orange)}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;margin:0 4px 2px 0}
 .b-solide{background:var(--vert-f);color:var(--vert)}.b-value{background:var(--bleu-f);color:var(--bleu)}
 .b-risque{background:var(--orange-f);color:var(--orange)}.b-off{background:var(--rouge-f);color:var(--rouge)}
@@ -210,7 +211,12 @@ function montrer(id) {
   for (const c of Object.values(D.combines)) if (c.combine) { nb++; total += c.combine.mise; gainMax += c.combine.gain_potentiel; }
   let h = "";
   for (const a of D.alertes) h += `<div class="alerte">⚠️ ${esc(a)}</div>`;
+  const S = D.semaine;
+  if (S) h += `<div class="carte ${S.jouer ? "oui" : "non"}"><div class="grand">${S.jouer ? "✅ Aujourd'hui, on joue" : "⏸️ Aujourd'hui, on ne joue pas"}</div>
+    <p>${esc(S.raison)}</p><div class="doux">Budget de la semaine : ${S.seances_prevues} séance${S.seances_prevues > 1 ? "s" : ""} de ${eur(S.budget_seance)}, ${S.seances_jouees} déjà jouée${S.seances_jouees > 1 ? "s" : ""}.
+    ${S.programme.length > 1 ? "Programme : " + S.programme.map(j => `${j.jour} ${j.nb_matchs} matchs`).join(" · ") : ""}</div></div>`;
   for (const c of D.corrections) h += `<div class="alerte">📉 ${esc(c.valeur)} : ${pc(c.taux)} de réussite sur ${c.n} paris (prévu ${pc(c.attendu)}) — confiance baissée.</div>`;
+  if (S && !S.jouer) { /* pas un jour de jeu : combinés donnés pour info seulement */ h += `<p class="doux">Les combinés ci-dessous sont donnés pour info : on garde l'argent pour un meilleur jour.</p>`; }
   if (!nb) {
     h += `<div class="carte"><div class="grand">0 € ce soir</div><p>Aucun combiné fiable aujourd'hui (matchs trop risqués ou trop peu de paris solides).
       <b>Le mieux est de garder tes ${eur(D.mise_par_combine * Object.keys(D.combines).length)} pour une autre séance.</b></p></div>`;
@@ -224,9 +230,9 @@ function montrer(id) {
   for (const [cle, x] of Object.entries(D.combines)) {
     const c = x.combine;
     if (!c) { h += `<div class="carte combi" onclick="montrer('${cle}')"><h3>${x.icone} ${x.nom}</h3><div class="doux">Pas de combiné fiable : mise gardée</div></div>`; continue; }
-    const chance = cle === "systeme" ? `${pc(c.proba_au_moins_k)} d'avoir ≥ ${c.k} bons` : `${pc(c.proba)} de chances`;
+    const chance = `${pc(c.proba)} de chances`;
     h += `<div class="carte combi" onclick="montrer('${cle}')"><h3>${x.icone} ${x.nom}</h3>
-      <div>${c.selections.length} matchs · ${cle === "systeme" ? "système " + c.format : "cote " + co(c.cote_totale)}</div>
+      <div>${c.selections.length} matchs · cote ${co(c.cote_totale)}</div>
       <div>Mise <b>${eur(c.mise)}</b> → <span class="gain">${eur(c.gain_potentiel)}</span></div>
       <div class="doux">${chance}</div></div>`;
   }
@@ -241,15 +247,12 @@ for (const [cle, x] of Object.entries(D.combines)) {
   const c = x.combine, s = document.getElementById("o-" + cle);
   if (!c) { s.innerHTML = `<div class="carte"><h2>${x.icone} ${x.nom}</h2><p>Pas de combiné fiable aujourd'hui : garde ta mise de ${eur(D.mise_par_combine)}.</p></div>`; continue; }
   let h = `<div class="chiffres">
-    <div class="carte"><div class="etiq">Mise</div><div class="grand">${eur(c.mise)}</div>${cle === "systeme" ? `<div class="doux">${c.nb_combinaisons} × ${eur(c.mise_unitaire)}</div>` : ""}</div>
-    <div class="carte"><div class="etiq">${cle === "systeme" ? "Si tout passe" : "Gain si ça passe"}</div><div class="grand gain">${eur(c.gain_potentiel)}</div>
-      <div class="doux">${cle === "systeme" ? "formule " + c.format : "cote " + co(c.cote_totale)}</div></div>
-    <div class="carte"><div class="etiq">Chance</div><div class="grand">${pc(cle === "systeme" ? c.proba_au_moins_k : c.proba)}</div>
-      <div class="doux">${cle === "systeme" ? `d'avoir au moins ${c.k} bons sur ${c.selections.length}` : "estimation"}</div></div>
+    <div class="carte"><div class="etiq">Mise</div><div class="grand">${eur(c.mise)}</div></div>
+    <div class="carte"><div class="etiq">Gain si ça passe</div><div class="grand gain">${eur(c.gain_potentiel)}</div>
+      <div class="doux">cote ${co(c.cote_totale)}</div></div>
+    <div class="carte"><div class="etiq">Chance</div><div class="grand">${pc(c.proba)}</div>
+      <div class="doux">estimation</div></div>
   </div>`;
-  if (cle === "systeme")
-    h += `<div class="carte">Sur Betclic : mets les ${c.selections.length} paris dans le coupon, choisis <b>« Système » ${c.format}</b>
-      et ${eur(c.mise_unitaire)} par combinaison. Avec <b>un match raté</b>, tu récupères au moins <span class="gain">${eur(c.gain_un_rate_min)}</span>.</div>`;
   if (cle === "gros_coup")
     h += `<div class="alerte">🎰 Environ 1 chance sur ${Math.max(1, Math.round(1 / c.proba))} : un seul match raté et tout tombe. La plupart du temps, ces ${eur(c.mise)} sont perdus.</div>`;
   if (c.comparaison)
@@ -260,7 +263,7 @@ for (const [cle, x] of Object.entries(D.combines)) {
     h += `<label class="sel ${coche(k) ? "fait" : ""} ${passe ? "passe" : ""}">
       <input type="checkbox" ${coche(k) ? "checked" : ""} onchange="basculer('${k}', this)">
       <div class="info"><div class="doux">${p.heure} · ${esc(p.competition)}${passe ? ' · <span class="badge b-off">commencé</span>' : ""}</div>
-        <div>${esc(p.match)}</div><div class="pari">${sansReg(p.libelle)}</div>
+        <div>${esc(p.match)}</div><div class="doux">${esc(p.marche_betclic || "")}</div><div class="pari">${esc(p.choix_betclic || sansReg(p.libelle))}</div>
         <div>${p.risque_surprise ? '<span class="badge b-risque">⚠️ risque surprise</span>' : ""}${(p.etiquettes || []).filter(e => e !== "SUSPECT").map(e => `<span class="badge b-${e.toLowerCase()}">${e}</span>`).join("")}<span class="doux">${pc(p.proba)}</span></div></div>
       <div class="cote">${co(p.cote)}</div></label>`;
   }

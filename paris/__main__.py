@@ -27,6 +27,7 @@ from .analyse import analyser
 from .api import ClientAPI, ErreurAPI, QuotaAtteint
 from .collecte import collecter, nouvelles_donnees
 from .exemples import SessionExemple
+from . import semaine
 from .memoire import Memoire
 from .notif import construire as construire_notif, notifier
 from .rapport import ecrire
@@ -136,6 +137,7 @@ def main(argv: list[str] | None = None) -> int:
             donnees = json.loads(chemin.read_text(encoding="utf-8"))
             bilan = charger_bilan(dossier_history)
             rapport = analyser(donnees, cfg, maintenant, bilan)
+            rapport["semaine"] = donnees.get("semaine")
             md, _ = ecrire(rapport, cfg, dossier_rapports)
             page = ecrire_site(rapport, cfg, bilan, dossier_site)
             print(f"Rapport régénéré sans requête : {md.relative_to(RACINE)} et {page.relative_to(RACINE)}")
@@ -185,14 +187,33 @@ def main(argv: list[str] | None = None) -> int:
                   f"({client.appels} requêtes, reste aujourd'hui : {client.restant_jour})")
             return 0
 
+    jour = Date.fromisoformat(date)
+    etat_semaine = semaine.charger(dossier_history)
+    if args.dry_run and mode == "matin":
+        etat_semaine = {"debut": None, "seances": [], "programme": {}}  # exemple reparti de zéro
+    etat_semaine["debut"] = etat_semaine.get("debut") or date
+    if mode == "matin":
+        # Programme des jours restants de la semaine (avant la collecte : quelques requêtes au plus).
+        semaine.mettre_a_jour_programme(client, cfg, etat_semaine, jour)
+
     log.info("Passage %s du %s (budget %d requêtes)", mode, date, budget)
     collecter(client, cfg, donnees, mode, maintenant, memoire)
     memoire.sauver(date)
-    dossier_donnees.mkdir(parents=True, exist_ok=True)
-    chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
 
     bilan = charger_bilan(dossier_history)
     rapport = analyser(donnees, cfg, maintenant, bilan)
+    if mode == "matin" or "semaine" not in donnees:
+        # Jouer aujourd'hui ? (décidé le matin ; le soir garde la décision du matin)
+        prog = semaine.programme_jour(list(donnees["matchs"].values()), cfg)
+        donnees["semaine"] = semaine.decider(etat_semaine, cfg, jour, prog, rapport["combines"])
+        if donnees["semaine"]["jouer"]:
+            semaine.noter_seance(etat_semaine, jour, sum(c["mise"] for c in rapport["combines"].values() if c))
+    semaine.sauver(etat_semaine, dossier_history, jour)
+    rapport["semaine"] = donnees["semaine"]
+    dossier_donnees.mkdir(parents=True, exist_ok=True)
+    chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+    print(("✅ On joue aujourd'hui : " if rapport["semaine"]["jouer"] else "⏸️ Pas aujourd'hui : ")
+          + rapport["semaine"]["raison"])
     md, js = ecrire(rapport, cfg, dossier_rapports)
     ecrire_site(rapport, cfg, bilan, dossier_site)
     print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)} ; "

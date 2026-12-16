@@ -35,23 +35,22 @@ def rapport(cfg, dossier_exemples):
 def test_contenu_notification(rapport, cfg):
     r, _ = rapport
     n = construire(r, cfg)
-    assert n["title"].startswith("⚽ À jouer aujourd'hui 19/12 : 4 combinés (20 €)")
+    assert n["title"].startswith("⚽ On joue aujourd'hui 19/12 : 4 combinés (20 €)")
     sec = r["combines"]["securite"]
     assert f"Sécurité — avant {heure_limite(sec)}" in n["message"]
     assert heure_limite(sec) == min(s["heure"] for s in sec["selections"])
-    assert "Système 3/4" in n["message"] and "temps réglementaire" in n["message"]
+    assert "Double chance : Lens ou Nul" in n["message"] and "temps réglementaire" in n["message"]
     assert len(n["message"].encode("utf-8")) <= 4000
     assert n["click"].endswith("/reports/2026-12-19.md")
 
 
-def test_rien_a_jouer(rapport, cfg):
+def test_pas_de_notification_si_on_ne_joue_pas(rapport, cfg):
     r, _ = rapport
-    vide = {**r, "combines": {k: None for k in r["combines"]}}
-    assert construire(vide, cfg) is None  # pas de notification par défaut
-    cfg2 = copy.deepcopy(cfg)
-    cfg2["notifications"]["si_rien_a_jouer"] = True
-    assert "rien de fiable" in construire(vide, cfg2)["title"]
-
+    assert construire({**r, "combines": {k: None for k in r["combines"]}}, cfg) is None
+    pas_jour = {**r, "semaine": {"jouer": False, "raison": "samedi sera mieux"}}
+    assert construire(pas_jour, cfg) is None
+    oui = construire({**r, "semaine": {"jouer": True, "raison": "Meilleure journée"}}, cfg)
+    assert oui and "Meilleure journée" in oui["message"]
 
 def test_envoi_ntfy_json(rapport, cfg):
     r, _ = rapport

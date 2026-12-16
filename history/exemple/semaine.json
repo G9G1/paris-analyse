@@ -1,0 +1,17 @@
+{
+ "debut": "2026-12-19",
+ "seances": [
+  {
+   "date": "2026-12-19",
+   "mise": 20.0
+  }
+ ],
+ "programme": {
+  "2026-12-20": {
+   "nb_matchs": 0,
+   "score": 0,
+   "competitions": [],
+   "recupere_le": "2026-12-19"
+  }
+ }
+}

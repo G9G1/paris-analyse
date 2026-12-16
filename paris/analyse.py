@@ -25,7 +25,6 @@ from __future__ import annotations
 import math
 from collections import Counter
 from datetime import datetime
-from itertools import combinations
 
 from . import modele
 from .collecte import etat_match, heure_coup_envoi, ordre_matchs
@@ -60,6 +59,18 @@ def libelle(code: str, dom: str, ext: str) -> str:
         "+1.5": "Plus de 1,5 but", "+2.5": "Plus de 2,5 buts", "-3.5": "Moins de 3,5 buts",
         "BTTS_oui": "Les 2 équipes marquent : oui", "BTTS_non": "Les 2 équipes marquent : non",
     }[code] + " (t. rég)"
+
+
+def betclic(code: str, dom: str, ext: str) -> tuple[str, str]:
+    """(marché, choix à cliquer) tels qu'ils se présentent sur Betclic, en temps réglementaire."""
+    return {
+        "1": ("Résultat du match", dom), "N": ("Résultat du match", "Match nul"), "2": ("Résultat du match", ext),
+        "1N": ("Double chance", f"{dom} ou Nul"), "12": ("Double chance", f"{dom} ou {ext}"),
+        "N2": ("Double chance", f"Nul ou {ext}"),
+        "+1.5": ("Nombre de buts", "Plus de 1,5 but"), "+2.5": ("Nombre de buts", "Plus de 2,5 buts"),
+        "-3.5": ("Nombre de buts", "Moins de 3,5 buts"),
+        "BTTS_oui": ("Les 2 équipes marquent", "Oui"), "BTTS_non": ("Les 2 équipes marquent", "Non"),
+    }[code]
 
 
 def pourcentage(texte) -> float | None:
@@ -315,10 +326,13 @@ def analyser_match(m: dict, donnees: dict, cfg: dict, maintenant: datetime,
             cats.append(("etiquette", "VALUE"))
         facteur, touchees = facteur_confiance(cats, corrections)
         p = p_brute * facteur
+        marche_b, choix_b = betclic(code, dom["name"], ext["name"])
         e = {
             "code": code,
             "famille": famille(code),
             "libelle": libelle(code, dom["name"], ext["name"]),
+            "marche_betclic": marche_b,
+            "choix_betclic": choix_b,
             "proba": round(p, 4),
             "cote": cote,
             "proba_cote": round(pc, 4) if pc is not None else None,
@@ -512,75 +526,8 @@ def chercher_combine(candidats: list[dict], cote_min: float, cote_max: float, ma
     }
 
 
-def evaluer_systeme(selections: list[dict], k: int, mise: float) -> dict:
-    """Système k/n : toutes les combinaisons de k sélections parmi n, `mise` par combinaison.
-
-    Calcul exact sur les 2^n issues possibles (n <= 5) : probabilité d'avoir au moins k bons,
-    gain si tout passe, gain le plus faible avec un seul match raté, espérance.
-    """
-    n = len(selections)
-    combis = list(combinations(range(n), k))
-    mise_totale = mise * len(combis)
-
-    def retour(gagnes: set[int]) -> float:
-        return sum(mise * math.prod(selections[i]["cote"] for i in c) for c in combis if set(c) <= gagnes)
-
-    p_au_moins_k = esperance = 0.0
-    for issue in range(2 ** n):
-        gagnes = {i for i in range(n) if issue >> i & 1}
-        p = math.prod(selections[i]["proba"] if i in gagnes else 1 - selections[i]["proba"] for i in range(n))
-        if len(gagnes) >= k:
-            p_au_moins_k += p
-        esperance += p * retour(gagnes)
-    tous = set(range(n))
-    un_rate = min(retour(tous - {i}) for i in range(n)) if k < n else 0.0
-    return {
-        "format": f"{k}/{n}",
-        "k": k,
-        "selections": sorted(selections, key=lambda p: p["heure"]),
-        "nb_combinaisons": len(combis),
-        "mise_unitaire": mise,
-        "mise_totale": round(mise_totale, 2),
-        "gain_tout_passe": round(retour(tous), 2),
-        "gain_un_rate_min": round(un_rate, 2),
-        "proba_au_moins_k": round(p_au_moins_k, 4),
-        "proba_tout": round(math.prod(s["proba"] for s in selections), 4),
-        "esperance": round(esperance / mise_totale - 1, 4),
-    }
-
-
-def chercher_systeme(candidats: list[dict], sc: dict, mise_totale: float = 5.0) -> dict | None:
-    """Meilleur système (ex. 3/4 ou 4/5) qui reste rentable avec un match raté.
-
-    Parmi les meilleurs paris (1 par match), on garde la combinaison qui maximise la
-    probabilité d'avoir au moins k bons, sous la contrainte : gain avec un match raté
-    (dans le pire cas) >= mise totale.
-    """
-    meilleur_par_match: dict[int, dict] = {}
-    for c in candidats:
-        if not (sc["cote_selection_min"] <= c["cote"] <= sc["cote_selection_max"]
-                and c["proba"] >= sc["proba_selection_min"]):
-            continue
-        if c["match_id"] not in meilleur_par_match or c["proba"] > meilleur_par_match[c["match_id"]]["proba"]:
-            meilleur_par_match[c["match_id"]] = c
-    pool = sorted(meilleur_par_match.values(), key=lambda c: -c["proba"])[: sc.get("nb_candidats", 12)]
-    meilleur = None
-    for k, n in sc["formats"]:
-        if len(pool) < n:
-            continue
-        mise_unitaire = mise_totale / math.comb(n, k)  # la mise du combiné répartie sur les combinaisons
-        for sel in combinations(pool, n):
-            r = evaluer_systeme(list(sel), k, mise_unitaire)
-            if r["gain_un_rate_min"] < r["mise_totale"]:
-                continue
-            cle = (r["proba_au_moins_k"], r["esperance"])
-            if meilleur is None or cle > (meilleur["proba_au_moins_k"], meilleur["esperance"]):
-                meilleur = r
-    return meilleur
-
-
 def combines(analyses: list[dict], cfg: dict) -> dict:
-    """Combinés sécurité, système et audacieux.
+    """Combinés simples : sécurité, équilibré, audacieux (et gros coup).
 
     - au plus 5 matchs par combiné ;
     - un match ne figure jamais dans plus de `max_combines_par_match` combinés (2) ;
@@ -598,22 +545,17 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
 
     def en_euros(c: dict | None) -> dict | None:
         """Mise, gain potentiel et espérance en euros pour la mise habituelle."""
-        if c and "cote_totale" in c:
+        if c:
             c["mise"] = mise
             c["gain_potentiel"] = round(mise * c["cote_totale"], 2)
             c["esperance_euros"] = round(mise * c["esperance"], 2)
-        elif c:  # système : mise déjà répartie sur les combinaisons
-            c["mise"] = c["mise_totale"]
-            c["gain_potentiel"] = c["gain_tout_passe"]
-            c["esperance_euros"] = round(c["mise_totale"] * c["esperance"], 2)
         return c
 
     def retenir(c: dict | None) -> dict | None:
         if c:
             for s in c["selections"]:
                 usage[s["match_id"]] += 1
-            if "cote_totale" in c:
-                c["comparaison"] = comparaison(c["proba"], c["cote_totale"], len(c["selections"]), nb_comp)
+            c["comparaison"] = comparaison(c["proba"], c["cote_totale"], len(c["selections"]), nb_comp)
         return en_euros(c)
 
     s = cc["securite"]
@@ -621,11 +563,11 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
               and s["cote_selection_min"] <= p["cote"] <= s["cote_selection_max"]]
     securite = retenir(chercher_combine(cand_s, s["cote_min"], s["cote_max"], s["max_selections"], "proba",
                                         cc["largeur_recherche"]))
-    systeme = None
-    if cc.get("systeme"):
-        cand_y = [p for p in tous if "SOLIDE" in p["etiquettes"] or "VALUE" in p["etiquettes"]
-                  or (p["ecart"] or 0) >= 0]
-        systeme = retenir(chercher_systeme(libres(cand_y), cc["systeme"], mise))
+    e = cc["equilibre"]
+    cand_e = [p for p in tous if e["cote_selection_min"] <= p["cote"] <= e["cote_selection_max"]
+              and ("SOLIDE" in p["etiquettes"] or "VALUE" in p["etiquettes"])]
+    equilibre = retenir(chercher_combine(libres(cand_e), e["cote_min"], e["cote_max"], e["max_selections"],
+                                         "proba", cc["largeur_recherche"]))
     a = cc["audacieux"]
     cand_a = [p for p in tous
               if a["cote_selection_min"] <= p["cote"] <= a["cote_selection_max"]
@@ -633,7 +575,7 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
                    or (p["proba"] >= 0.5 and (p["ecart"] or 0) >= 0))]
     audacieux = retenir(chercher_combine(libres(cand_a), a["cote_min"], a["cote_max"], a["max_selections"],
                                          "esperance", cc["largeur_recherche"]))
-    out = {"securite": securite, "systeme": systeme, "audacieux": audacieux}
+    out = {"securite": securite, "equilibre": equilibre, "audacieux": audacieux}
     g = cc.get("gros_coup") or {}
     if g.get("actif"):
         # Combiné long assumé (8-10 matchs) : hors limite "2 combinés par match", le plus

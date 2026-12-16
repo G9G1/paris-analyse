@@ -3,11 +3,11 @@
   "2026-12-19"
  ],
  "total": {
-  "n": 10,
+  "n": 9,
   "gagnes": 8,
-  "taux": 0.8,
-  "attendu": 0.67578,
-  "roi": 0.2271
+  "taux": 0.8888888888888888,
+  "attendu": 0.7017,
+  "roi": 0.36344444444444446
  },
  "categories": {
   "etiquette": {
@@ -19,11 +19,11 @@
     "roi": 0.3228333333333333
    },
    "VALUE": {
-    "n": 6,
+    "n": 5,
     "gagnes": 4,
-    "taux": 0.6666666666666666,
-    "attendu": 0.6194666666666667,
-    "roi": 0.18616666666666662
+    "taux": 0.8,
+    "attendu": 0.65486,
+    "roi": 0.4234
    }
   },
   "marche": {
@@ -41,13 +41,6 @@
     "attendu": 0.73065,
     "roi": 0.5685
    },
-   "Les 2 équipes marquent": {
-    "n": 1,
-    "gagnes": 0,
-    "taux": 0.0,
-    "attendu": 0.4425,
-    "roi": -1.0
-   },
    "Victoire sèche": {
     "n": 1,
     "gagnes": 0,
@@ -58,11 +51,11 @@
   },
   "type": {
    "championnat": {
-    "n": 7,
+    "n": 6,
     "gagnes": 5,
-    "taux": 0.7142857142857143,
-    "attendu": 0.6781142857142858,
-    "roi": 0.008142857142857103
+    "taux": 0.8333333333333334,
+    "attendu": 0.7173833333333333,
+    "roi": 0.1761666666666666
    },
    "coupe": {
     "n": 3,
@@ -95,11 +88,11 @@
     "roi": 0.5529999999999999
    },
    "Ligue 1": {
-    "n": 3,
+    "n": 2,
     "gagnes": 2,
-    "taux": 0.6666666666666666,
-    "attendu": 0.6269333333333333,
-    "roi": -0.021000000000000057
+    "taux": 1.0,
+    "attendu": 0.71915,
+    "roi": 0.4684999999999999
    },
    "Serie A": {
     "n": 3,
@@ -120,10 +113,10 @@
    "taux": 1.0,
    "net": 10.98
   },
-  "Combiné audacieux": {
+  "equilibre": {
    "n": 1,
    "gagnes": 0,
-   "attendu": 0.0756,
+   "attendu": 0.2141,
    "mise": 5.0,
    "retour": 0.0,
    "taux": 0.0,
@@ -137,5 +130,5 @@
   "seances": 1
  },
  "corrections": [],
- "resume": "8/10 paris gagnés (80 %, prévu 68 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)"
+ "resume": "8/9 paris gagnés (89 %, prévu 70 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)"
 }

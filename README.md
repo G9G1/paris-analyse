@@ -44,11 +44,26 @@ La clé n'est **jamais** écrite dans le code : le workflow la lit dans un secre
 gh secret set API_FOOTBALL_KEY --repo G9G1/paris-analyse
 ```
 
-## 2 bis. Notifications sur le téléphone (ntfy)
+## 2 bis. 20 € par semaine, le meilleur jour
 
-Après le passage du matin, le script envoie une notification **seulement les jours où il y a des
-combinés à jouer** : « ⚽ À jouer aujourd'hui 19/12 : 4 combinés (20 €) », puis chaque combiné avec
-son **heure limite** (le coup d'envoi de son premier match), la mise, le gain et les paris.
+Le budget est de **20 € par semaine** (4 combinés × 5 €), du lundi au dimanche, joués **un seul jour :
+le meilleur**. Chaque matin, le script compare le programme du jour (matchs des compétitions suivies,
+pondérés par leur priorité) à celui des jours restants de la semaine (1 requête par jour, gardée 2 jours) :
+- on joue aujourd'hui si la journée propose au moins 3 combinés fiables dont le sécurité, et qu'aucun
+  jour restant de la semaine n'est nettement plus chargé (+20 %) ;
+- sinon on attend (« Samedi sera plus intéressant… ») ; une semaine sans rien de fiable = 0 € joué ;
+- **une semaine sans jouer → la semaine suivante, 2 séances possibles** (2 × 20 €), par exemple un
+  soir de Ligue des champions / Ligue Europa puis le week-end. Jamais plus de 2.
+
+Les séances décidées sont notées dans `history/semaine.json`. Le rapport et la page commencent par
+« ✅ Aujourd'hui, on joue » ou « ⏸️ Aujourd'hui, on ne joue pas », avec la raison.
+
+## 2 ter. Notifications sur le téléphone (ntfy)
+
+Le script envoie une notification **seulement le jour choisi pour jouer** (aucune les autres jours) :
+« ⚽ On joue aujourd'hui 19/12 : 4 combinés (20 €) », puis chaque combiné avec son **heure limite**
+(le coup d'envoi de son premier match), la mise, le gain et les paris écrits comme sur Betclic
+(« Double chance : Lens ou Nul », « Nombre de buts : Moins de 3,5 buts »…).
 Titre « 🔥 Grosse journée » (notification prioritaire) quand il y a beaucoup de matchs ou un match de
 sélections / de coupe d'Europe dans les combinés. Le soir (18 h, 20 h 15), une notification
 « 🔄 Mise à jour » seulement si les combinés ont changé (compos, rotation, match reporté).
@@ -133,7 +148,7 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
    fiable = mise gardée.
 5. **Combinés** (jamais deux paris sur le même match, probabilité réelle = produit des probabilités) :
    - **sécurité** : cote 3 à 5, le plus probable, **5 matchs maximum**, sans match à risque surprise ;
-   - **système** (3/4 ou 4/5) : choisi pour rester **gagnant avec un match raté**, avec la mise totale à prévoir ;
+   - **équilibré** (cote 6 à 10) : combiné simple entre le sécurité et l'audacieux ;
    - **audacieux** : cote 15 à 30, meilleure espérance, 5 matchs maximum ;
    - **🎰 gros coup** : 8 à 10 matchs pour viser un gros gain, avec sa (faible) probabilité réelle et
      une petite mise conseillée.
@@ -179,7 +194,8 @@ Le `.json` contient les mêmes informations, structurées (c'est lui que Claude 
 nécessaire) : `site/index.html` (dernier jour) et `site/AAAA-MM-JJ.html` (chaque jour).
 On l'ouvre d'un double-clic après `git pull`. Onglets :
 - **🎯 Ce soir** : ce qu'il faut jouer au total (4 × 5 €) et le gain maximum ;
-- **🛡️ Sécurité, 🔁 Système, 🚀 Audacieux, 🎰 Gros coup** : les paris exacts à saisir sur Betclic, avec
+- **🛡️ Sécurité, ⚖️ Équilibré, 🚀 Audacieux, 🎰 Gros coup** : les paris exacts à saisir sur Betclic
+  (marché puis choix à cliquer, ex. « Double chance » → « Lens ou Nul »), avec
   une case à cocher pour chaque pari saisi, la mise, le gain si ça passe et la chance de passer ;
 - **📋 Matchs** : les matchs jouables (division, favori, avertissements, meilleurs paris) ;
 - **📈 Bilan** : argent misé, récupéré, bilan, réussite par type de pari.
@@ -199,7 +215,8 @@ Tout est modifiable sans toucher au code :
 - `budget` : requêtes par passage ;
 - `modele` : poids du Poisson vs predictions, lissage, malus d'absence, joueurs clés ;
 - `seuils` : SOLIDE, VALUE, match serré, cote minimale ;
-- `combines` : fourchettes de cotes, nombre de sélections, système, gros coup ;
+- `combines` : fourchettes de cotes, nombre de sélections, équilibré, gros coup ;
+- `semaine` : budget par séance, 2 séances max après une semaine sans jeu, combinés minimum ;
 - `coupes` : malus du risque surprise, seuil de rotation ; `divisions` : niveau de chaque championnat ;
 - `suivi` : nombre de paris et écart à partir desquels une catégorie est jugée sous-performante.
 

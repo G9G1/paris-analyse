@@ -291,7 +291,7 @@ rapport:
 
 combines:
   largeur_recherche: 300
-  # Mes mises : 5 € par combiné, 4 combinés (sécurité, système, audacieux, gros coup)
+  # Mes mises : 5 € par combiné, 4 combinés (sécurité, équilibré, audacieux, gros coup)
   # = 20 € par séance, une séance par semaine environ.
   mise_par_combine: 5.0
   # Jamais plus de 5 matchs par combiné (à 9-10 matchs, une seule surprise fait tout tomber).
@@ -323,15 +323,27 @@ combines:
     cote_selection_min: 1.20
     cote_selection_max: 2.50
     proba_selection_min: 0.50
-  # Système : toutes les combinaisons de k matchs parmi n (ex. 3/4 = 4 combinés de 3).
-  # On ne retient que des sélections qui restent rentables avec UN match raté.
-  systeme:
-    formats: [[3, 4], [4, 5]]
-    # La mise du combiné (5 €) est répartie sur les combinaisons : 3/4 -> 4 × 1,25 €, 4/5 -> 5 × 1 €.
-    cote_selection_min: 1.40
-    cote_selection_max: 2.30
-    proba_selection_min: 0.55
-    nb_candidats: 12            # meilleurs paris (1 par match) parmi lesquels on cherche
+  # "Équilibré" : combiné simple entre la sécurité et l'audacieux (le plus probable à cote 6-10).
+  equilibre:
+    cote_min: 6.0
+    cote_max: 10.0
+    max_selections: 5
+    cote_selection_min: 1.25
+    cote_selection_max: 2.40
+
+# Mon budget : 20 € par semaine (lundi -> dimanche), joués le MEILLEUR jour de la semaine.
+# Une semaine sans jouer -> la semaine suivante on peut faire 2 séances (2 × 20 €) si le
+# programme est chargé (Ligue des champions, Ligue Europa, gros week-end…).
+semaine:
+  budget_seance: 20.0
+  max_seances_semaine: 2       # 1 + 1 reportée d'une semaine sans jeu
+  # Une journée n'est "jouable" que si elle propose au moins ce nombre de combinés,
+  # dont le sécurité.
+  min_combines: 3
+  # Programme des jours suivants (1 requête par jour, gardé en mémoire 2 jours).
+  regarder_jours: 6
+  # Poids d'un match dans le "programme" d'un jour, selon la priorité de la compétition.
+  poids_priorite: { 1: 3, 2: 2, 3: 1 }
 
 # Notifications sur le téléphone via ntfy (appli gratuite, sans compte : https://ntfy.sh).
 # Le nom du "topic" sert de mot de passe : il est dans le secret GitHub NTFY_TOPIC,
@@ -339,8 +351,8 @@ combines:
 notifications:
   actif: true
   serveur: "https://ntfy.sh/"
-  # Matin : notification seulement s'il y a au moins un combiné à jouer.
-  si_rien_a_jouer: false
+  # Matin : notification SEULEMENT le jour choisi pour jouer (voir "semaine"),
+  # jamais les autres jours.
   # Soir / tardif : notification seulement si les combinés ont changé depuis la dernière
   # (compos, rotation, match reporté…).
   mises_a_jour: true
