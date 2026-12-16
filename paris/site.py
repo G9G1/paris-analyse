@@ -227,8 +227,6 @@ details summary{cursor:pointer;color:var(--doux);font-size:13px;margin-top:8px}
 <nav id="onglets"></nav>
 <main id="contenu"></main>
 <div id="info" role="tooltip"></div>
-<div class="pied">Estimations statistiques, pas des certitudes. Vérifie toujours la cote sur Betclic avant de valider.<br>
-Joue de façon responsable : Joueurs Info Service 09 74 75 13 13.</div>
 <script>
 const D = __DONNEES__;
 const pc = x => x == null ? "–" : (x < 0.1 ? (x * 100).toFixed(1).replace(".", ",") : Math.round(x * 100)) + " %";
