@@ -131,7 +131,7 @@ nav button:hover{color:var(--texte);background:rgba(255,255,255,.05)}
 nav button.actif{color:#fff;background:linear-gradient(135deg,rgba(79,138,245,.35),rgba(35,168,120,.25));border-color:var(--bord2);box-shadow:0 4px 18px rgba(79,138,245,.25)}
 nav button.vide{opacity:.45}
 main{max-width:960px;margin:auto;padding:8px 16px 16px}
-section{display:none}section.actif{display:block;animation:fondu .45s ease}
+section{display:none}section.actif{display:block;animation:fondu .45s ease both}
 @keyframes fondu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .carte{position:relative;background:var(--carte);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bord);border-radius:18px;padding:16px 18px;margin-bottom:14px;transition:transform .25s,border-color .25s,box-shadow .25s}
 .anim{opacity:0;transform:translateY(16px)}
@@ -295,7 +295,14 @@ function compteurs(racine) {
 }
 // Apparitions en cascade, jauges et barres qui se remplissent
 function animer(racine) {
-  racine.querySelectorAll(".anim").forEach((el, i) => { el.style.setProperty("--d", (i * 0.07) + "s"); el.classList.add("vu"); });
+  const cartes = [...racine.querySelectorAll(".anim")];
+  cartes.forEach((el, i) => {
+    el.style.setProperty("--d", (i * 0.07) + "s"); el.classList.add("vu");
+    // Une fois apparue, la carte reste visible pour de bon : sur téléphone, revenir sur un onglet
+    // relançait l'animation sans la finir et laissait les cartes invisibles.
+    el.addEventListener("animationend", () => el.classList.remove("anim", "vu"), {once: true});
+  });
+  setTimeout(() => cartes.forEach(el => el.classList.remove("anim", "vu")), 600 + cartes.length * 70);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     racine.querySelectorAll(".jauge .val").forEach(c => c.style.strokeDashoffset = c.dataset.fin);
     racine.querySelectorAll("[data-largeur]").forEach(b => b.style.width = b.dataset.largeur);
