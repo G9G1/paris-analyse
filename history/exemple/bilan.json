@@ -113,7 +113,7 @@
    "taux": 1.0,
    "net": 10.98
   },
-  "equilibre": {
+  "Combiné équilibré": {
    "n": 1,
    "gagnes": 0,
    "attendu": 0.2141,
@@ -127,7 +127,15 @@
   "mise": 10.0,
   "retour": 15.98,
   "net": 5.98,
-  "seances": 1
+  "seances": 1,
+  "evolution": [
+   {
+    "date": "2026-12-19",
+    "mise": 10.0,
+    "retour": 15.98,
+    "cumul": 5.98
+   }
+  ]
  },
  "corrections": [],
  "resume": "8/9 paris gagnés (89 %, prévu 70 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)"

@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 STATUTS_FINIS = {"FT", "AET", "PEN"}
 STATUTS_ANNULES = {"PST", "CANC", "ABD", "AWD", "WO"}
 SOURCES = {"top_solides": "Top solides", "top_value": "Top value"}
-NOMS_COMBINES = {"securite": "Combiné sécurité", "systeme": "Système", "audacieux": "Combiné audacieux",
+NOMS_COMBINES = {"securite": "Combiné sécurité", "equilibre": "Combiné équilibré", "systeme": "Système", "audacieux": "Combiné audacieux",
                  "gros_coup": "Gros coup (8-10 matchs)"}
 
 
@@ -201,6 +201,15 @@ def calculer_bilan(historique: list[dict], cfg: dict) -> dict:
              "retour": round(sum(s["retour"] for s in combis.values()), 2)}
     euros["net"] = round(euros["retour"] - euros["mise"], 2)
     euros["seances"] = sum(1 for h in historique if any(c.get("mise") for c in h["combines"]))
+    # Courbe de la cagnotte : bilan cumulé séance après séance (pour la page web).
+    cumul, evolution = 0.0, []
+    for h in sorted(historique, key=lambda h: h.get("date", "")):
+        m = sum(c["mise"] for c in h["combines"] if c.get("mise") and c.get("retour") is not None)
+        if m:
+            r = sum(c["retour"] for c in h["combines"] if c.get("mise") and c.get("retour") is not None)
+            cumul += r - m
+            evolution.append({"date": h.get("date"), "mise": round(m, 2), "retour": round(r, 2), "cumul": round(cumul, 2)})
+    euros["evolution"] = evolution
     total = _stat(paris)
     resume = None
     if total["n"]:

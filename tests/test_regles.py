@@ -227,4 +227,6 @@ def test_bilan_en_euros():
     assert c["systeme"]["resultat"] == "gagne" and c["systeme"]["retour"] == pytest.approx(10.0)
     from paris.__main__ import charger_config
     b = calculer_bilan([e], charger_config())
+    evolution = b["euros"].pop("evolution")
     assert b["euros"] == {"mise": 10.0, "retour": 10.0, "net": 0.0, "seances": 1}
+    assert len(evolution) == 1 and evolution[0]["cumul"] == 0.0  # courbe de la cagnotte (page web)

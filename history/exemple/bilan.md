@@ -45,7 +45,7 @@ Réglés sur le score à 90 min (t. rég) : un match de coupe nul à la 90e est 
 | Combiné | Joués | Gagnés | Réussite | Prévu | Misé | Récupéré | Bilan |
 |---|---|---|---|---|---|---|---|
 | Combiné sécurité | 1 | 1 | 100 % | 33 % | 5,00 € | 15,98 € | +10,98 € |
-| equilibre | 1 | 0 | 0 % | 21 % | 5,00 € | 0,00 € | -5,00 € |
+| Combiné équilibré | 1 | 0 | 0 % | 21 % | 5,00 € | 0,00 € | -5,00 € |
 
 _Montants calculés avec les cotes moyennes du rapport : sur Betclic, le gain réel peut être un peu plus bas. Le bilan suppose que tous les combinés proposés ont été joués à la mise habituelle._
 
