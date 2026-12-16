@@ -199,8 +199,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run and mode == "matin":
         etat_semaine = {"debut": None, "seances": [], "programme": {}}  # exemple reparti de zéro
     etat_semaine["debut"] = etat_semaine.get("debut") or date
-    if mode == "matin":
+    if mode == "matin" or "semaine" not in donnees:
         # Programme des jours restants de la semaine (avant la collecte : quelques requêtes au plus).
+        # Aussi le soir si le passage du matin n'a pas eu lieu : sinon le choix du jour de jeu
+        # se ferait sans connaître les jours suivants.
         semaine.mettre_a_jour_programme(client, cfg, etat_semaine, jour)
 
     log.info("Passage %s du %s (budget %d requêtes)", mode, date, budget)
