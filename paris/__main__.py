@@ -60,7 +60,9 @@ def choisir_mode_auto(maintenant: datetime, donnees: dict) -> str | None:
     """
     faits = {p["mode"] for p in donnees.get("passages", [])}
     h = maintenant.hour
-    if 8 <= h < 13 and "matin" not in faits:
+    if 8 <= h < 23 and "matin" not in faits:
+        # Passage du matin manqué (panne, premier jour…) : on fait d'abord l'analyse complète,
+        # le passage du soir seul n'aurait ni assez de requêtes ni les cotes du jour.
         return "matin"
     if 18 <= h < 20 and "soir" not in faits:
         return "soir"

@@ -205,6 +205,8 @@ def test_mode_auto():
     rien = {"passages": []}
     assert choisir_mode_auto(datetime(2026, 12, 19, 7, 30, tzinfo=PARIS), rien) is None
     assert choisir_mode_auto(datetime(2026, 12, 19, 8, 40, tzinfo=PARIS), rien) == "matin"
+    # Matin manqué : le passage de 18 h fait l'analyse complète
+    assert choisir_mode_auto(datetime(2026, 12, 19, 18, 5, tzinfo=PARIS), rien) == "matin"
     fait = {"passages": [{"mode": "matin"}]}
     assert choisir_mode_auto(datetime(2026, 12, 19, 9, 35, tzinfo=PARIS), fait) is None  # 2e cron (heure d'été)
     assert choisir_mode_auto(datetime(2026, 12, 19, 17, 5, tzinfo=PARIS), fait) is None
