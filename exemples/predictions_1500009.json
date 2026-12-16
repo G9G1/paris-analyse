@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500009"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 94,
+     "name": "Rennes",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Rennes or draw",
+    "percent": {
+     "home": "50%",
+     "draw": "50%",
+     "away": "0%"
+    }
+   },
+   "league": {
+    "id": 66,
+    "name": "Coupe de France",
+    "country": "France",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 94,
+     "name": "Rennes",
+     "logo": "",
+     "last_5": {
+      "played": 0,
+      "form": "0%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 0,
+        "average": "0.0"
+       },
+       "against": {
+        "total": 0,
+        "average": "0.0"
+       }
+      }
+     },
+     "league": {
+      "form": null,
+      "fixtures": {
+       "played": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "wins": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "draws": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "loses": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 0,
+         "away": 0,
+         "total": 0
+        },
+        "average": {
+         "home": "0.0",
+         "away": "0.0",
+         "total": "0.0"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 0,
+         "away": 0,
+         "total": 0
+        },
+        "average": {
+         "home": "0.0",
+         "away": "0.0",
+         "total": "0.0"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 106,
+     "name": "Stade Brestois 29",
+     "logo": "",
+     "last_5": {
+      "played": 0,
+      "form": "0%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 0,
+        "average": "0.0"
+       },
+       "against": {
+        "total": 0,
+        "average": "0.0"
+       }
+      }
+     },
+     "league": {
+      "form": null,
+      "fixtures": {
+       "played": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "wins": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "draws": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "loses": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 0,
+         "away": 0,
+         "total": 0
+        },
+        "average": {
+         "home": "0.0",
+         "away": "0.0",
+         "total": "0.0"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 0,
+         "away": 0,
+         "total": 0
+        },
+        "average": {
+         "home": "0.0",
+         "away": "0.0",
+         "total": "0.0"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400090,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 66,
+      "name": "Coupe de France",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 94,
+       "name": "Rennes"
+      },
+      "away": {
+       "id": 106,
+       "name": "Stade Brestois 29"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400091,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 66,
+      "name": "Coupe de France",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 106,
+       "name": "Stade Brestois 29"
+      },
+      "away": {
+       "id": 94,
+       "name": "Rennes"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400092,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 66,
+      "name": "Coupe de France",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 94,
+       "name": "Rennes"
+      },
+      "away": {
+       "id": 106,
+       "name": "Stade Brestois 29"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400093,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 66,
+      "name": "Coupe de France",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 106,
+       "name": "Stade Brestois 29"
+      },
+      "away": {
+       "id": 94,
+       "name": "Rennes"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400094,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 66,
+      "name": "Coupe de France",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 94,
+       "name": "Rennes"
+      },
+      "away": {
+       "id": 106,
+       "name": "Stade Brestois 29"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 2
+     }
+    }
+   ]
+  }
+ ]
+}

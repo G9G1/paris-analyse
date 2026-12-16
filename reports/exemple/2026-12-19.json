@@ -1,0 +1,2671 @@
+{
+ "date": "2026-12-19",
+ "genere_le": "2026-12-19T08:30+01:00",
+ "passages": [
+  {
+   "mode": "matin",
+   "heure": "2026-12-19T08:30+01:00",
+   "appels": 20,
+   "restant_jour": 80
+  }
+ ],
+ "alertes": [],
+ "nb_matchs": 10,
+ "nb_jouables": 9,
+ "top_solides": [
+  {
+   "code": "1N",
+   "libelle": "Rennes ou nul (t. rég)",
+   "proba": 0.8338,
+   "cote": 1.327,
+   "proba_cote": 0.7062,
+   "ecart": 0.1277,
+   "esperance": 0.1065,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500009,
+   "match": "Rennes - Stade Brestois 29",
+   "heure": "21:00",
+   "competition": "Coupe de France"
+  },
+  {
+   "code": "12",
+   "libelle": "Arsenal ou Everton (t. rég)",
+   "proba": 0.8178,
+   "cote": 1.18,
+   "proba_cote": 0.7939,
+   "ecart": 0.0239,
+   "esperance": -0.035,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500001,
+   "match": "Arsenal - Everton",
+   "heure": "13:30",
+   "competition": "Premier League"
+  },
+  {
+   "code": "1N",
+   "libelle": "Inter ou nul (t. rég)",
+   "proba": 0.8171,
+   "cote": 1.23,
+   "proba_cote": 0.7507,
+   "ecart": 0.0664,
+   "esperance": 0.0051,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500007,
+   "match": "Inter - Lazio",
+   "heure": "20:45",
+   "competition": "Serie A"
+  },
+  {
+   "code": "1",
+   "libelle": "Victoire Bayern München (t. rég)",
+   "proba": 0.8147,
+   "cote": 1.183,
+   "proba_cote": 0.7922,
+   "ecart": 0.0225,
+   "esperance": -0.0362,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500003,
+   "match": "Bayern München - FSV Mainz 05",
+   "heure": "15:30",
+   "competition": "Bundesliga"
+  },
+  {
+   "code": "1N",
+   "libelle": "Lens ou nul (t. rég)",
+   "proba": 0.8115,
+   "cote": 1.263,
+   "proba_cote": 0.7426,
+   "ecart": 0.0689,
+   "esperance": 0.025,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500005,
+   "match": "Lens - Nantes",
+   "heure": "17:00",
+   "competition": "Ligue 1"
+  },
+  {
+   "code": "1N",
+   "libelle": "Paris Saint Germain ou nul (t. rég)",
+   "proba": 0.8065,
+   "cote": 1.16,
+   "proba_cote": 0.8095,
+   "ecart": -0.003,
+   "esperance": -0.0644,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500008,
+   "match": "Paris Saint Germain - Lyon",
+   "heure": "21:00",
+   "competition": "Ligue 1"
+  },
+  {
+   "code": "1N",
+   "libelle": "Saint Etienne ou nul (t. rég)",
+   "proba": 0.7962,
+   "cote": 1.287,
+   "proba_cote": 0.7473,
+   "ecart": 0.0489,
+   "esperance": 0.0247,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500002,
+   "match": "Saint Etienne - Red Star FC 93",
+   "heure": "15:00",
+   "competition": "Ligue 2"
+  },
+  {
+   "code": "12",
+   "libelle": "Al-Nassr ou Al-Fayha (t. rég)",
+   "proba": 0.7788,
+   "cote": 1.173,
+   "proba_cote": 0.8062,
+   "ecart": -0.0274,
+   "esperance": -0.0865,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500004,
+   "match": "Al-Nassr - Al-Fayha",
+   "heure": "16:00",
+   "competition": "Saudi Pro League"
+  },
+  {
+   "code": "-3.5",
+   "libelle": "Moins de 3,5 buts (t. rég)",
+   "proba": 0.7456,
+   "cote": 1.553,
+   "proba_cote": 0.6218,
+   "ecart": 0.1238,
+   "esperance": 0.1579,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500006,
+   "match": "Real Madrid - Getafe",
+   "heure": "18:30",
+   "competition": "LaLiga"
+  }
+ ],
+ "top_value": [
+  {
+   "code": "-3.5",
+   "libelle": "Moins de 3,5 buts (t. rég)",
+   "proba": 0.7456,
+   "cote": 1.553,
+   "proba_cote": 0.6218,
+   "ecart": 0.1238,
+   "esperance": 0.1579,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500006,
+   "match": "Real Madrid - Getafe",
+   "heure": "18:30",
+   "competition": "LaLiga"
+  },
+  {
+   "code": "1",
+   "libelle": "Victoire Arsenal (t. rég)",
+   "proba": 0.7263,
+   "cote": 1.433,
+   "proba_cote": 0.6511,
+   "ecart": 0.0751,
+   "esperance": 0.0408,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500001,
+   "match": "Arsenal - Everton",
+   "heure": "13:30",
+   "competition": "Premier League"
+  },
+  {
+   "code": "-3.5",
+   "libelle": "Moins de 3,5 buts (t. rég)",
+   "proba": 0.6076,
+   "cote": 1.777,
+   "proba_cote": 0.5341,
+   "ecart": 0.0735,
+   "esperance": 0.0797,
+   "etiquettes": [
+    "VALUE"
+   ],
+   "match_id": 1500008,
+   "match": "Paris Saint Germain - Lyon",
+   "heure": "21:00",
+   "competition": "Ligue 1"
+  },
+  {
+   "code": "1N",
+   "libelle": "Lens ou nul (t. rég)",
+   "proba": 0.8115,
+   "cote": 1.263,
+   "proba_cote": 0.7426,
+   "ecart": 0.0689,
+   "esperance": 0.025,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500005,
+   "match": "Lens - Nantes",
+   "heure": "17:00",
+   "competition": "Ligue 1"
+  },
+  {
+   "code": "1N",
+   "libelle": "Inter ou nul (t. rég)",
+   "proba": 0.8171,
+   "cote": 1.23,
+   "proba_cote": 0.7507,
+   "ecart": 0.0664,
+   "esperance": 0.0051,
+   "etiquettes": [
+    "SOLIDE",
+    "VALUE"
+   ],
+   "match_id": 1500007,
+   "match": "Inter - Lazio",
+   "heure": "20:45",
+   "competition": "Serie A"
+  }
+ ],
+ "combines": {
+  "securite": {
+   "selections": [
+    {
+     "code": "12",
+     "libelle": "Arsenal ou Everton (t. rég)",
+     "proba": 0.8178,
+     "cote": 1.18,
+     "proba_cote": 0.7939,
+     "ecart": 0.0239,
+     "esperance": -0.035,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1500001,
+     "match": "Arsenal - Everton",
+     "heure": "13:30",
+     "competition": "Premier League"
+    },
+    {
+     "code": "1N",
+     "libelle": "Lens ou nul (t. rég)",
+     "proba": 0.8115,
+     "cote": 1.263,
+     "proba_cote": 0.7426,
+     "ecart": 0.0689,
+     "esperance": 0.025,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500005,
+     "match": "Lens - Nantes",
+     "heure": "17:00",
+     "competition": "Ligue 1"
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7456,
+     "cote": 1.553,
+     "proba_cote": 0.6218,
+     "ecart": 0.1238,
+     "esperance": 0.1579,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500006,
+     "match": "Real Madrid - Getafe",
+     "heure": "18:30",
+     "competition": "LaLiga"
+    },
+    {
+     "code": "1N",
+     "libelle": "Rennes ou nul (t. rég)",
+     "proba": 0.8338,
+     "cote": 1.327,
+     "proba_cote": 0.7062,
+     "ecart": 0.1277,
+     "esperance": 0.1065,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1500009,
+     "match": "Rennes - Stade Brestois 29",
+     "heure": "21:00",
+     "competition": "Coupe de France"
+    }
+   ],
+   "cote_totale": 3.07,
+   "proba": 0.4126,
+   "esperance": 0.2672
+  },
+  "audacieux": {
+   "selections": [
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.5912,
+     "cote": 1.81,
+     "proba_cote": 0.5186,
+     "ecart": 0.0726,
+     "esperance": 0.07,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500001,
+     "match": "Arsenal - Everton",
+     "heure": "13:30",
+     "competition": "Premier League"
+    },
+    {
+     "code": "1",
+     "libelle": "Victoire Lens (t. rég)",
+     "proba": 0.5401,
+     "cote": 1.96,
+     "proba_cote": 0.4824,
+     "ecart": 0.0578,
+     "esperance": 0.0587,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500005,
+     "match": "Lens - Nantes",
+     "heure": "17:00",
+     "competition": "Ligue 1"
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7456,
+     "cote": 1.553,
+     "proba_cote": 0.6218,
+     "ecart": 0.1238,
+     "esperance": 0.1579,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ],
+     "match_id": 1500006,
+     "match": "Real Madrid - Getafe",
+     "heure": "18:30",
+     "competition": "LaLiga"
+    },
+    {
+     "code": "1",
+     "libelle": "Victoire Inter (t. rég)",
+     "proba": 0.5811,
+     "cote": 1.797,
+     "proba_cote": 0.5164,
+     "ecart": 0.0647,
+     "esperance": 0.0443,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500007,
+     "match": "Inter - Lazio",
+     "heure": "20:45",
+     "competition": "Serie A"
+    },
+    {
+     "code": "1N",
+     "libelle": "Rennes ou nul (t. rég)",
+     "proba": 0.8338,
+     "cote": 1.327,
+     "proba_cote": 0.7062,
+     "ecart": 0.1277,
+     "esperance": 0.1065,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1500009,
+     "match": "Rennes - Stade Brestois 29",
+     "heure": "21:00",
+     "competition": "Coupe de France"
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.6076,
+     "cote": 1.777,
+     "proba_cote": 0.5341,
+     "ecart": 0.0735,
+     "esperance": 0.0797,
+     "etiquettes": [
+      "VALUE"
+     ],
+     "match_id": 1500008,
+     "match": "Paris Saint Germain - Lyon",
+     "heure": "21:00",
+     "competition": "Ligue 1"
+    }
+   ],
+   "cote_totale": 23.35,
+   "proba": 0.0701,
+   "esperance": 0.6363
+  }
+ },
+ "matchs": [
+  {
+   "id": 1500001,
+   "heure": "13:30",
+   "timestamp": 1797683400,
+   "competition": "Premier League",
+   "competition_id": 39,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 17",
+   "domicile": "Arsenal",
+   "exterieur": "Everton",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 2.28,
+    "ext": 0.61
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Arsenal",
+    "proba": 0.7263
+   },
+   "conseil_api": "Double chance : Arsenal or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "D V V N V",
+     "bilan": "7V 2N 1D",
+     "buts": "32-11",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "N D D N V",
+     "bilan": "2V 3N 5D",
+     "buts": "15-24",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "57%",
+    "ext": "32%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Premier League",
+     "dom": "Everton",
+     "ext": "Arsenal",
+     "score": "2-0"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Premier League",
+     "dom": "Arsenal",
+     "ext": "Everton",
+     "score": "0-0"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Premier League",
+     "dom": "Everton",
+     "ext": "Arsenal",
+     "score": "0-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Premier League",
+     "dom": "Arsenal",
+     "ext": "Everton",
+     "score": "1-0"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Premier League",
+     "dom": "Arsenal",
+     "ext": "Everton",
+     "score": "0-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0717,
+    "+1.5/-1.5": 0.0635,
+    "+2.5/-2.5": 0.0643,
+    "+3.5/-3.5": 0.0485,
+    "BTTS_oui/BTTS_non": 0.0653
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Arsenal (t. rég)",
+     "proba": 0.7263,
+     "cote": 1.433,
+     "proba_cote": 0.6511,
+     "ecart": 0.0751,
+     "esperance": 0.0408,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.1822,
+     "cote": 4.527,
+     "proba_cote": 0.2061,
+     "ecart": -0.0239,
+     "esperance": -0.175,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Everton (t. rég)",
+     "proba": 0.0915,
+     "cote": 6.537,
+     "proba_cote": 0.1427,
+     "ecart": -0.0513,
+     "esperance": -0.402,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Arsenal ou nul (t. rég)",
+     "proba": 0.9085,
+     "cote": 1.103,
+     "proba_cote": 0.8573,
+     "ecart": 0.0513,
+     "esperance": 0.0021,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Arsenal ou Everton (t. rég)",
+     "proba": 0.8178,
+     "cote": 1.18,
+     "proba_cote": 0.7939,
+     "ecart": 0.0239,
+     "esperance": -0.035,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Everton (t. rég)",
+     "proba": 0.2737,
+     "cote": 2.75,
+     "proba_cote": 0.3489,
+     "ecart": -0.0751,
+     "esperance": -0.2473,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.783,
+     "cote": 1.223,
+     "proba_cote": 0.7688,
+     "ecart": 0.0141,
+     "esperance": -0.0424,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.5505,
+     "cote": 1.78,
+     "proba_cote": 0.5279,
+     "ecart": 0.0226,
+     "esperance": -0.0201,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.6731,
+     "cote": 1.387,
+     "proba_cote": 0.6876,
+     "ecart": -0.0146,
+     "esperance": -0.0665,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.4088,
+     "cote": 1.95,
+     "proba_cote": 0.4814,
+     "ecart": -0.0726,
+     "esperance": -0.2028,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.5912,
+     "cote": 1.81,
+     "proba_cote": 0.5186,
+     "ecart": 0.0726,
+     "esperance": 0.07,
+     "etiquettes": [
+      "VALUE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1500010,
+   "heure": "14:00",
+   "timestamp": 1797685200,
+   "competition": "Serie B",
+   "competition_id": 136,
+   "type": "championnat",
+   "priorite": 3,
+   "tour": "Regular Season - 17",
+   "domicile": "Sampdoria",
+   "exterieur": "Bari",
+   "etat": "annule",
+   "etat_libelle": "⛔ REPORTÉ / ANNULÉ",
+   "statut_api": "PST",
+   "score": null,
+   "jouable": false,
+   "a_eviter": [
+    "données manquantes (ni predictions ni stats)"
+   ],
+   "notes": [],
+   "sources": [],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": null,
+   "conseil_api": null,
+   "stats": {
+    "dom": null,
+    "ext": null
+   },
+   "forme_5": {
+    "dom": null,
+    "ext": null
+   },
+   "h2h": [],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": null,
+   "cotes_maj": null,
+   "marges": {},
+   "marches": []
+  },
+  {
+   "id": 1500002,
+   "heure": "15:00",
+   "timestamp": 1797688800,
+   "competition": "Ligue 2",
+   "competition_id": 62,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 17",
+   "domicile": "Saint Etienne",
+   "exterieur": "Red Star FC 93",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 1.72,
+    "ext": 0.95
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Saint Etienne",
+    "proba": 0.5273
+   },
+   "conseil_api": "Double chance : Saint Etienne or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "N V V D N",
+     "bilan": "5V 3N 2D",
+     "buts": "24-17",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "N D V D N",
+     "bilan": "2V 4N 4D",
+     "buts": "17-22",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "74%",
+    "ext": "65%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Ligue 2",
+     "dom": "Red Star FC 93",
+     "ext": "Saint Etienne",
+     "score": "1-2"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Ligue 2",
+     "dom": "Saint Etienne",
+     "ext": "Red Star FC 93",
+     "score": "0-2"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Ligue 2",
+     "dom": "Red Star FC 93",
+     "ext": "Saint Etienne",
+     "score": "3-1"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Ligue 2",
+     "dom": "Saint Etienne",
+     "ext": "Red Star FC 93",
+     "score": "1-0"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Ligue 2",
+     "dom": "Saint Etienne",
+     "ext": "Red Star FC 93",
+     "score": "2-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0581,
+    "+1.5/-1.5": 0.0476,
+    "+2.5/-2.5": 0.0548,
+    "+3.5/-3.5": 0.061,
+    "BTTS_oui/BTTS_non": 0.0449
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Saint Etienne (t. rég)",
+     "proba": 0.5273,
+     "cote": 1.927,
+     "proba_cote": 0.4905,
+     "ecart": 0.0368,
+     "esperance": 0.016,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2689,
+     "cote": 3.68,
+     "proba_cote": 0.2568,
+     "ecart": 0.0121,
+     "esperance": -0.0103,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Red Star FC 93 (t. rég)",
+     "proba": 0.2038,
+     "cote": 3.74,
+     "proba_cote": 0.2527,
+     "ecart": -0.0489,
+     "esperance": -0.2378,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Saint Etienne ou nul (t. rég)",
+     "proba": 0.7962,
+     "cote": 1.287,
+     "proba_cote": 0.7473,
+     "ecart": 0.0489,
+     "esperance": 0.0247,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Saint Etienne ou Red Star FC 93 (t. rég)",
+     "proba": 0.7311,
+     "cote": 1.28,
+     "proba_cote": 0.7432,
+     "ecart": -0.0121,
+     "esperance": -0.0642,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Red Star FC 93 (t. rég)",
+     "proba": 0.4727,
+     "cote": 1.84,
+     "proba_cote": 0.5095,
+     "ecart": -0.0368,
+     "esperance": -0.1301,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.7465,
+     "cote": 1.343,
+     "proba_cote": 0.7107,
+     "ecart": 0.0358,
+     "esperance": 0.0026,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.4999,
+     "cote": 2.083,
+     "proba_cote": 0.4551,
+     "ecart": 0.0448,
+     "esperance": 0.0413,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7199,
+     "cote": 1.233,
+     "proba_cote": 0.7644,
+     "ecart": -0.0445,
+     "esperance": -0.1124,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.5044,
+     "cote": 1.957,
+     "proba_cote": 0.489,
+     "ecart": 0.0154,
+     "esperance": -0.0128,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4956,
+     "cote": 1.873,
+     "proba_cote": 0.511,
+     "ecart": -0.0154,
+     "esperance": -0.0718,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1500003,
+   "heure": "15:30",
+   "timestamp": 1797690600,
+   "competition": "Bundesliga",
+   "competition_id": 78,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 15",
+   "domicile": "Bayern München",
+   "exterieur": "FSV Mainz 05",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 3.16,
+    "ext": 0.81
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Bayern München",
+    "proba": 0.8147
+   },
+   "conseil_api": "Double chance : Bayern München or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V V D V",
+     "bilan": "8V 1N 1D",
+     "buts": "43-14",
+     "matchs": 14
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "N D N D V",
+     "bilan": "2V 3N 5D",
+     "buts": "14-24",
+     "matchs": 14
+    }
+   },
+   "forme_5": {
+    "dom": "49%",
+    "ext": "83%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Bundesliga",
+     "dom": "FSV Mainz 05",
+     "ext": "Bayern München",
+     "score": "0-2"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Bundesliga",
+     "dom": "Bayern München",
+     "ext": "FSV Mainz 05",
+     "score": "1-1"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Bundesliga",
+     "dom": "FSV Mainz 05",
+     "ext": "Bayern München",
+     "score": "1-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Bundesliga",
+     "dom": "Bayern München",
+     "ext": "FSV Mainz 05",
+     "score": "2-2"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Bundesliga",
+     "dom": "Bayern München",
+     "ext": "FSV Mainz 05",
+     "score": "0-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.067,
+    "+1.5/-1.5": 0.0732,
+    "+2.5/-2.5": 0.0714,
+    "+3.5/-3.5": 0.0816,
+    "BTTS_oui/BTTS_non": 0.0611
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Bayern München (t. rég)",
+     "proba": 0.8147,
+     "cote": 1.183,
+     "proba_cote": 0.7922,
+     "ecart": 0.0225,
+     "esperance": -0.0362,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.1042,
+     "cote": 7.34,
+     "proba_cote": 0.1277,
+     "ecart": -0.0235,
+     "esperance": -0.2352,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire FSV Mainz 05 (t. rég)",
+     "proba": 0.0811,
+     "cote": 11.703,
+     "proba_cote": 0.0801,
+     "ecart": 0.001,
+     "esperance": -0.0507,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Bayern München ou nul (t. rég)",
+     "proba": 0.9189,
+     "cote": 1.02,
+     "proba_cote": 0.9199,
+     "ecart": -0.001,
+     "esperance": -0.0627,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Bayern München ou FSV Mainz 05 (t. rég)",
+     "proba": 0.8958,
+     "cote": 1.047,
+     "proba_cote": 0.8723,
+     "ecart": 0.0235,
+     "esperance": -0.0621,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou FSV Mainz 05 (t. rég)",
+     "proba": 0.1853,
+     "cote": 4.513,
+     "proba_cote": 0.2078,
+     "ecart": -0.0225,
+     "esperance": -0.1637,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.9059,
+     "cote": 1.033,
+     "proba_cote": 0.902,
+     "ecart": 0.0039,
+     "esperance": -0.0642,
+     "etiquettes": []
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.7569,
+     "cote": 1.26,
+     "proba_cote": 0.7407,
+     "ecart": 0.0161,
+     "esperance": -0.0463,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.4402,
+     "cote": 2.037,
+     "proba_cote": 0.4539,
+     "ecart": -0.0137,
+     "esperance": -0.1033,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.5305,
+     "cote": 1.67,
+     "proba_cote": 0.5643,
+     "ecart": -0.0338,
+     "esperance": -0.114,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4695,
+     "cote": 2.163,
+     "proba_cote": 0.4357,
+     "ecart": 0.0338,
+     "esperance": 0.0155,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1500004,
+   "heure": "16:00",
+   "timestamp": 1797692400,
+   "competition": "Saudi Pro League",
+   "competition_id": 307,
+   "type": "championnat",
+   "priorite": 2,
+   "tour": "Regular Season - 12",
+   "domicile": "Al-Nassr",
+   "exterieur": "Al-Fayha",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 2.21,
+    "ext": 0.99
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Al-Nassr",
+    "proba": 0.625
+   },
+   "conseil_api": "Double chance : Al-Nassr or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V N V V V",
+     "bilan": "8V 1N 1D",
+     "buts": "33-15",
+     "matchs": 15
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "D N N D D",
+     "bilan": "1V 4N 5D",
+     "buts": "20-24",
+     "matchs": 15
+    }
+   },
+   "forme_5": {
+    "dom": "64%",
+    "ext": "38%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Pro League",
+     "dom": "Al-Fayha",
+     "ext": "Al-Nassr",
+     "score": "0-1"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "1-0"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Pro League",
+     "dom": "Al-Fayha",
+     "ext": "Al-Nassr",
+     "score": "1-1"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "0-2"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "3-0"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0595,
+    "+1.5/-1.5": 0.0626,
+    "+2.5/-2.5": 0.0602,
+    "+3.5/-3.5": 0.0743,
+    "BTTS_oui/BTTS_non": 0.0501
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Al-Nassr (t. rég)",
+     "proba": 0.625,
+     "cote": 1.467,
+     "proba_cote": 0.6434,
+     "ecart": -0.0183,
+     "esperance": -0.0831,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2212,
+     "cote": 4.87,
+     "proba_cote": 0.1938,
+     "ecart": 0.0274,
+     "esperance": 0.0773,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Al-Fayha (t. rég)",
+     "proba": 0.1537,
+     "cote": 5.797,
+     "proba_cote": 0.1628,
+     "ecart": -0.0091,
+     "esperance": -0.1087,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Al-Nassr ou nul (t. rég)",
+     "proba": 0.8463,
+     "cote": 1.123,
+     "proba_cote": 0.8372,
+     "ecart": 0.0091,
+     "esperance": -0.0497,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Al-Nassr ou Al-Fayha (t. rég)",
+     "proba": 0.7788,
+     "cote": 1.173,
+     "proba_cote": 0.8062,
+     "ecart": -0.0274,
+     "esperance": -0.0865,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Al-Fayha (t. rég)",
+     "proba": 0.375,
+     "cote": 2.657,
+     "proba_cote": 0.3566,
+     "ecart": 0.0183,
+     "esperance": -0.0037,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.829,
+     "cote": 1.137,
+     "proba_cote": 0.8277,
+     "ecart": 0.0013,
+     "esperance": -0.0574,
+     "etiquettes": []
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.6204,
+     "cote": 1.51,
+     "proba_cote": 0.6247,
+     "ecart": -0.0043,
+     "esperance": -0.0632,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.6022,
+     "cote": 1.533,
+     "proba_cote": 0.6072,
+     "ecart": -0.005,
+     "esperance": -0.0768,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.56,
+     "cote": 1.697,
+     "proba_cote": 0.5612,
+     "ecart": -0.0012,
+     "esperance": -0.0497,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.44,
+     "cote": 2.17,
+     "proba_cote": 0.4388,
+     "ecart": 0.0012,
+     "esperance": -0.0452,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1500005,
+   "heure": "17:00",
+   "timestamp": 1797696000,
+   "competition": "Ligue 1",
+   "competition_id": 61,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 16",
+   "domicile": "Lens",
+   "exterieur": "Nantes",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 1.66,
+    "ext": 0.79
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Lens",
+    "proba": 0.5401
+   },
+   "conseil_api": "Double chance : Lens or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V N D V N",
+     "bilan": "5V 3N 2D",
+     "buts": "24-16",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "D N D N D",
+     "bilan": "1V 4N 5D",
+     "buts": "15-22",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "33%",
+    "ext": "67%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Ligue 1",
+     "dom": "Nantes",
+     "ext": "Lens",
+     "score": "1-1"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Ligue 1",
+     "dom": "Lens",
+     "ext": "Nantes",
+     "score": "3-0"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Ligue 1",
+     "dom": "Nantes",
+     "ext": "Lens",
+     "score": "0-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Ligue 1",
+     "dom": "Lens",
+     "ext": "Nantes",
+     "score": "1-0"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Ligue 1",
+     "dom": "Lens",
+     "ext": "Nantes",
+     "score": "2-0"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0577,
+    "+1.5/-1.5": 0.0568,
+    "+2.5/-2.5": 0.076,
+    "+3.5/-3.5": 0.0557,
+    "BTTS_oui/BTTS_non": 0.0392
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Lens (t. rég)",
+     "proba": 0.5401,
+     "cote": 1.96,
+     "proba_cote": 0.4824,
+     "ecart": 0.0578,
+     "esperance": 0.0587,
+     "etiquettes": [
+      "VALUE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2714,
+     "cote": 3.633,
+     "proba_cote": 0.2602,
+     "ecart": 0.0111,
+     "esperance": -0.0141,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Nantes (t. rég)",
+     "proba": 0.1885,
+     "cote": 3.673,
+     "proba_cote": 0.2574,
+     "ecart": -0.0689,
+     "esperance": -0.3078,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Lens ou nul (t. rég)",
+     "proba": 0.8115,
+     "cote": 1.263,
+     "proba_cote": 0.7426,
+     "ecart": 0.0689,
+     "esperance": 0.025,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Lens ou Nantes (t. rég)",
+     "proba": 0.7286,
+     "cote": 1.273,
+     "proba_cote": 0.7398,
+     "ecart": -0.0111,
+     "esperance": -0.0725,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Nantes (t. rég)",
+     "proba": 0.4599,
+     "cote": 1.843,
+     "proba_cote": 0.5176,
+     "ecart": -0.0578,
+     "esperance": -0.1525,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.7018,
+     "cote": 1.33,
+     "proba_cote": 0.7115,
+     "ecart": -0.0097,
+     "esperance": -0.0666,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.4427,
+     "cote": 2.04,
+     "proba_cote": 0.4556,
+     "ecart": -0.0128,
+     "esperance": -0.0968,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7687,
+     "cote": 1.247,
+     "proba_cote": 0.7596,
+     "ecart": 0.0091,
+     "esperance": -0.0415,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.4422,
+     "cote": 1.953,
+     "proba_cote": 0.4927,
+     "ecart": -0.0505,
+     "esperance": -0.1363,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.5578,
+     "cote": 1.897,
+     "proba_cote": 0.5073,
+     "ecart": 0.0505,
+     "esperance": 0.0581,
+     "etiquettes": [
+      "VALUE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1500006,
+   "heure": "18:30",
+   "timestamp": 1797701400,
+   "competition": "LaLiga",
+   "competition_id": 140,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 17",
+   "domicile": "Real Madrid",
+   "exterieur": "Getafe",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 1.97,
+    "ext": 0.59
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 0.97
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Real Madrid",
+    "proba": 0.7279
+   },
+   "conseil_api": "Double chance : Real Madrid or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V D V V V",
+     "bilan": "8V 1N 1D",
+     "buts": "37-13",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "D D N N D",
+     "bilan": "1V 5N 4D",
+     "buts": "12-17",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "48%",
+    "ext": "68%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "La Liga",
+     "dom": "Getafe",
+     "ext": "Real Madrid",
+     "score": "0-0"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "La Liga",
+     "dom": "Real Madrid",
+     "ext": "Getafe",
+     "score": "2-2"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "La Liga",
+     "dom": "Getafe",
+     "ext": "Real Madrid",
+     "score": "0-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "La Liga",
+     "dom": "Real Madrid",
+     "ext": "Getafe",
+     "score": "2-0"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "La Liga",
+     "dom": "Real Madrid",
+     "ext": "Getafe",
+     "score": "1-1"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": [
+     {
+      "fixture": 1500006,
+      "equipe_id": 546,
+      "equipe": "Getafe",
+      "nom": "Mauro Arambarri",
+      "type": "Missing Fixture",
+      "raison": "Red Card"
+     }
+    ]
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0488,
+    "+1.5/-1.5": 0.0433,
+    "+2.5/-2.5": 0.0473,
+    "+3.5/-3.5": 0.0356,
+    "BTTS_oui/BTTS_non": 0.0682
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Real Madrid (t. rég)",
+     "proba": 0.7279,
+     "cote": 1.267,
+     "proba_cote": 0.7525,
+     "ecart": -0.0246,
+     "esperance": -0.0778,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.1731,
+     "cote": 6.04,
+     "proba_cote": 0.1579,
+     "ecart": 0.0153,
+     "esperance": 0.0456,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Getafe (t. rég)",
+     "proba": 0.099,
+     "cote": 10.64,
+     "proba_cote": 0.0896,
+     "ecart": 0.0094,
+     "esperance": 0.0533,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Real Madrid ou nul (t. rég)",
+     "proba": 0.901,
+     "cote": 1.04,
+     "proba_cote": 0.9104,
+     "ecart": -0.0094,
+     "esperance": -0.063,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Real Madrid ou Getafe (t. rég)",
+     "proba": 0.8269,
+     "cote": 1.147,
+     "proba_cote": 0.8421,
+     "ecart": -0.0153,
+     "esperance": -0.0516,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Getafe (t. rég)",
+     "proba": 0.2721,
+     "cote": 3.833,
+     "proba_cote": 0.2475,
+     "ecart": 0.0246,
+     "esperance": 0.043,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.724,
+     "cote": 1.177,
+     "proba_cote": 0.8144,
+     "ecart": -0.0904,
+     "esperance": -0.1479,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.4704,
+     "cote": 1.607,
+     "proba_cote": 0.5942,
+     "ecart": -0.1238,
+     "esperance": -0.244,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7456,
+     "cote": 1.553,
+     "proba_cote": 0.6218,
+     "ecart": 0.1238,
+     "esperance": 0.1579,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ]
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.3832,
+     "cote": 2.05,
+     "proba_cote": 0.4567,
+     "ecart": -0.0735,
+     "esperance": -0.2145,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.6168,
+     "cote": 1.723,
+     "proba_cote": 0.5433,
+     "ecart": 0.0735,
+     "esperance": 0.0628,
+     "etiquettes": [
+      "VALUE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1500007,
+   "heure": "20:45",
+   "timestamp": 1797709500,
+   "competition": "Serie A",
+   "competition_id": 135,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 16",
+   "domicile": "Inter",
+   "exterieur": "Lazio",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 1.86,
+    "ext": 0.9
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 0.94
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Inter",
+    "proba": 0.5811
+   },
+   "conseil_api": "Double chance : Inter or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "D V V N V",
+     "bilan": "7V 2N 1D",
+     "buts": "32-14",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V N V D N",
+     "bilan": "4V 3N 3D",
+     "buts": "22-20",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "85%",
+    "ext": "32%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Serie A",
+     "dom": "Lazio",
+     "ext": "Inter",
+     "score": "2-1"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Serie A",
+     "dom": "Inter",
+     "ext": "Lazio",
+     "score": "1-2"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Serie A",
+     "dom": "Lazio",
+     "ext": "Inter",
+     "score": "1-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Serie A",
+     "dom": "Inter",
+     "ext": "Lazio",
+     "score": "1-1"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Serie A",
+     "dom": "Inter",
+     "ext": "Lazio",
+     "score": "0-1"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": [
+     {
+      "fixture": 1500007,
+      "equipe_id": 487,
+      "equipe": "Lazio",
+      "nom": "Mattia Zaccagni",
+      "type": "Missing Fixture",
+      "raison": "Muscle Injury"
+     },
+     {
+      "fixture": 1500007,
+      "equipe_id": 487,
+      "equipe": "Lazio",
+      "nom": "Nicolò Rovella",
+      "type": "Missing Fixture",
+      "raison": "Knee Injury"
+     }
+    ]
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0776,
+    "+1.5/-1.5": 0.0607,
+    "+2.5/-2.5": 0.0716,
+    "+3.5/-3.5": 0.0816,
+    "BTTS_oui/BTTS_non": 0.0676
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Inter (t. rég)",
+     "proba": 0.5811,
+     "cote": 1.797,
+     "proba_cote": 0.5164,
+     "ecart": 0.0647,
+     "esperance": 0.0443,
+     "etiquettes": [
+      "VALUE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.236,
+     "cote": 3.96,
+     "proba_cote": 0.2343,
+     "ecart": 0.0017,
+     "esperance": -0.0654,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Lazio (t. rég)",
+     "proba": 0.1829,
+     "cote": 3.723,
+     "proba_cote": 0.2493,
+     "ecart": -0.0664,
+     "esperance": -0.3192,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Inter ou nul (t. rég)",
+     "proba": 0.8171,
+     "cote": 1.23,
+     "proba_cote": 0.7507,
+     "ecart": 0.0664,
+     "esperance": 0.0051,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Inter ou Lazio (t. rég)",
+     "proba": 0.764,
+     "cote": 1.227,
+     "proba_cote": 0.7657,
+     "ecart": -0.0017,
+     "esperance": -0.0626,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Lazio (t. rég)",
+     "proba": 0.4189,
+     "cote": 1.923,
+     "proba_cote": 0.4836,
+     "ecart": -0.0647,
+     "esperance": -0.1945,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.7615,
+     "cote": 1.23,
+     "proba_cote": 0.7665,
+     "ecart": -0.005,
+     "esperance": -0.0634,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.5202,
+     "cote": 1.773,
+     "proba_cote": 0.5263,
+     "ecart": -0.0061,
+     "esperance": -0.0777,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.7015,
+     "cote": 1.337,
+     "proba_cote": 0.6915,
+     "ecart": 0.01,
+     "esperance": -0.0621,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.5012,
+     "cote": 1.713,
+     "proba_cote": 0.5468,
+     "ecart": -0.0456,
+     "esperance": -0.1414,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4988,
+     "cote": 2.067,
+     "proba_cote": 0.4532,
+     "ecart": 0.0456,
+     "esperance": 0.031,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1500008,
+   "heure": "21:00",
+   "timestamp": 1797710400,
+   "competition": "Ligue 1",
+   "competition_id": 61,
+   "type": "championnat",
+   "priorite": 1,
+   "tour": "Regular Season - 16",
+   "domicile": "Paris Saint Germain",
+   "exterieur": "Lyon",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 2.11,
+    "ext": 1.06
+   },
+   "coef_absences": {
+    "dom": 0.955,
+    "ext": 0.97
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Paris Saint Germain",
+    "proba": 0.6012
+   },
+   "conseil_api": "Double chance : Paris Saint Germain or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V D V V",
+     "bilan": "8V 1N 1D",
+     "buts": "39-15",
+     "matchs": 16
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "N D V N V",
+     "bilan": "5V 3N 2D",
+     "buts": "26-20",
+     "matchs": 16
+    }
+   },
+   "forme_5": {
+    "dom": "38%",
+    "ext": "42%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Ligue 1",
+     "dom": "Lyon",
+     "ext": "Paris Saint Germain",
+     "score": "2-2"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Ligue 1",
+     "dom": "Paris Saint Germain",
+     "ext": "Lyon",
+     "score": "2-2"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Ligue 1",
+     "dom": "Lyon",
+     "ext": "Paris Saint Germain",
+     "score": "3-2"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Ligue 1",
+     "dom": "Paris Saint Germain",
+     "ext": "Lyon",
+     "score": "3-1"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Ligue 1",
+     "dom": "Paris Saint Germain",
+     "ext": "Lyon",
+     "score": "2-2"
+    }
+   ],
+   "absents": {
+    "dom": [
+     {
+      "fixture": 1500008,
+      "equipe_id": 85,
+      "equipe": "Paris Saint Germain",
+      "nom": "Ousmane Dembélé",
+      "type": "Missing Fixture",
+      "raison": "Hamstring Injury"
+     },
+     {
+      "fixture": 1500008,
+      "equipe_id": 85,
+      "equipe": "Paris Saint Germain",
+      "nom": "Marquinhos",
+      "type": "Questionable",
+      "raison": "Knock"
+     }
+    ],
+    "ext": [
+     {
+      "fixture": 1500008,
+      "equipe_id": 80,
+      "equipe": "Lyon",
+      "nom": "Corentin Tolisso",
+      "type": "Missing Fixture",
+      "raison": "Suspended"
+     }
+    ]
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0428,
+    "+1.5/-1.5": 0.0626,
+    "+2.5/-2.5": 0.0572,
+    "+3.5/-3.5": 0.0537,
+    "BTTS_oui/BTTS_non": 0.0602
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Paris Saint Germain (t. rég)",
+     "proba": 0.6012,
+     "cote": 1.56,
+     "proba_cote": 0.6147,
+     "ecart": -0.0135,
+     "esperance": -0.0622,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2053,
+     "cote": 4.923,
+     "proba_cote": 0.1948,
+     "ecart": 0.0106,
+     "esperance": 0.0109,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Lyon (t. rég)",
+     "proba": 0.1935,
+     "cote": 5.033,
+     "proba_cote": 0.1905,
+     "ecart": 0.003,
+     "esperance": -0.0262,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Paris Saint Germain ou nul (t. rég)",
+     "proba": 0.8065,
+     "cote": 1.16,
+     "proba_cote": 0.8095,
+     "ecart": -0.003,
+     "esperance": -0.0644,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Paris Saint Germain ou Lyon (t. rég)",
+     "proba": 0.7947,
+     "cote": 1.15,
+     "proba_cote": 0.8052,
+     "ecart": -0.0106,
+     "esperance": -0.0861,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Lyon (t. rég)",
+     "proba": 0.3988,
+     "cote": 2.46,
+     "proba_cote": 0.3853,
+     "ecart": 0.0135,
+     "esperance": -0.0189,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.8258,
+     "cote": 1.09,
+     "proba_cote": 0.8634,
+     "ecart": -0.0375,
+     "esperance": -0.0999,
+     "etiquettes": []
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.6153,
+     "cote": 1.403,
+     "proba_cote": 0.6742,
+     "ecart": -0.0588,
+     "esperance": -0.1367,
+     "etiquettes": []
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.6076,
+     "cote": 1.777,
+     "proba_cote": 0.5341,
+     "ecart": 0.0735,
+     "esperance": 0.0797,
+     "etiquettes": [
+      "VALUE"
+     ]
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.5755,
+     "cote": 1.497,
+     "proba_cote": 0.6301,
+     "ecart": -0.0546,
+     "esperance": -0.1384,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4245,
+     "cote": 2.55,
+     "proba_cote": 0.3699,
+     "ecart": 0.0546,
+     "esperance": 0.0824,
+     "etiquettes": [
+      "VALUE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1500009,
+   "heure": "21:00",
+   "timestamp": 1797710400,
+   "competition": "Coupe de France",
+   "competition_id": 66,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 64",
+   "domicile": "Rennes",
+   "exterieur": "Stade Brestois 29",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Rennes",
+    "proba": 0.4584
+   },
+   "conseil_api": "Double chance : Rennes or draw",
+   "stats": {
+    "dom": null,
+    "ext": null
+   },
+   "forme_5": {
+    "dom": null,
+    "ext": null
+   },
+   "h2h": [
+    {
+     "date": "2026-04-11",
+     "competition": "Coupe de France",
+     "dom": "Stade Brestois 29",
+     "ext": "Rennes",
+     "score": "3-0"
+    },
+    {
+     "date": "2026-03-10",
+     "competition": "Coupe de France",
+     "dom": "Rennes",
+     "ext": "Stade Brestois 29",
+     "score": "1-2"
+    },
+    {
+     "date": "2025-06-13",
+     "competition": "Coupe de France",
+     "dom": "Stade Brestois 29",
+     "ext": "Rennes",
+     "score": "3-0"
+    },
+    {
+     "date": "2025-05-12",
+     "competition": "Coupe de France",
+     "dom": "Rennes",
+     "ext": "Stade Brestois 29",
+     "score": "1-0"
+    },
+    {
+     "date": "2024-07-14",
+     "competition": "Coupe de France",
+     "dom": "Rennes",
+     "ext": "Stade Brestois 29",
+     "score": "3-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 3,
+    "N": 3,
+    "2": 3,
+    "+1.5": 3,
+    "-1.5": 3,
+    "+2.5": 3,
+    "-2.5": 3,
+    "+3.5": 3,
+    "-3.5": 3,
+    "BTTS_oui": 3,
+    "BTTS_non": 3,
+    "1N": 3,
+    "12": 3,
+    "N2": 3
+   },
+   "cotes_maj": "2026-12-19T06:00:00+00:00",
+   "marges": {
+    "1/N/2": 0.0536,
+    "+1.5/-1.5": 0.0544,
+    "+2.5/-2.5": 0.0576,
+    "+3.5/-3.5": 0.0563,
+    "BTTS_oui/BTTS_non": 0.055
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Rennes (t. rég)",
+     "proba": 0.4584,
+     "cote": 2.177,
+     "proba_cote": 0.436,
+     "ecart": 0.0224,
+     "esperance": -0.0021,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3755,
+     "cote": 3.513,
+     "proba_cote": 0.2702,
+     "ecart": 0.1053,
+     "esperance": 0.319,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Stade Brestois 29 (t. rég)",
+     "proba": 0.1662,
+     "cote": 3.23,
+     "proba_cote": 0.2938,
+     "ecart": -0.1277,
+     "esperance": -0.4633,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Rennes ou nul (t. rég)",
+     "proba": 0.8338,
+     "cote": 1.327,
+     "proba_cote": 0.7062,
+     "ecart": 0.1277,
+     "esperance": 0.1065,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Rennes ou Stade Brestois 29 (t. rég)",
+     "proba": 0.6245,
+     "cote": 1.287,
+     "proba_cote": 0.7298,
+     "ecart": -0.1053,
+     "esperance": -0.1962,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Stade Brestois 29 (t. rég)",
+     "proba": 0.5416,
+     "cote": 1.707,
+     "proba_cote": 0.564,
+     "ecart": -0.0224,
+     "esperance": -0.0754,
+     "etiquettes": []
+    }
+   ]
+  }
+ ]
+}

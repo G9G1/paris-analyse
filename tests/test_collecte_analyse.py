@@ -1,0 +1,161 @@
+"""Tests de bout en bout sur les JSON d'exemple : collecte, analyse, combinés, rapport."""
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from paris.__main__ import choisir_mode_auto, main
+from paris.analyse import analyser, chercher_combine
+from paris.api import ClientAPI
+from paris.collecte import collecter, nouvelles_donnees
+from paris.exemples import SessionExemple
+from paris.rapport import generer_markdown
+
+PARIS = ZoneInfo("Europe/Paris")
+MATIN = datetime(2026, 12, 19, 8, 30, tzinfo=PARIS)
+SOIR = datetime(2026, 12, 19, 18, 0, tzinfo=PARIS)
+
+
+def passage(cfg, dossier, mode, maintenant, donnees=None, budget=75):
+    session = SessionExemple(dossier, soir=mode == "soir")
+    client = ClientAPI("x", budget=budget, pause=0, reserve=2, session=session)
+    d = collecter(client, cfg, donnees or nouvelles_donnees("2026-12-19"), mode, maintenant)
+    return d, session, client
+
+
+def test_passage_matin(cfg, dossier_exemples):
+    d, session, client = passage(cfg, dossier_exemples, "matin", MATIN)
+    endpoints = [e for e, _ in session.appels]
+    assert endpoints[0] == "fixtures" and session.appels[0][1] == {"date": "2026-12-19", "timezone": "Europe/Paris"}
+    assert endpoints.count("injuries") == 1
+    assert "standings" not in endpoints  # plan gratuit
+    assert "1500011" not in d["matchs"]  # MLS hors config : filtrée
+    assert "1500010" in d["matchs"] and "1500010" not in d["predictions"]  # match reporté : pas d'appel
+    assert endpoints.count("predictions") == 9 and endpoints.count("odds") == 9
+    assert client.appels == 20
+    assert d["passages"][0]["mode"] == "matin"
+    # Ordre de priorité : la Saudi Pro League (priorité 2) passe après la priorité 1
+    preds = [p["fixture"] for e, p in session.appels if e == "predictions"]
+    assert preds.index(1500004) > preds.index(1500008)
+
+
+def test_quota_atteint_arret_propre(cfg, dossier_exemples):
+    d, session, client = passage(cfg, dossier_exemples, "matin", MATIN, budget=6)
+    assert client.appels == 6
+    assert len(d["predictions"]) == 2  # fixtures + blessés + 2 × (predictions + cotes)
+    assert any("Budget du passage épuisé" in a for a in d["alertes"])
+    r = analyser(d, cfg, MATIN)  # le rapport se génère quand même
+    assert r["nb_matchs"] == 10
+
+
+def test_passage_soir(cfg, dossier_exemples):
+    d, _, _ = passage(cfg, dossier_exemples, "matin", MATIN)
+    d, session, client = passage(cfg, dossier_exemples, "soir", SOIR, donnees=d, budget=20)
+    endpoints = [e for e, _ in session.appels]
+    assert endpoints[:2] == ["fixtures", "injuries"]
+    # compos seulement pour le match de 18 h 30 (fenêtre de 90 min)
+    assert [p["fixture"] for e, p in session.appels if e == "fixtures/lineups"] == [1500006]
+    assert d["compos"]["1500006"][0]["formation"] == "4-3-3"
+    assert d["matchs"]["1500001"]["fixture"]["status"]["short"] == "FT"
+    assert [p["mode"] for p in d["passages"]] == ["matin", "soir"]
+    assert client.appels <= 20
+
+
+def test_refus_du_plan_pas_de_nouvel_essai(cfg, dossier_exemples, tmp_path):
+    import json, shutil
+    for f in dossier_exemples.glob("*.json"):
+        shutil.copy(f, tmp_path)
+    refus = {"errors": {"plan": "Free plans do not have access to this season, try from 2022 to 2024."}, "response": []}
+    for f in tmp_path.glob("odds_*.json"):
+        f.write_text(json.dumps(refus))
+    d, session, _ = passage(cfg, tmp_path, "matin", MATIN)
+    assert [e for e, _ in session.appels].count("odds") == 1  # refusé une fois, plus jamais redemandé
+    assert "odds" in d["refus"] and any("plan API" in a for a in d["alertes"])
+
+
+@pytest.fixture
+def rapport(cfg, dossier_exemples):
+    d, _, _ = passage(cfg, dossier_exemples, "matin", MATIN)
+    return analyser(d, cfg, MATIN)
+
+
+def test_etats_et_jouables(rapport):
+    par_id = {a["id"]: a for a in rapport["matchs"]}
+    assert par_id[1500010]["etat"] == "annule" and not par_id[1500010]["jouable"]
+    assert par_id[1500001]["etat"] == "a_venir"
+    # Rapport à 18 h : le match de 13 h 30 encore "NS" est signalé comme commencé
+    assert rapport["matchs"] == sorted(rapport["matchs"], key=lambda a: a["timestamp"])
+
+
+def test_coupe_sans_stats(rapport):
+    coupe = next(a for a in rapport["matchs"] if a["type"] == "coupe")
+    assert coupe["buts_attendus"] is None
+    assert {m["code"] for m in coupe["marches"]} == {"1", "N", "2", "1N", "12", "N2"}
+    assert not any("VALUE" in m["etiquettes"] for m in coupe["marches"])
+
+
+def test_probas_coherentes(rapport):
+    for a in rapport["matchs"]:
+        p = {m["code"]: m["proba"] for m in a["marches"]}
+        if "1" in p:
+            assert p["1"] + p["N"] + p["2"] == pytest.approx(1.0, abs=1e-3)
+
+
+def test_absences_baissent_les_buts_attendus(rapport):
+    psg = next(a for a in rapport["matchs"] if a["id"] == 1500008)
+    assert psg["coef_absences"]["dom"] == pytest.approx(1 - 0.03 - 0.015)
+    assert len(psg["absents"]["dom"]) == 2
+
+
+def test_tops(rapport, cfg):
+    jouables = {a["id"] for a in rapport["matchs"] if a["jouable"]}
+    assert rapport["top_solides"] and len(rapport["top_solides"]) <= 10
+    for p in rapport["top_solides"]:
+        assert p["match_id"] in jouables and p["proba"] >= cfg["seuils"]["solide"]
+    ids = [p["match_id"] for p in rapport["top_solides"]]
+    assert len(ids) == len(set(ids))  # un pari par match
+    for p in rapport["top_value"]:
+        assert p["ecart"] >= cfg["seuils"]["value_ecart"]
+
+
+def test_combines(rapport, cfg):
+    for nom in ("securite", "audacieux"):
+        c = rapport["combines"][nom]
+        assert c is not None, nom
+        bornes = cfg["combines"][nom]
+        assert bornes["cote_min"] <= c["cote_totale"] <= bornes["cote_max"]
+        ids = [s["match_id"] for s in c["selections"]]
+        assert len(ids) == len(set(ids))
+        produit = 1.0
+        for s in c["selections"]:
+            produit *= s["proba"]
+        assert c["proba"] == pytest.approx(produit, abs=1e-3)
+
+
+def test_chercher_combine_impossible():
+    paris = [{"match_id": 1, "cote": 1.2, "proba": 0.8, "heure": "20:00"}]
+    assert chercher_combine(paris, 3, 5, 6, "proba") is None
+
+
+def test_rapport_markdown(rapport, cfg):
+    md = generer_markdown(rapport, cfg)
+    for titre in ("Top 10 paris solides du jour", "Top value bets", "Combiné sécurité", "Combiné audacieux",
+                  "Récapitulatif par heure", "Détail par match", "t. rég", "REPORTÉ"):
+        assert titre in md
+
+
+def test_mode_auto():
+    rien = {"passages": []}
+    assert choisir_mode_auto(datetime(2026, 12, 19, 7, 30, tzinfo=PARIS), rien) is None
+    assert choisir_mode_auto(datetime(2026, 12, 19, 8, 40, tzinfo=PARIS), rien) == "matin"
+    fait = {"passages": [{"mode": "matin"}]}
+    assert choisir_mode_auto(datetime(2026, 12, 19, 9, 35, tzinfo=PARIS), fait) is None  # 2e cron (heure d'été)
+    assert choisir_mode_auto(datetime(2026, 12, 19, 17, 5, tzinfo=PARIS), fait) is None
+    assert choisir_mode_auto(datetime(2026, 12, 19, 18, 10, tzinfo=PARIS), fait) == "soir"
+
+
+def test_sans_cle_api(monkeypatch, capsys):
+    monkeypatch.delenv("API_FOOTBALL_KEY", raising=False)
+    assert main(["--mode", "matin"]) == 2
+    assert "API_FOOTBALL_KEY" in capsys.readouterr().out

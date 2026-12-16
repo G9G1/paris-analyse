@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500011"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 1605,
+     "name": "Los Angeles Galaxy",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Los Angeles Galaxy or draw",
+    "percent": {
+     "home": "45%",
+     "draw": "25%",
+     "away": "30%"
+    }
+   },
+   "league": {
+    "id": 253,
+    "name": "Major League Soccer",
+    "country": "USA",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 1605,
+     "name": "Los Angeles Galaxy",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "71%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 6,
+        "average": "1.2"
+       },
+       "against": {
+        "total": 7,
+        "average": "1.4"
+       }
+      }
+     },
+     "league": {
+      "form": "WDLWD",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "draws": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "loses": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 12,
+         "away": 9,
+         "total": 21
+        },
+        "average": {
+         "home": "1.5",
+         "away": "1.1",
+         "total": "1.3"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 10,
+         "away": 12,
+         "total": 22
+        },
+        "average": {
+         "home": "1.2",
+         "away": "1.5",
+         "total": "1.4"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 1595,
+     "name": "Seattle Sounders",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "57%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 7,
+        "average": "1.4"
+       },
+       "against": {
+        "total": 6,
+        "average": "1.2"
+       }
+      }
+     },
+     "league": {
+      "form": "DWLWD",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "draws": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "loses": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 13,
+         "away": 10,
+         "total": 23
+        },
+        "average": {
+         "home": "1.6",
+         "away": "1.2",
+         "total": "1.4"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 8,
+         "away": 11,
+         "total": 19
+        },
+        "average": {
+         "home": "1.0",
+         "away": "1.4",
+         "total": "1.2"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400110,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 253,
+      "name": "Major League Soccer",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 1605,
+       "name": "Los Angeles Galaxy"
+      },
+      "away": {
+       "id": 1595,
+       "name": "Seattle Sounders"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400111,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 253,
+      "name": "Major League Soccer",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 1595,
+       "name": "Seattle Sounders"
+      },
+      "away": {
+       "id": 1605,
+       "name": "Los Angeles Galaxy"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400112,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 253,
+      "name": "Major League Soccer",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 1605,
+       "name": "Los Angeles Galaxy"
+      },
+      "away": {
+       "id": 1595,
+       "name": "Seattle Sounders"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400113,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 253,
+      "name": "Major League Soccer",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 1595,
+       "name": "Seattle Sounders"
+      },
+      "away": {
+       "id": 1605,
+       "name": "Los Angeles Galaxy"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400114,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 253,
+      "name": "Major League Soccer",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 1605,
+       "name": "Los Angeles Galaxy"
+      },
+      "away": {
+       "id": 1595,
+       "name": "Seattle Sounders"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 0
+     }
+    }
+   ]
+  }
+ ]
+}

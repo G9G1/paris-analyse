@@ -1,0 +1,264 @@
+{
+ "get": "leagues",
+ "parameters": {
+  "current": "true"
+ },
+ "errors": [],
+ "results": 10,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "league": {
+    "id": 61,
+    "name": "Ligue 1",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "France",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 62,
+    "name": "Ligue 2",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "France",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 39,
+    "name": "Premier League",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "England",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 140,
+    "name": "La Liga",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Spain",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 135,
+    "name": "Serie A",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Italy",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 78,
+    "name": "Bundesliga",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Germany",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 66,
+    "name": "Coupe de France",
+    "type": "Cup",
+    "logo": ""
+   },
+   "country": {
+    "name": "France",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": false,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 136,
+    "name": "Serie B",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Italy",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 307,
+    "name": "Pro League",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Saudi-Arabia",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 253,
+    "name": "Major League Soccer",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "USA",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  }
+ ]
+}

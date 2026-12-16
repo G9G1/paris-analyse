@@ -1,0 +1,144 @@
+# =====================================================================
+#  Configuration de l'outil d'analyse de matchs (paris-analyse)
+#  Tout ce qui est réglable se trouve ici : championnats, budget API,
+#  poids du modèle, seuils SOLIDE / VALUE / À ÉVITER, combinés.
+# =====================================================================
+
+api:
+  url_base: "https://v3.football.api-sports.io"
+  fuseau: "Europe/Paris"
+  # Plan gratuit : 10 requêtes / minute -> au moins 6 s entre deux appels.
+  pause_entre_appels: 6.5
+  timeout: 30
+  # On s'arrête dès qu'il ne reste plus que ce nombre de requêtes sur la journée
+  # (lu dans le header x-ratelimit-requests-remaining).
+  reserve_quota: 2
+  # Plan gratuit (vérifié le 16/12/2026) : la saison en cours est REFUSÉE pour
+  # standings et pour odds?league=…&season=… ("Free plans do not have access to
+  # this season"), ainsi que le paramètre fixtures?ids=…
+  # -> en plan gratuit : cotes match par match (odds?fixture=ID), stats saison
+  #    lues dans predictions, compos via fixtures/lineups?fixture=ID.
+  # Passer à false avec un plan payant pour utiliser standings et odds par ligue.
+  plan_gratuit: true
+
+# Nombre maximum de requêtes par passage (plan gratuit : 100 / jour).
+budget:
+  matin: 75
+  soir: 20
+
+passage_soir:
+  # Les compos officielles sortent ~1 h avant le coup d'envoi : on ne les
+  # demande que pour les matchs qui commencent dans cette fenêtre.
+  fenetre_compos_minutes: 90
+  # Avec le budget restant : rafraîchir les cotes des matchs à venir.
+  rafraichir_cotes: true
+
+# ---------------------------------------------------------------------
+# Compétitions suivies.
+#  - priorite : 1 = traité en premier (classement, cotes, predictions)
+#  - type : championnat (classement disponible), europe (phase de ligue),
+#           coupe (pas de classement : on s'appuie surtout sur predictions)
+# Pour ajouter une compétition : copier une ligne et changer id / nom.
+# ---------------------------------------------------------------------
+competitions:
+  # Priorité 1
+  - { id: 61,  nom: "Ligue 1",              pays: "France",      priorite: 1, type: championnat }
+  - { id: 62,  nom: "Ligue 2",              pays: "France",      priorite: 1, type: championnat }
+  - { id: 39,  nom: "Premier League",       pays: "Angleterre",  priorite: 1, type: championnat }
+  - { id: 140, nom: "LaLiga",               pays: "Espagne",     priorite: 1, type: championnat }
+  - { id: 135, nom: "Serie A",              pays: "Italie",      priorite: 1, type: championnat }
+  - { id: 78,  nom: "Bundesliga",           pays: "Allemagne",   priorite: 1, type: championnat }
+  - { id: 2,   nom: "Ligue des champions",  pays: "Europe",      priorite: 1, type: europe }
+  - { id: 3,   nom: "Ligue Europa",         pays: "Europe",      priorite: 1, type: europe }
+  - { id: 848, nom: "Ligue Conférence",     pays: "Europe",      priorite: 1, type: europe }
+  # Priorité 2
+  - { id: 40,  nom: "Championship",         pays: "Angleterre",  priorite: 2, type: championnat }
+  - { id: 88,  nom: "Eredivisie",           pays: "Pays-Bas",    priorite: 2, type: championnat }
+  - { id: 94,  nom: "Liga Portugal",        pays: "Portugal",    priorite: 2, type: championnat }
+  - { id: 144, nom: "Jupiler Pro League",   pays: "Belgique",    priorite: 2, type: championnat }
+  - { id: 203, nom: "Süper Lig",            pays: "Turquie",     priorite: 2, type: championnat }
+  - { id: 307, nom: "Saudi Pro League",     pays: "Arabie saoudite", priorite: 2, type: championnat }
+  - { id: 66,  nom: "Coupe de France",      pays: "France",      priorite: 2, type: coupe }
+  # cotes: false -> l'API n'a pas de cotes pour cette coupe (couverture vérifiée) : on économise l'appel.
+  - { id: 45,  nom: "FA Cup",               pays: "Angleterre",  priorite: 2, type: coupe, cotes: false }
+  - { id: 48,  nom: "Carabao Cup",          pays: "Angleterre",  priorite: 2, type: coupe }
+  - { id: 143, nom: "Coupe du Roi",         pays: "Espagne",     priorite: 2, type: coupe }
+  - { id: 137, nom: "Coppa Italia",         pays: "Italie",      priorite: 2, type: coupe }
+  - { id: 81,  nom: "DFB Pokal",            pays: "Allemagne",   priorite: 2, type: coupe, cotes: false }
+  # Priorité 3
+  - { id: 79,  nom: "2. Bundesliga",        pays: "Allemagne",   priorite: 3, type: championnat }
+  - { id: 141, nom: "LaLiga 2",             pays: "Espagne",     priorite: 3, type: championnat }
+  - { id: 136, nom: "Serie B",              pays: "Italie",      priorite: 3, type: championnat }
+
+modele:
+  # Scores simulés de 0 à max_buts pour chaque équipe.
+  max_buts: 10
+  # Lissage des forces d'attaque/défense : équivaut à ajouter N matchs
+  # "moyens" à chaque équipe (évite les extrêmes en début de saison).
+  lissage_matchs: 3
+  # Part du modèle de Poisson dans les probabilités 1N2 (le reste = predictions).
+  poids_poisson:
+    championnat: 0.5
+    europe: 0.4
+    coupe: 0.2
+  # Buts attendus : part des stats de la saison (dom./ext.) vs forme des 5 derniers.
+  poids_classement_buts: 0.7
+  # Moyennes de buts par match utilisées quand le classement complet n'est pas
+  # disponible (plan gratuit). Surcharge possible par compétition :
+  # moyennes_par_competition: { 61: { dom: 1.50, ext: 1.15 } }
+  moyennes_defaut: { dom: 1.50, ext: 1.20 }
+  moyennes_par_competition: {}
+  # Sans modèle de Poisson (coupe sans stats), les predictions de l'API sont
+  # grossières (ex. 50/50/0) : on les mélange avec les probabilités du marché.
+  poids_marche_sans_modele: 0.5
+  # Aucune issue n'est jamais à 0 % : plancher appliqué aux predictions.
+  plancher_proba: 0.04
+  absences:
+    # Baisse des buts attendus de l'équipe par joueur absent / incertain.
+    malus_par_absent: 0.03
+    malus_incertain: 0.015
+    # Joueurs clés (noms tels que l'API les écrit) : malus plus fort.
+    joueurs_cles: []
+    malus_joueur_cle: 0.07
+    malus_max: 0.15
+
+seuils:
+  # SOLIDE : notre probabilité >= 70 %
+  solide: 0.70
+  # VALUE : notre probabilité dépasse celle de la cote (sans marge) d'au moins 5 points
+  value_ecart: 0.05
+  # Au-delà de cet écart, on signale une "value suspecte" (données douteuses ?)
+  value_ecart_suspect: 0.20
+  # Cote minimale pour qu'un pari ait un intérêt (en dessous : ignoré des tops)
+  cote_min: 1.15
+  # Match trop serré : aucune issue 1N2 ne dépasse proba_max ET |P(1) - P(2)| < ecart_1_2
+  serre_proba_max: 0.45
+  serre_ecart_1_2: 0.10
+
+rapport:
+  top_solides: 10
+  top_value: 10
+  # Nombre maximum de paris d'un même match dans un top
+  max_par_match_top: 1
+
+combines:
+  largeur_recherche: 300
+  securite:
+    cote_min: 3.0
+    cote_max: 5.0
+    max_selections: 6
+    cote_selection_min: 1.15
+    cote_selection_max: 1.80
+  audacieux:
+    cote_min: 15.0
+    cote_max: 30.0
+    max_selections: 7
+    cote_selection_min: 1.30
+    cote_selection_max: 4.50
+
+# Noms des marchés dans l'endpoint /odds (les ids servent de secours).
+marches_cotes:
+  resultat: { nom: "Match Winner", id: 1 }
+  plus_moins: { nom: "Goals Over/Under", id: 5 }
+  deux_marquent: { nom: "Both Teams Score", id: 8 }
+  double_chance: { nom: "Double Chance", id: 12 }

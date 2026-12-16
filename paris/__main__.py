@@ -1,0 +1,161 @@
+"""Point d'entrée : python -m paris --mode matin|soir|auto|verifier [--dry-run] [--date AAAA-MM-JJ]
+
+Exemples :
+    python -m paris --dry-run                 # rapport d'exemple, sans clé API
+    python -m paris --mode matin              # passage complet (clé dans API_FOOTBALL_KEY)
+    python -m paris --mode soir               # mise à jour du soir
+    python -m paris --mode auto               # choisit selon l'heure de Paris (GitHub Actions)
+    python -m paris --mode verifier           # vérifie les IDs des compétitions (1 requête)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from .analyse import analyser
+from .api import ClientAPI, ErreurAPI, QuotaAtteint
+from .collecte import collecter, nouvelles_donnees
+from .exemples import SessionExemple
+from .rapport import ecrire
+
+RACINE = Path(__file__).resolve().parent.parent
+PARIS = ZoneInfo("Europe/Paris")
+log = logging.getLogger("paris")
+
+
+def charger_config(chemin: Path = RACINE / "config.yaml") -> dict:
+    with open(chemin, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def charger_donnees(chemin: Path, date: str) -> dict:
+    if chemin.exists():
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    return nouvelles_donnees(date)
+
+
+def choisir_mode_auto(maintenant: datetime, donnees: dict) -> str | None:
+    """Mode à lancer par la planification GitHub (cron en UTC, doublé pour l'heure d'été).
+
+    - entre 8 h et 13 h (Paris), si le passage du matin n'a pas encore eu lieu -> matin
+    - entre 18 h et 23 h (Paris), si le passage du soir n'a pas encore eu lieu -> soir
+    - sinon rien (évite de consommer deux fois le quota).
+    """
+    faits = {p["mode"] for p in donnees.get("passages", [])}
+    h = maintenant.hour
+    if 8 <= h < 13 and "matin" not in faits:
+        return "matin"
+    if 18 <= h < 23 and "soir" not in faits:
+        return "soir"
+    return None
+
+
+def verifier_competitions(client: ClientAPI, cfg: dict) -> int:
+    """Compare les IDs de config.yaml avec /leagues?current=true (1 requête)."""
+    data = client.get("leagues", current="true")
+    connues = {l["league"]["id"]: l for l in data.get("response") or []}
+    erreurs = 0
+    print(f"{'ID':>4}  {'config':<22} {'API':<34} saison  class. cotes pred. blessés")
+    for c in cfg["competitions"]:
+        l = connues.get(c["id"])
+        if not l:
+            erreurs += 1
+            print(f"{c['id']:>4}  {c['nom']:<22} INTROUVABLE (pas de saison en cours ?)")
+            continue
+        saison = next((s for s in l["seasons"] if s.get("current")), {})
+        cov = saison.get("coverage") or {}
+        oui = lambda b: "oui" if b else "non"
+        nom = f"{l['league']['name']} ({l['country']['name']})"
+        print(f"{c['id']:>4}  {c['nom']:<22} {nom:<34} {saison.get('year')}    {oui(cov.get('standings')):<6} "
+              f"{oui(cov.get('odds')):<5} {oui(cov.get('predictions')):<5} {oui(cov.get('injuries'))}")
+    print(f"\nRequêtes restantes aujourd'hui : {client.restant_jour}")
+    return 1 if erreurs else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Analyse des matchs du jour pour les paris sportifs.")
+    ap.add_argument("--mode", choices=["matin", "soir", "auto", "verifier"], default="matin")
+    ap.add_argument("--date", help="Date AAAA-MM-JJ (défaut : aujourd'hui, heure de Paris)")
+    ap.add_argument("--dry-run", action="store_true", help="Utilise les JSON d'exemple, sans clé API")
+    ap.add_argument("--maintenant", help="Heure simulée ISO (tests), ex. 2026-12-19T08:30")
+    ap.add_argument("--config", default=str(RACINE / "config.yaml"))
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+    cfg = charger_config(Path(args.config))
+    api = cfg["api"]
+
+    if args.dry_run:
+        session = SessionExemple(RACINE / "exemples", soir=args.mode == "soir")
+        date = args.date or session.date
+        heure = "18:00" if args.mode == "soir" else "08:30"
+        maintenant = datetime.fromisoformat(args.maintenant or f"{date}T{heure}").replace(tzinfo=PARIS)
+        cle, pause = "dry-run", 0
+        dossier_rapports = RACINE / "reports" / "exemple"
+        dossier_donnees = RACINE / "data" / "exemple"
+    else:
+        session = None
+        maintenant = (datetime.fromisoformat(args.maintenant).replace(tzinfo=PARIS)
+                      if args.maintenant else datetime.now(PARIS))
+        date = args.date or maintenant.date().isoformat()
+        cle, pause = os.environ.get("API_FOOTBALL_KEY", "").strip(), api["pause_entre_appels"]
+        dossier_rapports = RACINE / "reports"
+        dossier_donnees = RACINE / "data"
+        if not cle:
+            print("ERREUR : la variable d'environnement API_FOOTBALL_KEY est vide. "
+                  "Ajoutez le secret GitHub API_FOOTBALL_KEY (voir README) ou utilisez --dry-run.")
+            return 2
+
+    chemin_donnees = dossier_donnees / f"{date}.json"
+    if args.dry_run and args.mode != "soir":
+        donnees = nouvelles_donnees(date)  # le dry-run du matin repart toujours de zéro
+    else:
+        donnees = charger_donnees(chemin_donnees, date)
+
+    mode = args.mode
+    if mode == "auto":
+        mode = choisir_mode_auto(maintenant, donnees)
+        if mode is None:
+            print(f"Rien à faire à {maintenant:%H:%M} (passages déjà faits : "
+                  f"{[p['mode'] for p in donnees['passages']]}).")
+            return 0
+
+    budget = cfg["budget"]["soir" if mode == "soir" else "matin"]
+    client = ClientAPI(cle, budget=1 if mode == "verifier" else budget, url_base=api["url_base"],
+                       pause=pause, timeout=api["timeout"], reserve=api["reserve_quota"], session=session)
+
+    if mode == "verifier":
+        try:
+            return verifier_competitions(client, cfg)
+        except (ErreurAPI, QuotaAtteint) as exc:
+            print(f"ERREUR : {exc}")
+            return 1
+
+    log.info("Passage %s du %s (budget %d requêtes)", mode, date, budget)
+    collecter(client, cfg, donnees, mode, maintenant)
+    dossier_donnees.mkdir(parents=True, exist_ok=True)
+    chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
+
+    rapport = analyser(donnees, cfg, maintenant)
+    md, js = ecrire(rapport, cfg, dossier_rapports)
+    print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)}")
+    print(f"{client.appels} requêtes utilisées, reste aujourd'hui : {client.restant_jour}")
+    for a in donnees["alertes"]:
+        print(f"ALERTE : {a}")
+    # Un passage sans aucun match récupéré à cause d'une erreur = échec visible dans Actions.
+    if not donnees["matchs"] and donnees["alertes"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

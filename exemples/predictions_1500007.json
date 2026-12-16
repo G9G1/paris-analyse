@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500007"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 505,
+     "name": "Inter",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Inter or draw",
+    "percent": {
+     "home": "55%",
+     "draw": "25%",
+     "away": "20%"
+    }
+   },
+   "league": {
+    "id": 135,
+    "name": "Serie A",
+    "country": "Italy",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 505,
+     "name": "Inter",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "85%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 10,
+        "average": "2.0"
+       },
+       "against": {
+        "total": 4,
+        "average": "0.8"
+       }
+      }
+     },
+     "league": {
+      "form": "WWWDWLWWDW",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 3,
+        "away": 4,
+        "total": 7
+       },
+       "draws": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "loses": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 18,
+         "away": 14,
+         "total": 32
+        },
+        "average": {
+         "home": "2.2",
+         "away": "1.8",
+         "total": "2.0"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 6,
+         "away": 8,
+         "total": 14
+        },
+        "average": {
+         "home": "0.8",
+         "away": "1.0",
+         "total": "0.9"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 487,
+     "name": "Lazio",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "32%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 7,
+        "average": "1.4"
+       },
+       "against": {
+        "total": 7,
+        "average": "1.4"
+       }
+      }
+     },
+     "league": {
+      "form": "WLDWLWDWLD",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 2,
+        "away": 2,
+        "total": 4
+       },
+       "draws": {
+        "home": 1,
+        "away": 2,
+        "total": 3
+       },
+       "loses": {
+        "home": 1,
+        "away": 2,
+        "total": 3
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 12,
+         "away": 10,
+         "total": 22
+        },
+        "average": {
+         "home": "1.5",
+         "away": "1.2",
+         "total": "1.4"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 9,
+         "away": 11,
+         "total": 20
+        },
+        "average": {
+         "home": "1.1",
+         "away": "1.4",
+         "total": "1.2"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400070,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 135,
+      "name": "Serie A",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 505,
+       "name": "Inter"
+      },
+      "away": {
+       "id": 487,
+       "name": "Lazio"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400071,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 135,
+      "name": "Serie A",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 487,
+       "name": "Lazio"
+      },
+      "away": {
+       "id": 505,
+       "name": "Inter"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400072,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 135,
+      "name": "Serie A",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 505,
+       "name": "Inter"
+      },
+      "away": {
+       "id": 487,
+       "name": "Lazio"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400073,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 135,
+      "name": "Serie A",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 487,
+       "name": "Lazio"
+      },
+      "away": {
+       "id": 505,
+       "name": "Inter"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400074,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 135,
+      "name": "Serie A",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 505,
+       "name": "Inter"
+      },
+      "away": {
+       "id": 487,
+       "name": "Lazio"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500006"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 541,
+     "name": "Real Madrid",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Real Madrid or draw",
+    "percent": {
+     "home": "75%",
+     "draw": "15%",
+     "away": "10%"
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "La Liga",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 541,
+     "name": "Real Madrid",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "48%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 12,
+        "average": "2.4"
+       },
+       "against": {
+        "total": 4,
+        "average": "0.8"
+       }
+      }
+     },
+     "league": {
+      "form": "WWDWWWLWWW",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 4,
+        "away": 4,
+        "total": 8
+       },
+       "draws": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       },
+       "loses": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 21,
+         "away": 16,
+         "total": 37
+        },
+        "average": {
+         "home": "2.6",
+         "away": "2.0",
+         "total": "2.3"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 6,
+         "away": 7,
+         "total": 13
+        },
+        "average": {
+         "home": "0.8",
+         "away": "0.9",
+         "total": "0.8"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 546,
+     "name": "Getafe",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "68%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 3,
+        "average": "0.6"
+       },
+       "against": {
+        "total": 6,
+        "average": "1.2"
+       }
+      }
+     },
+     "league": {
+      "form": "DLDWDLLDDL",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       },
+       "draws": {
+        "home": 2,
+        "away": 3,
+        "total": 5
+       },
+       "loses": {
+        "home": 2,
+        "away": 2,
+        "total": 4
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 7,
+         "away": 5,
+         "total": 12
+        },
+        "average": {
+         "home": "0.9",
+         "away": "0.6",
+         "total": "0.8"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 7,
+         "away": 10,
+         "total": 17
+        },
+        "average": {
+         "home": "0.9",
+         "away": "1.2",
+         "total": "1.1"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400060,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 140,
+      "name": "La Liga",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 541,
+       "name": "Real Madrid"
+      },
+      "away": {
+       "id": 546,
+       "name": "Getafe"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400061,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 140,
+      "name": "La Liga",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 546,
+       "name": "Getafe"
+      },
+      "away": {
+       "id": 541,
+       "name": "Real Madrid"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400062,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 140,
+      "name": "La Liga",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 541,
+       "name": "Real Madrid"
+      },
+      "away": {
+       "id": 546,
+       "name": "Getafe"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400063,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 140,
+      "name": "La Liga",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 546,
+       "name": "Getafe"
+      },
+      "away": {
+       "id": 541,
+       "name": "Real Madrid"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400064,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 140,
+      "name": "La Liga",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 541,
+       "name": "Real Madrid"
+      },
+      "away": {
+       "id": 546,
+       "name": "Getafe"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 1
+     }
+    }
+   ]
+  }
+ ]
+}

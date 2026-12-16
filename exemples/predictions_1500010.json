@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500010"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 498,
+     "name": "Sampdoria",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Sampdoria or draw",
+    "percent": {
+     "home": "40%",
+     "draw": "35%",
+     "away": "25%"
+    }
+   },
+   "league": {
+    "id": 136,
+    "name": "Serie B",
+    "country": "Italy",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 498,
+     "name": "Sampdoria",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "51%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 5,
+        "average": "1.0"
+       },
+       "against": {
+        "total": 6,
+        "average": "1.2"
+       }
+      }
+     },
+     "league": {
+      "form": "DLWDLDWLDD",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "draws": {
+        "home": 2,
+        "away": 3,
+        "total": 5
+       },
+       "loses": {
+        "home": 1,
+        "away": 2,
+        "total": 3
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 9,
+         "away": 8,
+         "total": 17
+        },
+        "average": {
+         "home": "1.1",
+         "away": "1.0",
+         "total": "1.1"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 9,
+         "away": 10,
+         "total": 19
+        },
+        "average": {
+         "home": "1.1",
+         "away": "1.2",
+         "total": "1.2"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 497,
+     "name": "Bari",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "72%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 4,
+        "average": "0.8"
+       },
+       "against": {
+        "total": 5,
+        "average": "1.0"
+       }
+      }
+     },
+     "league": {
+      "form": "LDDWLDLWDD",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "draws": {
+        "home": 2,
+        "away": 3,
+        "total": 5
+       },
+       "loses": {
+        "home": 1,
+        "away": 2,
+        "total": 3
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 8,
+         "away": 7,
+         "total": 15
+        },
+        "average": {
+         "home": "1.0",
+         "away": "0.9",
+         "total": "0.9"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 8,
+         "away": 9,
+         "total": 17
+        },
+        "average": {
+         "home": "1.0",
+         "away": "1.1",
+         "total": "1.1"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400100,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 136,
+      "name": "Serie B",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 498,
+       "name": "Sampdoria"
+      },
+      "away": {
+       "id": 497,
+       "name": "Bari"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400101,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 136,
+      "name": "Serie B",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 497,
+       "name": "Bari"
+      },
+      "away": {
+       "id": 498,
+       "name": "Sampdoria"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400102,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 136,
+      "name": "Serie B",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 498,
+       "name": "Sampdoria"
+      },
+      "away": {
+       "id": 497,
+       "name": "Bari"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400103,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 136,
+      "name": "Serie B",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 497,
+       "name": "Bari"
+      },
+      "away": {
+       "id": 498,
+       "name": "Sampdoria"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400104,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 136,
+      "name": "Serie B",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 498,
+       "name": "Sampdoria"
+      },
+      "away": {
+       "id": 497,
+       "name": "Bari"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 1
+     }
+    }
+   ]
+  }
+ ]
+}

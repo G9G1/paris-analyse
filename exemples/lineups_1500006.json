@@ -1,0 +1,246 @@
+{
+ "get": "fixtures/lineups",
+ "parameters": {
+  "fixture": "1500006"
+ },
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "team": {
+    "id": 541,
+    "name": "Real Madrid",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Real Madrid",
+    "photo": ""
+   },
+   "formation": "4-3-3",
+   "startXI": [
+    {
+     "player": {
+      "id": 1,
+      "name": "Courtois",
+      "number": 1,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 2,
+      "name": "Carvajal",
+      "number": 2,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 3,
+      "name": "Militão",
+      "number": 3,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 4,
+      "name": "Rüdiger",
+      "number": 4,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 5,
+      "name": "Mendy",
+      "number": 5,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 6,
+      "name": "Valverde",
+      "number": 6,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 7,
+      "name": "Tchouaméni",
+      "number": 7,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 8,
+      "name": "Bellingham",
+      "number": 8,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 9,
+      "name": "Rodrygo",
+      "number": 9,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 10,
+      "name": "Mbappé",
+      "number": 10,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 11,
+      "name": "Vinícius Júnior",
+      "number": 11,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  },
+  {
+   "team": {
+    "id": 546,
+    "name": "Getafe",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Getafe",
+    "photo": ""
+   },
+   "formation": "5-3-2",
+   "startXI": [
+    {
+     "player": {
+      "id": 1,
+      "name": "Soria",
+      "number": 1,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 2,
+      "name": "Iglesias",
+      "number": 2,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 3,
+      "name": "Djené",
+      "number": 3,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 4,
+      "name": "Duarte",
+      "number": 4,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 5,
+      "name": "Alderete",
+      "number": 5,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 6,
+      "name": "Diego Rico",
+      "number": 6,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 7,
+      "name": "Milla",
+      "number": 7,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 8,
+      "name": "Uche",
+      "number": 8,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 9,
+      "name": "Maksimović",
+      "number": 9,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 10,
+      "name": "Mayoral",
+      "number": 10,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 11,
+      "name": "Sola",
+      "number": 11,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500008"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 85,
+     "name": "Paris Saint Germain",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Paris Saint Germain or draw",
+    "percent": {
+     "home": "60%",
+     "draw": "20%",
+     "away": "20%"
+    }
+   },
+   "league": {
+    "id": 61,
+    "name": "Ligue 1",
+    "country": "France",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 85,
+     "name": "Paris Saint Germain",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "38%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 13,
+        "average": "2.6"
+       },
+       "against": {
+        "total": 5,
+        "average": "1.0"
+       }
+      }
+     },
+     "league": {
+      "form": "WWWDWWWLWW",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 4,
+        "away": 4,
+        "total": 8
+       },
+       "draws": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       },
+       "loses": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 22,
+         "away": 17,
+         "total": 39
+        },
+        "average": {
+         "home": "2.8",
+         "away": "2.1",
+         "total": "2.4"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 6,
+         "away": 9,
+         "total": 15
+        },
+        "average": {
+         "home": "0.8",
+         "away": "1.1",
+         "total": "0.9"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 80,
+     "name": "Lyon",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "42%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 9,
+        "average": "1.8"
+       },
+       "against": {
+        "total": 8,
+        "average": "1.6"
+       }
+      }
+     },
+     "league": {
+      "form": "WDLWWDLWDW",
+      "fixtures": {
+       "played": {
+        "home": 8,
+        "away": 8,
+        "total": 16
+       },
+       "wins": {
+        "home": 2,
+        "away": 3,
+        "total": 5
+       },
+       "draws": {
+        "home": 1,
+        "away": 2,
+        "total": 3
+       },
+       "loses": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 15,
+         "away": 11,
+         "total": 26
+        },
+        "average": {
+         "home": "1.9",
+         "away": "1.4",
+         "total": "1.6"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 9,
+         "away": 11,
+         "total": 20
+        },
+        "average": {
+         "home": "1.1",
+         "away": "1.4",
+         "total": "1.2"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400080,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 61,
+      "name": "Ligue 1",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 85,
+       "name": "Paris Saint Germain"
+      },
+      "away": {
+       "id": 80,
+       "name": "Lyon"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400081,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 61,
+      "name": "Ligue 1",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 80,
+       "name": "Lyon"
+      },
+      "away": {
+       "id": 85,
+       "name": "Paris Saint Germain"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400082,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 61,
+      "name": "Ligue 1",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 85,
+       "name": "Paris Saint Germain"
+      },
+      "away": {
+       "id": 80,
+       "name": "Lyon"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400083,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 61,
+      "name": "Ligue 1",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 80,
+       "name": "Lyon"
+      },
+      "away": {
+       "id": 85,
+       "name": "Paris Saint Germain"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400084,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 61,
+      "name": "Ligue 1",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 85,
+       "name": "Paris Saint Germain"
+      },
+      "away": {
+       "id": 80,
+       "name": "Lyon"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 2
+     }
+    }
+   ]
+  }
+ ]
+}
