@@ -41,7 +41,7 @@ def test_contenu_notification(rapport, cfg):
     assert heure_limite(sec) == min(s["heure"] for s in sec["selections"])
     assert "Double chance : Lens ou Nul" in n["message"] and "temps réglementaire" in n["message"]
     assert len(n["message"].encode("utf-8")) <= 4000
-    assert n["click"].endswith("/reports/2026-12-19.md")
+    assert n["click"].endswith("/paris-analyse/2026-12-19.html")
 
 
 def test_pas_de_notification_si_on_ne_joue_pas(rapport, cfg):
