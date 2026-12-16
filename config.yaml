@@ -363,9 +363,10 @@ notifications:
   # "Grosse journée" (notification prioritaire) : au moins ce nombre de matchs jouables,
   # ou un match de sélections / de coupe d'Europe parmi les combinés.
   grosse_journee_matchs: 15
-  # Lien ouvert quand on touche la notification ({date} remplacé). Rapport sur GitHub
-  # (dépôt privé : il faut être connecté à GitHub sur le téléphone).
-  lien: "https://github.com/G9G1/paris-analyse/blob/main/reports/{date}.md"
+  # Lien ouvert quand on touche la notification ({date} remplacé) : la page du jour sur
+  # GitHub Pages (dépôt public). Si le dépôt reste privé, mettre plutôt
+  # "https://github.com/G9G1/paris-analyse/blob/main/reports/{date}.md".
+  lien: "https://g9g1.github.io/paris-analyse/{date}.html"
 
 # Suivi des résultats (history/) : le lendemain, les paris conseillés sont réglés
 # sur le score à 90 min (t. rég) et history/bilan.md est mis à jour.

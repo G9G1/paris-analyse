@@ -82,3 +82,27 @@ jobs:
             sleep 5
           done
           exit 1
+
+  # Page web en ligne (https://<compte>.github.io/paris-analyse/) : seulement si le dépôt est
+  # public (GitHub Pages n'est pas disponible pour un dépôt privé avec un compte gratuit).
+  page:
+    needs: analyse
+    if: ${{ !cancelled() && github.event.repository.visibility == 'public' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # avec le rapport que le job précédent vient de pousser
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4

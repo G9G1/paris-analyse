@@ -90,6 +90,7 @@ GABARIT = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>__TITRE__</title>
 <style>
 :root{--fond:#f5f6f8;--carte:#fff;--texte:#1d2330;--doux:#667085;--bord:#e3e6ec;--vert:#12805c;--vert-f:#e6f4ee;
