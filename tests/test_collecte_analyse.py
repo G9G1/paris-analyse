@@ -133,6 +133,30 @@ def test_combines(rapport, cfg):
         assert c["proba"] == pytest.approx(produit, abs=1e-3)
 
 
+def test_suspect_exclu_des_tops_et_combines(cfg):
+    from paris.analyse import combines, top_solides
+    marche = lambda code, p, cote, pc, etiq: {"code": code, "libelle": code, "proba": p, "cote": cote,
+                                             "proba_cote": pc, "ecart": p - pc, "etiquettes": etiq}
+    analyses = [{"id": i, "jouable": True, "domicile": f"D{i}", "exterieur": f"E{i}", "heure": "21:00",
+                 "competition": "Test", "marches": [marche("1N", 0.95, 1.40, 0.70, ["SOLIDE", "VALUE", "SUSPECT"])]}
+                for i in range(6)]
+    assert top_solides(analyses, cfg) == []
+    assert combines(analyses, cfg) == {"securite": None, "audacieux": None}
+
+
+def test_stats_de_coupe_trop_courtes_pas_de_poisson(cfg, dossier_exemples):
+    d, _, _ = passage(cfg, dossier_exemples, "matin", MATIN)
+    # Arsenal - Everton : on ramène les stats à 2 matchs joués (comme en coupe)
+    for cote in ("home", "away"):
+        lg = d["predictions"]["1500001"]["teams"][cote]["league"]
+        lg["fixtures"]["played"] = {"home": 1, "away": 1, "total": 2}
+        d["predictions"]["1500001"]["teams"][cote]["last_5"]["played"] = 2
+    a = next(x for x in analyser(d, cfg, MATIN)["matchs"] if x["id"] == 1500001)
+    assert a["buts_attendus"] is None
+    assert any("Moins de 5 matchs" in n for n in a["notes"])
+    assert not any("VALUE" in m["etiquettes"] for m in a["marches"])
+
+
 def test_chercher_combine_impossible():
     paris = [{"match_id": 1, "cote": 1.2, "proba": 0.8, "heure": "20:00"}]
     assert chercher_combine(paris, 3, 5, 6, "proba") is None

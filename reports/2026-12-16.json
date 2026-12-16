@@ -1,0 +1,2304 @@
+{
+ "date": "2026-12-16",
+ "genere_le": "2026-12-16T17:00+01:00",
+ "passages": [
+  {
+   "mode": "matin",
+   "heure": "2026-12-16T16:55+01:00",
+   "appels": 24,
+   "restant_jour": 76
+  }
+ ],
+ "alertes": [],
+ "nb_matchs": 13,
+ "nb_jouables": 9,
+ "top_solides": [
+  {
+   "code": "N2",
+   "libelle": "Nul ou Osasuna (t. rég)",
+   "proba": 0.8462,
+   "cote": 1.192,
+   "proba_cote": 0.7968,
+   "ecart": 0.0494,
+   "esperance": 0.0087,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1654372,
+   "match": "Rayo Majadahonda - Osasuna",
+   "heure": "21:00",
+   "competition": "Coupe du Roi"
+  },
+  {
+   "code": "1N",
+   "libelle": "Napoli ou nul (t. rég)",
+   "proba": 0.8392,
+   "cote": 1.208,
+   "proba_cote": 0.7868,
+   "ecart": 0.0524,
+   "esperance": 0.0138,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1639883,
+   "match": "Napoli - Fiorentina",
+   "heure": "21:00",
+   "competition": "Coppa Italia"
+  },
+  {
+   "code": "N2",
+   "libelle": "Nul ou Valencia (t. rég)",
+   "proba": 0.8365,
+   "cote": 1.216,
+   "proba_cote": 0.7829,
+   "ecart": 0.0536,
+   "esperance": 0.0172,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1654373,
+   "match": "Sant Andreu - Valencia",
+   "heure": "21:00",
+   "competition": "Coupe du Roi"
+  },
+  {
+   "code": "N2",
+   "libelle": "Nul ou Deportivo La Coruna (t. rég)",
+   "proba": 0.8031,
+   "cote": 1.244,
+   "proba_cote": 0.7615,
+   "ecart": 0.0415,
+   "esperance": -0.001,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1654371,
+   "match": "Mirandes - Deportivo La Coruna",
+   "heure": "21:00",
+   "competition": "Coupe du Roi"
+  },
+  {
+   "code": "1N",
+   "libelle": "Liverpool ou nul (t. rég)",
+   "proba": 0.7765,
+   "cote": 1.32,
+   "proba_cote": 0.7235,
+   "ecart": 0.0529,
+   "esperance": 0.0249,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1647902,
+   "match": "Liverpool - Bournemouth",
+   "heure": "21:00",
+   "competition": "Carabao Cup"
+  },
+  {
+   "code": "12",
+   "libelle": "Castellón ou Albacete (t. rég)",
+   "proba": 0.7102,
+   "cote": 1.196,
+   "proba_cote": 0.7788,
+   "ecart": -0.0686,
+   "esperance": -0.1506,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1654366,
+   "match": "Castellón - Albacete",
+   "heure": "19:00",
+   "competition": "Coupe du Roi"
+  }
+ ],
+ "top_value": [],
+ "combines": {
+  "securite": {
+   "selections": [
+    {
+     "code": "12",
+     "libelle": "Castellón ou Albacete (t. rég)",
+     "proba": 0.7102,
+     "cote": 1.196,
+     "proba_cote": 0.7788,
+     "ecart": -0.0686,
+     "esperance": -0.1506,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1654366,
+     "match": "Castellón - Albacete",
+     "heure": "19:00",
+     "competition": "Coupe du Roi"
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Osasuna (t. rég)",
+     "proba": 0.8462,
+     "cote": 1.192,
+     "proba_cote": 0.7968,
+     "ecart": 0.0494,
+     "esperance": 0.0087,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1654372,
+     "match": "Rayo Majadahonda - Osasuna",
+     "heure": "21:00",
+     "competition": "Coupe du Roi"
+    },
+    {
+     "code": "1N",
+     "libelle": "Napoli ou nul (t. rég)",
+     "proba": 0.8392,
+     "cote": 1.208,
+     "proba_cote": 0.7868,
+     "ecart": 0.0524,
+     "esperance": 0.0138,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1639883,
+     "match": "Napoli - Fiorentina",
+     "heure": "21:00",
+     "competition": "Coppa Italia"
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Valencia (t. rég)",
+     "proba": 0.8365,
+     "cote": 1.216,
+     "proba_cote": 0.7829,
+     "ecart": 0.0536,
+     "esperance": 0.0172,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1654373,
+     "match": "Sant Andreu - Valencia",
+     "heure": "21:00",
+     "competition": "Coupe du Roi"
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Deportivo La Coruna (t. rég)",
+     "proba": 0.8031,
+     "cote": 1.244,
+     "proba_cote": 0.7615,
+     "ecart": 0.0415,
+     "esperance": -0.001,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1654371,
+     "match": "Mirandes - Deportivo La Coruna",
+     "heure": "21:00",
+     "competition": "Coupe du Roi"
+    },
+    {
+     "code": "1N",
+     "libelle": "Liverpool ou nul (t. rég)",
+     "proba": 0.7765,
+     "cote": 1.32,
+     "proba_cote": 0.7235,
+     "ecart": 0.0529,
+     "esperance": 0.0249,
+     "etiquettes": [
+      "SOLIDE"
+     ],
+     "match_id": 1647902,
+     "match": "Liverpool - Bournemouth",
+     "heure": "21:00",
+     "competition": "Carabao Cup"
+    }
+   ],
+   "cote_totale": 3.44,
+   "proba": 0.2631,
+   "esperance": -0.0953
+  },
+  "audacieux": null
+ },
+ "matchs": [
+  {
+   "id": 1603108,
+   "heure": "15:30",
+   "timestamp": 1797431400,
+   "competition": "Saudi Pro League",
+   "competition_id": 307,
+   "type": "championnat",
+   "priorite": 2,
+   "tour": "Regular Season - 16",
+   "domicile": "Al-Fateh",
+   "exterieur": "Al Kholood",
+   "etat": "en_cours",
+   "etat_libelle": "⚠️ EN COURS",
+   "statut_api": "2H",
+   "score": "1-0",
+   "jouable": false,
+   "a_eviter": [
+    "données manquantes (ni predictions ni stats)"
+   ],
+   "notes": [],
+   "sources": [],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": null,
+   "conseil_api": null,
+   "stats": {
+    "dom": null,
+    "ext": null
+   },
+   "forme_5": {
+    "dom": null,
+    "ext": null
+   },
+   "h2h": [],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": null,
+   "cotes_maj": null,
+   "marges": {},
+   "marches": []
+  },
+  {
+   "id": 1603114,
+   "heure": "15:45",
+   "timestamp": 1797432300,
+   "competition": "Saudi Pro League",
+   "competition_id": 307,
+   "type": "championnat",
+   "priorite": 2,
+   "tour": "Regular Season - 16",
+   "domicile": "Al Shabab",
+   "exterieur": "NEOM",
+   "etat": "en_cours",
+   "etat_libelle": "⚠️ EN COURS",
+   "statut_api": "2H",
+   "score": "0-1",
+   "jouable": false,
+   "a_eviter": [
+    "données manquantes (ni predictions ni stats)"
+   ],
+   "notes": [],
+   "sources": [],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": null,
+   "conseil_api": null,
+   "stats": {
+    "dom": null,
+    "ext": null
+   },
+   "forme_5": {
+    "dom": null,
+    "ext": null
+   },
+   "h2h": [],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": null,
+   "cotes_maj": null,
+   "marges": {},
+   "marches": []
+  },
+  {
+   "id": 1603109,
+   "heure": "17:00",
+   "timestamp": 1797436800,
+   "competition": "Saudi Pro League",
+   "competition_id": 307,
+   "type": "championnat",
+   "priorite": 2,
+   "tour": "Regular Season - 16",
+   "domicile": "Al-Fayha",
+   "exterieur": "Al-Nassr",
+   "etat": "commence?",
+   "etat_libelle": "⚠️ DÉJÀ COMMENCÉ (heure passée)",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": false,
+   "a_eviter": [],
+   "notes": [],
+   "sources": [
+    "stats saison (predictions)",
+    "forme 5 derniers",
+    "predictions API"
+   ],
+   "buts_attendus": {
+    "dom": 1.75,
+    "ext": 2.32
+   },
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Al-Nassr",
+    "proba": 0.4923
+   },
+   "conseil_api": "Double chance : draw or Al-Nassr",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "N V D V N",
+     "bilan": "3V 6N 6D",
+     "buts": "20-24",
+     "matchs": 15
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V D V V V",
+     "bilan": "12V 1N 2D",
+     "buts": "33-15",
+     "matchs": 15
+    }
+   },
+   "forme_5": {
+    "dom": "53%",
+    "ext": "80%"
+   },
+   "h2h": [
+    {
+     "date": "2026-02-28",
+     "competition": "Pro League",
+     "dom": "Al-Fayha",
+     "ext": "Al-Nassr",
+     "score": "1-3"
+    },
+    {
+     "date": "2025-11-01",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "2-1"
+    },
+    {
+     "date": "2025-02-07",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "3-0"
+    },
+    {
+     "date": "2024-08-27",
+     "competition": "Pro League",
+     "dom": "Al-Fayha",
+     "ext": "Al-Nassr",
+     "score": "1-4"
+    },
+    {
+     "date": "2024-04-19",
+     "competition": "Pro League",
+     "dom": "Al-Nassr",
+     "ext": "Al-Fayha",
+     "score": "3-1"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:24:15+00:00",
+   "marges": {
+    "1/N/2": 0.0869,
+    "+1.5/-1.5": 0.0805,
+    "+2.5/-2.5": 0.0804,
+    "+3.5/-3.5": 0.0736,
+    "BTTS_oui/BTTS_non": 0.0844
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Al-Fayha (t. rég)",
+     "proba": 0.2342,
+     "cote": 8.065,
+     "proba_cote": 0.1141,
+     "ecart": 0.1201,
+     "esperance": 0.8889,
+     "etiquettes": [
+      "VALUE"
+     ]
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2735,
+     "cote": 5.737,
+     "proba_cote": 0.1604,
+     "ecart": 0.1131,
+     "esperance": 0.569,
+     "etiquettes": [
+      "VALUE"
+     ]
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Al-Nassr (t. rég)",
+     "proba": 0.4923,
+     "cote": 1.268,
+     "proba_cote": 0.7256,
+     "ecart": -0.2333,
+     "esperance": -0.3758,
+     "etiquettes": [
+      "SUSPECT"
+     ]
+    },
+    {
+     "code": "1N",
+     "libelle": "Al-Fayha ou nul (t. rég)",
+     "proba": 0.5077,
+     "cote": 3.42,
+     "proba_cote": 0.2744,
+     "ecart": 0.2333,
+     "esperance": 0.7363,
+     "etiquettes": [
+      "VALUE",
+      "SUSPECT"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Al-Fayha ou Al-Nassr (t. rég)",
+     "proba": 0.7265,
+     "cote": 1.102,
+     "proba_cote": 0.8396,
+     "ecart": -0.1131,
+     "esperance": -0.1994,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Al-Nassr (t. rég)",
+     "proba": 0.7658,
+     "cote": 1.054,
+     "proba_cote": 0.8859,
+     "ecart": -0.1201,
+     "esperance": -0.1929,
+     "etiquettes": []
+    },
+    {
+     "code": "+1.5",
+     "libelle": "Plus de 1,5 but (t. rég)",
+     "proba": 0.9135,
+     "cote": 1.106,
+     "proba_cote": 0.8368,
+     "ecart": 0.0767,
+     "esperance": 0.0103,
+     "etiquettes": []
+    },
+    {
+     "code": "+2.5",
+     "libelle": "Plus de 2,5 buts (t. rég)",
+     "proba": 0.7721,
+     "cote": 1.41,
+     "proba_cote": 0.6564,
+     "ecart": 0.1157,
+     "esperance": 0.0887,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE"
+     ]
+    },
+    {
+     "code": "-3.5",
+     "libelle": "Moins de 3,5 buts (t. rég)",
+     "proba": 0.4197,
+     "cote": 1.688,
+     "proba_cote": 0.5518,
+     "ecart": -0.1321,
+     "esperance": -0.2916,
+     "etiquettes": []
+    },
+    {
+     "code": "BTTS_oui",
+     "libelle": "Les 2 équipes marquent : oui (t. rég)",
+     "proba": 0.7449,
+     "cote": 1.714,
+     "proba_cote": 0.538,
+     "ecart": 0.2069,
+     "esperance": 0.2767,
+     "etiquettes": [
+      "SOLIDE",
+      "VALUE",
+      "SUSPECT"
+     ]
+    },
+    {
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.2551,
+     "cote": 1.996,
+     "proba_cote": 0.462,
+     "ecart": -0.2069,
+     "esperance": -0.4908,
+     "etiquettes": [
+      "SUSPECT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1654366,
+   "heure": "19:00",
+   "timestamp": 1797444000,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Castellón",
+   "exterieur": "Albacete",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Castellón",
+    "proba": 0.5585
+   },
+   "conseil_api": "Double chance : Castellón or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "7-0",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "5-1",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "100%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-09-06",
+     "competition": "Segunda División",
+     "dom": "Castellón",
+     "ext": "Albacete",
+     "score": "2-0"
+    },
+    {
+     "date": "2026-03-28",
+     "competition": "Segunda División",
+     "dom": "Albacete",
+     "ext": "Castellón",
+     "score": "1-1"
+    },
+    {
+     "date": "2025-10-19",
+     "competition": "Segunda División",
+     "dom": "Castellón",
+     "ext": "Albacete",
+     "score": "0-1"
+    },
+    {
+     "date": "2025-04-04",
+     "competition": "Segunda División",
+     "dom": "Castellón",
+     "ext": "Albacete",
+     "score": "2-2"
+    },
+    {
+     "date": "2024-12-08",
+     "competition": "Segunda División",
+     "dom": "Albacete",
+     "ext": "Castellón",
+     "score": "0-0"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0663,
+    "+1.5/-1.5": 0.0745,
+    "+2.5/-2.5": 0.0595,
+    "+3.5/-3.5": 0.0785,
+    "BTTS_oui/BTTS_non": 0.0774
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Castellón (t. rég)",
+     "proba": 0.5585,
+     "cote": 1.55,
+     "proba_cote": 0.6051,
+     "ecart": -0.0465,
+     "esperance": -0.1343,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2898,
+     "cote": 4.24,
+     "proba_cote": 0.2212,
+     "ecart": 0.0686,
+     "esperance": 0.2289,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Albacete (t. rég)",
+     "proba": 0.1516,
+     "cote": 5.398,
+     "proba_cote": 0.1737,
+     "ecart": -0.0221,
+     "esperance": -0.1816,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Castellón ou nul (t. rég)",
+     "proba": 0.8484,
+     "cote": 1.148,
+     "proba_cote": 0.8263,
+     "ecart": 0.0221,
+     "esperance": -0.0261,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Castellón ou Albacete (t. rég)",
+     "proba": 0.7102,
+     "cote": 1.196,
+     "proba_cote": 0.7788,
+     "ecart": -0.0686,
+     "esperance": -0.1506,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Albacete (t. rég)",
+     "proba": 0.4415,
+     "cote": 2.424,
+     "proba_cote": 0.3949,
+     "ecart": 0.0465,
+     "esperance": 0.0701,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1654367,
+   "heure": "19:00",
+   "timestamp": 1797444000,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Girona",
+   "exterieur": "Alaves",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Alaves",
+    "proba": 0.4048
+   },
+   "conseil_api": "Combo Double chance : draw or Alaves and +1.5 goals",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "5-2",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "8-1",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "100%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-07-25",
+     "competition": "Friendlies Clubs",
+     "dom": "Girona",
+     "ext": "Alaves",
+     "score": "0-1"
+    },
+    {
+     "date": "2026-02-23",
+     "competition": "La Liga",
+     "dom": "Alaves",
+     "ext": "Girona",
+     "score": "2-2"
+    },
+    {
+     "date": "2025-11-08",
+     "competition": "La Liga",
+     "dom": "Girona",
+     "ext": "Alaves",
+     "score": "1-0"
+    },
+    {
+     "date": "2025-04-05",
+     "competition": "La Liga",
+     "dom": "Girona",
+     "ext": "Alaves",
+     "score": "0-1"
+    },
+    {
+     "date": "2025-01-11",
+     "competition": "La Liga",
+     "dom": "Alaves",
+     "ext": "Girona",
+     "score": "0-1"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0624,
+    "+1.5/-1.5": 0.0711,
+    "+2.5/-2.5": 0.0524,
+    "+3.5/-3.5": 0.0712,
+    "BTTS_oui/BTTS_non": 0.0769
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Girona (t. rég)",
+     "proba": 0.2673,
+     "cote": 2.777,
+     "proba_cote": 0.3389,
+     "ecart": -0.0717,
+     "esperance": -0.2578,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3279,
+     "cote": 3.415,
+     "proba_cote": 0.2756,
+     "ecart": 0.0523,
+     "esperance": 0.1199,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Alaves (t. rég)",
+     "proba": 0.4048,
+     "cote": 2.442,
+     "proba_cote": 0.3854,
+     "ecart": 0.0194,
+     "esperance": -0.0115,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Girona ou nul (t. rég)",
+     "proba": 0.5952,
+     "cote": 1.542,
+     "proba_cote": 0.6146,
+     "ecart": -0.0194,
+     "esperance": -0.0822,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Girona ou Alaves (t. rég)",
+     "proba": 0.6721,
+     "cote": 1.308,
+     "proba_cote": 0.7244,
+     "ecart": -0.0523,
+     "esperance": -0.1209,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Alaves (t. rég)",
+     "proba": 0.7327,
+     "cote": 1.428,
+     "proba_cote": 0.6611,
+     "ecart": 0.0717,
+     "esperance": 0.0464,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1654368,
+   "heure": "19:00",
+   "timestamp": 1797444000,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Reddis",
+   "exterieur": "Real Sociedad",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Real Sociedad",
+    "proba": 0.6661
+   },
+   "conseil_api": "Combo Double chance : draw or Real Sociedad and -3.5 goals",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "N V",
+     "bilan": "1V 1N 0D",
+     "buts": "4-2",
+     "matchs": 2
+    },
+    "ext": null
+   },
+   "forme_5": {
+    "dom": "67%",
+    "ext": null
+   },
+   "h2h": [
+    {
+     "date": "2025-12-03",
+     "competition": "Copa del Rey",
+     "dom": "Reddis",
+     "ext": "Real Sociedad",
+     "score": "0-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0646,
+    "+1.5/-1.5": 0.0793,
+    "+2.5/-2.5": 0.0783,
+    "+3.5/-3.5": 0.0625,
+    "BTTS_oui/BTTS_non": 0.0719
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Reddis (t. rég)",
+     "proba": 0.0827,
+     "cote": 9.245,
+     "proba_cote": 0.1016,
+     "ecart": -0.0189,
+     "esperance": -0.2358,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.2513,
+     "cote": 6.143,
+     "proba_cote": 0.1529,
+     "ecart": 0.0984,
+     "esperance": 0.5435,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Real Sociedad (t. rég)",
+     "proba": 0.6661,
+     "cote": 1.26,
+     "proba_cote": 0.7455,
+     "ecart": -0.0794,
+     "esperance": -0.1607,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Reddis ou nul (t. rég)",
+     "proba": 0.3339,
+     "cote": 3.762,
+     "proba_cote": 0.2545,
+     "ecart": 0.0794,
+     "esperance": 0.2562,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Reddis ou Real Sociedad (t. rég)",
+     "proba": 0.7487,
+     "cote": 1.102,
+     "proba_cote": 0.8471,
+     "ecart": -0.0984,
+     "esperance": -0.1749,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Real Sociedad (t. rég)",
+     "proba": 0.9173,
+     "cote": 1.068,
+     "proba_cote": 0.8984,
+     "ecart": 0.0189,
+     "esperance": -0.0203,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1647901,
+   "heure": "20:30",
+   "timestamp": 1797449400,
+   "competition": "Carabao Cup",
+   "competition_id": 48,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Quarter-finals",
+   "domicile": "Crystal Palace",
+   "exterieur": "Sunderland",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": false,
+   "a_eviter": [
+    "match trop serré"
+   ],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Crystal Palace",
+    "proba": 0.355
+   },
+   "conseil_api": "Double chance : draw or Sunderland",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "4-0",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "4-2",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "100%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-01-17",
+     "competition": "Premier League",
+     "dom": "Sunderland",
+     "ext": "Crystal Palace",
+     "score": "2-1"
+    },
+    {
+     "date": "2025-09-13",
+     "competition": "Premier League",
+     "dom": "Crystal Palace",
+     "ext": "Sunderland",
+     "score": "0-0"
+    },
+    {
+     "date": "2017-02-04",
+     "competition": "Premier League",
+     "dom": "Crystal Palace",
+     "ext": "Sunderland",
+     "score": "0-4"
+    },
+    {
+     "date": "2016-09-24",
+     "competition": "Premier League",
+     "dom": "Sunderland",
+     "ext": "Crystal Palace",
+     "score": "2-3"
+    },
+    {
+     "date": "2016-03-01",
+     "competition": "Premier League",
+     "dom": "Sunderland",
+     "ext": "Crystal Palace",
+     "score": "2-2"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:10:16+00:00",
+   "marges": {
+    "1/N/2": 0.0518,
+    "+1.5/-1.5": 0.0664,
+    "+2.5/-2.5": 0.0468,
+    "+3.5/-3.5": 0.0654,
+    "BTTS_oui/BTTS_non": 0.0779
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Crystal Palace (t. rég)",
+     "proba": 0.355,
+     "cote": 2.048,
+     "proba_cote": 0.4643,
+     "ecart": -0.1093,
+     "esperance": -0.273,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3213,
+     "cote": 3.572,
+     "proba_cote": 0.2662,
+     "ecart": 0.0551,
+     "esperance": 0.1478,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Sunderland (t. rég)",
+     "proba": 0.3237,
+     "cote": 3.527,
+     "proba_cote": 0.2696,
+     "ecart": 0.0541,
+     "esperance": 0.1417,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Crystal Palace ou nul (t. rég)",
+     "proba": 0.6763,
+     "cote": 1.3,
+     "proba_cote": 0.7304,
+     "ecart": -0.0541,
+     "esperance": -0.1208,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Crystal Palace ou Sunderland (t. rég)",
+     "proba": 0.6787,
+     "cote": 1.298,
+     "proba_cote": 0.7338,
+     "ecart": -0.0551,
+     "esperance": -0.1191,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Sunderland (t. rég)",
+     "proba": 0.645,
+     "cote": 1.762,
+     "proba_cote": 0.5357,
+     "ecart": 0.1093,
+     "esperance": 0.1365,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1647902,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Carabao Cup",
+   "competition_id": 48,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Quarter-finals",
+   "domicile": "Liverpool",
+   "exterieur": "Bournemouth",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Liverpool",
+    "proba": 0.4705
+   },
+   "conseil_api": "Double chance : Liverpool or draw",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "5-2",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "7-0",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "100%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-09-20",
+     "competition": "Premier League",
+     "dom": "Bournemouth",
+     "ext": "Liverpool",
+     "score": "0-1"
+    },
+    {
+     "date": "2026-01-24",
+     "competition": "Premier League",
+     "dom": "Bournemouth",
+     "ext": "Liverpool",
+     "score": "3-2"
+    },
+    {
+     "date": "2025-08-15",
+     "competition": "Premier League",
+     "dom": "Liverpool",
+     "ext": "Bournemouth",
+     "score": "4-2"
+    },
+    {
+     "date": "2025-02-01",
+     "competition": "Premier League",
+     "dom": "Bournemouth",
+     "ext": "Liverpool",
+     "score": "0-2"
+    },
+    {
+     "date": "2024-09-21",
+     "competition": "Premier League",
+     "dom": "Liverpool",
+     "ext": "Bournemouth",
+     "score": "3-0"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:10:16+00:00",
+   "marges": {
+    "1/N/2": 0.0538,
+    "+1.5/-1.5": 0.0688,
+    "+2.5/-2.5": 0.0633,
+    "+3.5/-3.5": 0.0513,
+    "BTTS_oui/BTTS_non": 0.078
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Liverpool (t. rég)",
+     "proba": 0.4705,
+     "cote": 1.98,
+     "proba_cote": 0.4793,
+     "ecart": -0.0088,
+     "esperance": -0.0685,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.306,
+     "cote": 3.885,
+     "proba_cote": 0.2443,
+     "ecart": 0.0617,
+     "esperance": 0.1887,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Bournemouth (t. rég)",
+     "proba": 0.2235,
+     "cote": 3.432,
+     "proba_cote": 0.2765,
+     "ecart": -0.0529,
+     "esperance": -0.2328,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Liverpool ou nul (t. rég)",
+     "proba": 0.7765,
+     "cote": 1.32,
+     "proba_cote": 0.7235,
+     "ecart": 0.0529,
+     "esperance": 0.0249,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Liverpool ou Bournemouth (t. rég)",
+     "proba": 0.694,
+     "cote": 1.252,
+     "proba_cote": 0.7557,
+     "ecart": -0.0617,
+     "esperance": -0.1311,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Bournemouth (t. rég)",
+     "proba": 0.5295,
+     "cote": 1.82,
+     "proba_cote": 0.5207,
+     "ecart": 0.0088,
+     "esperance": -0.0363,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1654370,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Arosa",
+   "exterieur": "Atletico Madrid",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Atletico Madrid",
+    "proba": 0.7117
+   },
+   "conseil_api": "No predictions available",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "3-0",
+     "matchs": 2
+    },
+    "ext": null
+   },
+   "forme_5": {
+    "dom": "100%",
+    "ext": null
+   },
+   "h2h": [],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 4,
+    "12": 4,
+    "N2": 3,
+    "+1.5": 4,
+    "-1.5": 4,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0527,
+    "+1.5/-1.5": 0.0782,
+    "+2.5/-2.5": 0.0747,
+    "+3.5/-3.5": 0.0605,
+    "BTTS_oui/BTTS_non": 0.0739
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Arosa (t. rég)",
+     "proba": 0.1273,
+     "cote": 24.322,
+     "proba_cote": 0.0391,
+     "ecart": 0.0883,
+     "esperance": 2.0972,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.1609,
+     "cote": 10.915,
+     "proba_cote": 0.087,
+     "ecart": 0.0739,
+     "esperance": 0.7565,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Atletico Madrid (t. rég)",
+     "proba": 0.7117,
+     "cote": 1.087,
+     "proba_cote": 0.8739,
+     "ecart": -0.1622,
+     "esperance": -0.2263,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Arosa ou nul (t. rég)",
+     "proba": 0.2883,
+     "cote": 7.175,
+     "proba_cote": 0.1261,
+     "ecart": 0.1622,
+     "esperance": 1.0683,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Arosa ou Atletico Madrid (t. rég)",
+     "proba": 0.8391,
+     "cote": 1.058,
+     "proba_cote": 0.913,
+     "ecart": -0.0739,
+     "esperance": -0.1123,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Atletico Madrid (t. rég)",
+     "proba": 0.8727,
+     "cote": 1.02,
+     "proba_cote": 0.9609,
+     "ecart": -0.0883,
+     "esperance": -0.1099,
+     "etiquettes": []
+    }
+   ]
+  },
+  {
+   "id": 1654371,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Mirandes",
+   "exterieur": "Deportivo La Coruna",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Deportivo La Coruna",
+    "proba": 0.4837
+   },
+   "conseil_api": "Combo Double chance : draw or Deportivo La Coruna and +3.5 goals",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "N V",
+     "bilan": "1V 1N 0D",
+     "buts": "8-7",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "6-2",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "67%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-04-20",
+     "competition": "Segunda División",
+     "dom": "Deportivo La Coruna",
+     "ext": "Mirandes",
+     "score": "3-1"
+    },
+    {
+     "date": "2025-09-13",
+     "competition": "Segunda División",
+     "dom": "Mirandes",
+     "ext": "Deportivo La Coruna",
+     "score": "1-5"
+    },
+    {
+     "date": "2025-04-13",
+     "competition": "Segunda División",
+     "dom": "Mirandes",
+     "ext": "Deportivo La Coruna",
+     "score": "2-2"
+    },
+    {
+     "date": "2024-12-22",
+     "competition": "Segunda División",
+     "dom": "Deportivo La Coruna",
+     "ext": "Mirandes",
+     "score": "0-4"
+    },
+    {
+     "date": "2020-07-17",
+     "competition": "Segunda División",
+     "dom": "Mirandes",
+     "ext": "Deportivo La Coruna",
+     "score": "1-0"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0637,
+    "+1.5/-1.5": 0.0745,
+    "+2.5/-2.5": 0.0595,
+    "+3.5/-3.5": 0.0782,
+    "BTTS_oui/BTTS_non": 0.0756
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Mirandes (t. rég)",
+     "proba": 0.1969,
+     "cote": 3.942,
+     "proba_cote": 0.2385,
+     "ecart": -0.0415,
+     "esperance": -0.2237,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3193,
+     "cote": 3.57,
+     "proba_cote": 0.2633,
+     "ecart": 0.056,
+     "esperance": 0.14,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Deportivo La Coruna (t. rég)",
+     "proba": 0.4837,
+     "cote": 1.887,
+     "proba_cote": 0.4982,
+     "ecart": -0.0145,
+     "esperance": -0.0872,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Mirandes ou nul (t. rég)",
+     "proba": 0.5163,
+     "cote": 1.898,
+     "proba_cote": 0.5018,
+     "ecart": 0.0145,
+     "esperance": -0.0201,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Mirandes ou Deportivo La Coruna (t. rég)",
+     "proba": 0.6807,
+     "cote": 1.28,
+     "proba_cote": 0.7367,
+     "ecart": -0.056,
+     "esperance": -0.1287,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Deportivo La Coruna (t. rég)",
+     "proba": 0.8031,
+     "cote": 1.244,
+     "proba_cote": 0.7615,
+     "ecart": 0.0415,
+     "esperance": -0.001,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1654372,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Rayo Majadahonda",
+   "exterieur": "Osasuna",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Osasuna",
+    "proba": 0.528
+   },
+   "conseil_api": "Winner : Osasuna",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "V N",
+     "bilan": "1V 1N 0D",
+     "buts": "2-1",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "9-0",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "67%",
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2019-03-17",
+     "competition": "Segunda División",
+     "dom": "Osasuna",
+     "ext": "Rayo Majadahonda",
+     "score": "3-0"
+    },
+    {
+     "date": "2018-10-28",
+     "competition": "Segunda División",
+     "dom": "Rayo Majadahonda",
+     "ext": "Osasuna",
+     "score": "1-1"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0636,
+    "+1.5/-1.5": 0.0772,
+    "+2.5/-2.5": 0.0553,
+    "+3.5/-3.5": 0.0774,
+    "BTTS_oui/BTTS_non": 0.0786
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Rayo Majadahonda (t. rég)",
+     "proba": 0.1538,
+     "cote": 4.628,
+     "proba_cote": 0.2032,
+     "ecart": -0.0494,
+     "esperance": -0.2884,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3183,
+     "cote": 3.782,
+     "proba_cote": 0.2486,
+     "ecart": 0.0696,
+     "esperance": 0.2036,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Osasuna (t. rég)",
+     "proba": 0.528,
+     "cote": 1.715,
+     "proba_cote": 0.5482,
+     "ecart": -0.0202,
+     "esperance": -0.0945,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Rayo Majadahonda ou nul (t. rég)",
+     "proba": 0.472,
+     "cote": 2.08,
+     "proba_cote": 0.4518,
+     "ecart": 0.0202,
+     "esperance": -0.0182,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Rayo Majadahonda ou Osasuna (t. rég)",
+     "proba": 0.6817,
+     "cote": 1.248,
+     "proba_cote": 0.7514,
+     "ecart": -0.0696,
+     "esperance": -0.1492,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Osasuna (t. rég)",
+     "proba": 0.8462,
+     "cote": 1.192,
+     "proba_cote": 0.7968,
+     "ecart": 0.0494,
+     "esperance": 0.0087,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1654373,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Coupe du Roi",
+   "competition_id": 143,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 32",
+   "domicile": "Sant Andreu",
+   "exterieur": "Valencia",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "2",
+    "equipe": "Valencia",
+    "proba": 0.512
+   },
+   "conseil_api": "Combo Double chance : draw or Valencia and +1.5 goals",
+   "stats": {
+    "dom": {
+     "rang": null,
+     "points": null,
+     "forme": "N V",
+     "bilan": "1V 1N 0D",
+     "buts": "5-2",
+     "matchs": 2
+    },
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "8-0",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": "67%",
+    "ext": "100%"
+   },
+   "h2h": [],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:46:14+00:00",
+   "marges": {
+    "1/N/2": 0.0675,
+    "+1.5/-1.5": 0.0757,
+    "+2.5/-2.5": 0.0538,
+    "+3.5/-3.5": 0.0748,
+    "BTTS_oui/BTTS_non": 0.0764
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Sant Andreu (t. rég)",
+     "proba": 0.1635,
+     "cote": 4.315,
+     "proba_cote": 0.2171,
+     "ecart": -0.0536,
+     "esperance": -0.2945,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3245,
+     "cote": 3.638,
+     "proba_cote": 0.2575,
+     "ecart": 0.067,
+     "esperance": 0.1805,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Valencia (t. rég)",
+     "proba": 0.512,
+     "cote": 1.783,
+     "proba_cote": 0.5254,
+     "ecart": -0.0134,
+     "esperance": -0.0871,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Sant Andreu ou nul (t. rég)",
+     "proba": 0.488,
+     "cote": 1.966,
+     "proba_cote": 0.4746,
+     "ecart": 0.0134,
+     "esperance": -0.0406,
+     "etiquettes": []
+    },
+    {
+     "code": "12",
+     "libelle": "Sant Andreu ou Valencia (t. rég)",
+     "proba": 0.6755,
+     "cote": 1.278,
+     "proba_cote": 0.7425,
+     "ecart": -0.067,
+     "esperance": -0.1367,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Valencia (t. rég)",
+     "proba": 0.8365,
+     "cote": 1.216,
+     "proba_cote": 0.7829,
+     "ecart": 0.0536,
+     "esperance": 0.0172,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1639883,
+   "heure": "21:00",
+   "timestamp": 1797451200,
+   "competition": "Coppa Italia",
+   "competition_id": 137,
+   "type": "coupe",
+   "priorite": 2,
+   "tour": "Round of 16",
+   "domicile": "Napoli",
+   "exterieur": "Fiorentina",
+   "etat": "a_venir",
+   "etat_libelle": "À venir",
+   "statut_api": "NS",
+   "score": null,
+   "jouable": true,
+   "a_eviter": [],
+   "notes": [
+    "Moins de 5 matchs joués dans la compétition : stats de saison non utilisées.",
+    "Pas de stats pour le Poisson : predictions mélangées avec le marché."
+   ],
+   "sources": [
+    "predictions API"
+   ],
+   "buts_attendus": null,
+   "coef_absences": {
+    "dom": 1.0,
+    "ext": 1.0
+   },
+   "favori": {
+    "code": "1",
+    "equipe": "Napoli",
+    "proba": 0.5346
+   },
+   "conseil_api": "Combo Double chance : Napoli or draw and -3.5 goals",
+   "stats": {
+    "dom": null,
+    "ext": {
+     "rang": null,
+     "points": null,
+     "forme": "V V",
+     "bilan": "2V 0N 0D",
+     "buts": "7-1",
+     "matchs": 2
+    }
+   },
+   "forme_5": {
+    "dom": null,
+    "ext": "100%"
+   },
+   "h2h": [
+    {
+     "date": "2026-09-20",
+     "competition": "Serie A",
+     "dom": "Fiorentina",
+     "ext": "Napoli",
+     "score": "1-1"
+    },
+    {
+     "date": "2026-01-31",
+     "competition": "Serie A",
+     "dom": "Napoli",
+     "ext": "Fiorentina",
+     "score": "2-1"
+    },
+    {
+     "date": "2025-09-13",
+     "competition": "Serie A",
+     "dom": "Fiorentina",
+     "ext": "Napoli",
+     "score": "1-3"
+    },
+    {
+     "date": "2025-03-09",
+     "competition": "Serie A",
+     "dom": "Napoli",
+     "ext": "Fiorentina",
+     "score": "2-1"
+    },
+    {
+     "date": "2025-01-04",
+     "competition": "Serie A",
+     "dom": "Fiorentina",
+     "ext": "Napoli",
+     "score": "0-3"
+    }
+   ],
+   "absents": {
+    "dom": [],
+    "ext": []
+   },
+   "compos": null,
+   "cotes_nb_bookmakers": {
+    "1": 6,
+    "N": 6,
+    "2": 6,
+    "BTTS_oui": 5,
+    "BTTS_non": 5,
+    "1N": 5,
+    "12": 5,
+    "N2": 5,
+    "+1.5": 5,
+    "-1.5": 5,
+    "+2.5": 5,
+    "-2.5": 5,
+    "+3.5": 5,
+    "-3.5": 5
+   },
+   "cotes_maj": "2026-12-16T12:14:14+00:00",
+   "marges": {
+    "1/N/2": 0.0535,
+    "+1.5/-1.5": 0.0643,
+    "+2.5/-2.5": 0.0518,
+    "+3.5/-3.5": 0.0655,
+    "BTTS_oui/BTTS_non": 0.077
+   },
+   "marches": [
+    {
+     "code": "1",
+     "libelle": "Victoire Napoli (t. rég)",
+     "proba": 0.5346,
+     "cote": 1.702,
+     "proba_cote": 0.5577,
+     "ecart": -0.0231,
+     "esperance": -0.0901,
+     "etiquettes": []
+    },
+    {
+     "code": "N",
+     "libelle": "Match nul (t. rég)",
+     "proba": 0.3046,
+     "cote": 4.143,
+     "proba_cote": 0.2291,
+     "ecart": 0.0755,
+     "esperance": 0.262,
+     "etiquettes": []
+    },
+    {
+     "code": "2",
+     "libelle": "Victoire Fiorentina (t. rég)",
+     "proba": 0.1608,
+     "cote": 4.453,
+     "proba_cote": 0.2132,
+     "ecart": -0.0524,
+     "esperance": -0.2842,
+     "etiquettes": []
+    },
+    {
+     "code": "1N",
+     "libelle": "Napoli ou nul (t. rég)",
+     "proba": 0.8392,
+     "cote": 1.208,
+     "proba_cote": 0.7868,
+     "ecart": 0.0524,
+     "esperance": 0.0138,
+     "etiquettes": [
+      "SOLIDE"
+     ]
+    },
+    {
+     "code": "12",
+     "libelle": "Napoli ou Fiorentina (t. rég)",
+     "proba": 0.6954,
+     "cote": 1.23,
+     "proba_cote": 0.7709,
+     "ecart": -0.0755,
+     "esperance": -0.1447,
+     "etiquettes": []
+    },
+    {
+     "code": "N2",
+     "libelle": "Nul ou Fiorentina (t. rég)",
+     "proba": 0.4654,
+     "cote": 2.136,
+     "proba_cote": 0.4423,
+     "ecart": 0.0231,
+     "esperance": -0.006,
+     "etiquettes": []
+    }
+   ]
+  }
+ ]
+}

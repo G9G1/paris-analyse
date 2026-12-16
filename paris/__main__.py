@@ -87,6 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--date", help="Date AAAA-MM-JJ (défaut : aujourd'hui, heure de Paris)")
     ap.add_argument("--dry-run", action="store_true", help="Utilise les JSON d'exemple, sans clé API")
     ap.add_argument("--maintenant", help="Heure simulée ISO (tests), ex. 2026-12-19T08:30")
+    ap.add_argument("--sans-collecte", action="store_true",
+                    help="Régénère le rapport depuis data/AAAA-MM-JJ.json sans aucune requête (après un changement de config)")
     ap.add_argument("--config", default=str(RACINE / "config.yaml"))
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -110,6 +112,15 @@ def main(argv: list[str] | None = None) -> int:
         cle, pause = os.environ.get("API_FOOTBALL_KEY", "").strip(), api["pause_entre_appels"]
         dossier_rapports = RACINE / "reports"
         dossier_donnees = RACINE / "data"
+        if args.sans_collecte:
+            chemin = dossier_donnees / f"{date}.json"
+            if not chemin.exists():
+                print(f"ERREUR : {chemin} introuvable.")
+                return 1
+            donnees = json.loads(chemin.read_text(encoding="utf-8"))
+            md, _ = ecrire(analyser(donnees, cfg, maintenant), cfg, dossier_rapports)
+            print(f"Rapport régénéré sans requête : {md.relative_to(RACINE)}")
+            return 0
         if not cle:
             print("ERREUR : la variable d'environnement API_FOOTBALL_KEY est vide. "
                   "Ajoutez le secret GitHub API_FOOTBALL_KEY (voir README) ou utilisez --dry-run.")

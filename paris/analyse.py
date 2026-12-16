@@ -112,9 +112,12 @@ def analyser_match(m: dict, donnees: dict, cfg: dict, maintenant: datetime) -> d
         surcharge = (mod.get("moyennes_par_competition") or {})
         moy = surcharge.get(m["league"]["id"]) or surcharge.get(str(m["league"]["id"])) or mod["moyennes_defaut"]
     lam_saison = None
-    if s_dom and s_ext and s_dom["dom"]["j"] + s_ext["ext"]["j"] > 0:
+    min_j = mod.get("min_matchs_stats", 5)
+    if s_dom and s_ext and min(s_dom["total"]["j"], s_ext["total"]["j"]) >= min_j:
         lam_saison = modele.buts_attendus_saison(s_dom, s_ext, moy, mod["lissage_matchs"])
         sources.append(f"stats saison ({s_dom['source']})")
+    elif s_dom or s_ext:
+        notes.append(f"Moins de {min_j} matchs joués dans la compétition : stats de saison non utilisées.")
     lam_forme = modele.buts_attendus_forme(pt.get("home") or {}, pt.get("away") or {}) if pred else None
     if lam_forme:
         sources.append("forme 5 derniers")
@@ -202,8 +205,8 @@ def analyser_match(m: dict, donnees: dict, cfg: dict, maintenant: datetime) -> d
             e["etiquettes"].append("SOLIDE")
         if lam and pc is not None and cote and cote >= seuils["cote_min"] and p - pc >= seuils["value_ecart"]:
             e["etiquettes"].append("VALUE")
-            if p - pc >= seuils["value_ecart_suspect"]:
-                e["etiquettes"].append("SUSPECT")
+        if pc is not None and abs(p - pc) >= seuils["value_ecart_suspect"]:
+            e["etiquettes"].append("SUSPECT")
         marches.append(e)
 
     favori = None
@@ -261,12 +264,17 @@ def analyser_match(m: dict, donnees: dict, cfg: dict, maintenant: datetime) -> d
 # ---------------------------------------------------------------------------
 
 def _paris(analyses: list[dict], etiquette: str | None = None) -> list[dict]:
-    """Paris des matchs jouables, aplatis (avec le contexte du match)."""
+    """Paris des matchs jouables, aplatis (avec le contexte du match).
+
+    Les paris SUSPECT (trop loin du marché) ne vont jamais dans les tops ni les combinés.
+    """
     out = []
     for a in analyses:
         if not a["jouable"]:
             continue
         for mk in a["marches"]:
+            if "SUSPECT" in mk["etiquettes"]:
+                continue
             if etiquette is None or etiquette in mk["etiquettes"]:
                 out.append({**mk, "match_id": a["id"], "match": f'{a["domicile"]} - {a["exterieur"]}',
                             "heure": a["heure"], "competition": a["competition"]})
@@ -357,7 +365,6 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
     a = cc["audacieux"]
     cand_a = [p for p in tous
               if a["cote_selection_min"] <= p["cote"] <= a["cote_selection_max"]
-              and "SUSPECT" not in p["etiquettes"]
               and ("VALUE" in p["etiquettes"] or "SOLIDE" in p["etiquettes"]
                    or (p["proba"] >= 0.5 and (p["ecart"] or 0) >= 0))]
     return {

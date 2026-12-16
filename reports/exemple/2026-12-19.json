@@ -14,29 +14,29 @@
  "nb_jouables": 9,
  "top_solides": [
   {
-   "code": "1N",
-   "libelle": "Rennes ou nul (t. rég)",
-   "proba": 0.8338,
-   "cote": 1.327,
-   "proba_cote": 0.7062,
-   "ecart": 0.1277,
-   "esperance": 0.1065,
+   "code": "1",
+   "libelle": "Victoire Bayern München (t. rég)",
+   "proba": 0.8331,
+   "cote": 1.183,
+   "proba_cote": 0.7922,
+   "ecart": 0.0409,
+   "esperance": -0.0144,
    "etiquettes": [
     "SOLIDE"
    ],
-   "match_id": 1500009,
-   "match": "Rennes - Stade Brestois 29",
-   "heure": "21:00",
-   "competition": "Coupe de France"
+   "match_id": 1500003,
+   "match": "Bayern München - FSV Mainz 05",
+   "heure": "15:30",
+   "competition": "Bundesliga"
   },
   {
    "code": "12",
    "libelle": "Arsenal ou Everton (t. rég)",
-   "proba": 0.8178,
+   "proba": 0.83,
    "cote": 1.18,
    "proba_cote": 0.7939,
-   "ecart": 0.0239,
-   "esperance": -0.035,
+   "ecart": 0.0362,
+   "esperance": -0.0206,
    "etiquettes": [
     "SOLIDE"
    ],
@@ -48,11 +48,11 @@
   {
    "code": "1N",
    "libelle": "Inter ou nul (t. rég)",
-   "proba": 0.8171,
+   "proba": 0.8258,
    "cote": 1.23,
    "proba_cote": 0.7507,
-   "ecart": 0.0664,
-   "esperance": 0.0051,
+   "ecart": 0.075,
+   "esperance": 0.0157,
    "etiquettes": [
     "SOLIDE",
     "VALUE"
@@ -63,29 +63,13 @@
    "competition": "Serie A"
   },
   {
-   "code": "1",
-   "libelle": "Victoire Bayern München (t. rég)",
-   "proba": 0.8147,
-   "cote": 1.183,
-   "proba_cote": 0.7922,
-   "ecart": 0.0225,
-   "esperance": -0.0362,
-   "etiquettes": [
-    "SOLIDE"
-   ],
-   "match_id": 1500003,
-   "match": "Bayern München - FSV Mainz 05",
-   "heure": "15:30",
-   "competition": "Bundesliga"
-  },
-  {
    "code": "1N",
    "libelle": "Lens ou nul (t. rég)",
-   "proba": 0.8115,
+   "proba": 0.8248,
    "cote": 1.263,
    "proba_cote": 0.7426,
-   "ecart": 0.0689,
-   "esperance": 0.025,
+   "ecart": 0.0822,
+   "esperance": 0.0417,
    "etiquettes": [
     "SOLIDE",
     "VALUE"
@@ -98,11 +82,11 @@
   {
    "code": "1N",
    "libelle": "Paris Saint Germain ou nul (t. rég)",
-   "proba": 0.8065,
+   "proba": 0.8218,
    "cote": 1.16,
    "proba_cote": 0.8095,
-   "ecart": -0.003,
-   "esperance": -0.0644,
+   "ecart": 0.0124,
+   "esperance": -0.0467,
    "etiquettes": [
     "SOLIDE"
    ],
@@ -114,13 +98,14 @@
   {
    "code": "1N",
    "libelle": "Saint Etienne ou nul (t. rég)",
-   "proba": 0.7962,
+   "proba": 0.8058,
    "cote": 1.287,
    "proba_cote": 0.7473,
-   "ecart": 0.0489,
-   "esperance": 0.0247,
+   "ecart": 0.0585,
+   "esperance": 0.0371,
    "etiquettes": [
-    "SOLIDE"
+    "SOLIDE",
+    "VALUE"
    ],
    "match_id": 1500002,
    "match": "Saint Etienne - Red Star FC 93",
@@ -130,11 +115,11 @@
   {
    "code": "12",
    "libelle": "Al-Nassr ou Al-Fayha (t. rég)",
-   "proba": 0.7788,
+   "proba": 0.8023,
    "cote": 1.173,
    "proba_cote": 0.8062,
-   "ecart": -0.0274,
-   "esperance": -0.0865,
+   "ecart": -0.0039,
+   "esperance": -0.0589,
    "etiquettes": [
     "SOLIDE"
    ],
@@ -144,13 +129,29 @@
    "competition": "Saudi Pro League"
   },
   {
+   "code": "1N",
+   "libelle": "Rennes ou nul (t. rég)",
+   "proba": 0.7828,
+   "cote": 1.327,
+   "proba_cote": 0.7062,
+   "ecart": 0.0766,
+   "esperance": 0.0387,
+   "etiquettes": [
+    "SOLIDE"
+   ],
+   "match_id": 1500009,
+   "match": "Rennes - Stade Brestois 29",
+   "heure": "21:00",
+   "competition": "Coupe de France"
+  },
+  {
    "code": "-3.5",
    "libelle": "Moins de 3,5 buts (t. rég)",
-   "proba": 0.7456,
+   "proba": 0.742,
    "cote": 1.553,
    "proba_cote": 0.6218,
-   "ecart": 0.1238,
-   "esperance": 0.1579,
+   "ecart": 0.1203,
+   "esperance": 0.1524,
    "etiquettes": [
     "SOLIDE",
     "VALUE"
@@ -165,11 +166,11 @@
   {
    "code": "-3.5",
    "libelle": "Moins de 3,5 buts (t. rég)",
-   "proba": 0.7456,
+   "proba": 0.742,
    "cote": 1.553,
    "proba_cote": 0.6218,
-   "ecart": 0.1238,
-   "esperance": 0.1579,
+   "ecart": 0.1203,
+   "esperance": 0.1524,
    "etiquettes": [
     "SOLIDE",
     "VALUE"
@@ -182,11 +183,11 @@
   {
    "code": "1",
    "libelle": "Victoire Arsenal (t. rég)",
-   "proba": 0.7263,
+   "proba": 0.7467,
    "cote": 1.433,
    "proba_cote": 0.6511,
-   "ecart": 0.0751,
-   "esperance": 0.0408,
+   "ecart": 0.0956,
+   "esperance": 0.07,
    "etiquettes": [
     "SOLIDE",
     "VALUE"
@@ -197,13 +198,29 @@
    "competition": "Premier League"
   },
   {
+   "code": "1",
+   "libelle": "Victoire Lens (t. rég)",
+   "proba": 0.5665,
+   "cote": 1.96,
+   "proba_cote": 0.4824,
+   "ecart": 0.0841,
+   "esperance": 0.1104,
+   "etiquettes": [
+    "VALUE"
+   ],
+   "match_id": 1500005,
+   "match": "Lens - Nantes",
+   "heure": "17:00",
+   "competition": "Ligue 1"
+  },
+  {
    "code": "-3.5",
    "libelle": "Moins de 3,5 buts (t. rég)",
-   "proba": 0.6076,
+   "proba": 0.6165,
    "cote": 1.777,
    "proba_cote": 0.5341,
-   "ecart": 0.0735,
-   "esperance": 0.0797,
+   "ecart": 0.0824,
+   "esperance": 0.0955,
    "etiquettes": [
     "VALUE"
    ],
@@ -213,67 +230,66 @@
    "competition": "Ligue 1"
   },
   {
-   "code": "1N",
-   "libelle": "Lens ou nul (t. rég)",
-   "proba": 0.8115,
-   "cote": 1.263,
-   "proba_cote": 0.7426,
-   "ecart": 0.0689,
-   "esperance": 0.025,
+   "code": "1",
+   "libelle": "Victoire Inter (t. rég)",
+   "proba": 0.5978,
+   "cote": 1.797,
+   "proba_cote": 0.5164,
+   "ecart": 0.0814,
+   "esperance": 0.0743,
    "etiquettes": [
-    "SOLIDE",
-    "VALUE"
-   ],
-   "match_id": 1500005,
-   "match": "Lens - Nantes",
-   "heure": "17:00",
-   "competition": "Ligue 1"
-  },
-  {
-   "code": "1N",
-   "libelle": "Inter ou nul (t. rég)",
-   "proba": 0.8171,
-   "cote": 1.23,
-   "proba_cote": 0.7507,
-   "ecart": 0.0664,
-   "esperance": 0.0051,
-   "etiquettes": [
-    "SOLIDE",
     "VALUE"
    ],
    "match_id": 1500007,
    "match": "Inter - Lazio",
    "heure": "20:45",
    "competition": "Serie A"
+  },
+  {
+   "code": "1",
+   "libelle": "Victoire Saint Etienne (t. rég)",
+   "proba": 0.5517,
+   "cote": 1.927,
+   "proba_cote": 0.4905,
+   "ecart": 0.0612,
+   "esperance": 0.063,
+   "etiquettes": [
+    "VALUE"
+   ],
+   "match_id": 1500002,
+   "match": "Saint Etienne - Red Star FC 93",
+   "heure": "15:00",
+   "competition": "Ligue 2"
   }
  ],
  "combines": {
   "securite": {
    "selections": [
     {
-     "code": "12",
-     "libelle": "Arsenal ou Everton (t. rég)",
-     "proba": 0.8178,
-     "cote": 1.18,
-     "proba_cote": 0.7939,
-     "ecart": 0.0239,
-     "esperance": -0.035,
+     "code": "1N",
+     "libelle": "Saint Etienne ou nul (t. rég)",
+     "proba": 0.8058,
+     "cote": 1.287,
+     "proba_cote": 0.7473,
+     "ecart": 0.0585,
+     "esperance": 0.0371,
      "etiquettes": [
-      "SOLIDE"
+      "SOLIDE",
+      "VALUE"
      ],
-     "match_id": 1500001,
-     "match": "Arsenal - Everton",
-     "heure": "13:30",
-     "competition": "Premier League"
+     "match_id": 1500002,
+     "match": "Saint Etienne - Red Star FC 93",
+     "heure": "15:00",
+     "competition": "Ligue 2"
     },
     {
      "code": "1N",
      "libelle": "Lens ou nul (t. rég)",
-     "proba": 0.8115,
+     "proba": 0.8248,
      "cote": 1.263,
      "proba_cote": 0.7426,
-     "ecart": 0.0689,
-     "esperance": 0.025,
+     "ecart": 0.0822,
+     "esperance": 0.0417,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -286,11 +302,11 @@
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7456,
+     "proba": 0.742,
      "cote": 1.553,
      "proba_cote": 0.6218,
-     "ecart": 0.1238,
-     "esperance": 0.1579,
+     "ecart": 0.1203,
+     "esperance": 0.1524,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -302,36 +318,38 @@
     },
     {
      "code": "1N",
-     "libelle": "Rennes ou nul (t. rég)",
-     "proba": 0.8338,
-     "cote": 1.327,
-     "proba_cote": 0.7062,
-     "ecart": 0.1277,
-     "esperance": 0.1065,
+     "libelle": "Inter ou nul (t. rég)",
+     "proba": 0.8258,
+     "cote": 1.23,
+     "proba_cote": 0.7507,
+     "ecart": 0.075,
+     "esperance": 0.0157,
      "etiquettes": [
-      "SOLIDE"
+      "SOLIDE",
+      "VALUE"
      ],
-     "match_id": 1500009,
-     "match": "Rennes - Stade Brestois 29",
-     "heure": "21:00",
-     "competition": "Coupe de France"
+     "match_id": 1500007,
+     "match": "Inter - Lazio",
+     "heure": "20:45",
+     "competition": "Serie A"
     }
    ],
-   "cote_totale": 3.07,
-   "proba": 0.4126,
-   "esperance": 0.2672
+   "cote_totale": 3.1,
+   "proba": 0.4072,
+   "esperance": 0.2645
   },
   "audacieux": {
    "selections": [
     {
-     "code": "BTTS_non",
-     "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.5912,
-     "cote": 1.81,
-     "proba_cote": 0.5186,
-     "ecart": 0.0726,
+     "code": "1",
+     "libelle": "Victoire Arsenal (t. rég)",
+     "proba": 0.7467,
+     "cote": 1.433,
+     "proba_cote": 0.6511,
+     "ecart": 0.0956,
      "esperance": 0.07,
      "etiquettes": [
+      "SOLIDE",
       "VALUE"
      ],
      "match_id": 1500001,
@@ -342,11 +360,11 @@
     {
      "code": "1",
      "libelle": "Victoire Lens (t. rég)",
-     "proba": 0.5401,
+     "proba": 0.5665,
      "cote": 1.96,
      "proba_cote": 0.4824,
-     "ecart": 0.0578,
-     "esperance": 0.0587,
+     "ecart": 0.0841,
+     "esperance": 0.1104,
      "etiquettes": [
       "VALUE"
      ],
@@ -358,11 +376,11 @@
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7456,
+     "proba": 0.742,
      "cote": 1.553,
      "proba_cote": 0.6218,
-     "ecart": 0.1238,
-     "esperance": 0.1579,
+     "ecart": 0.1203,
+     "esperance": 0.1524,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -375,11 +393,11 @@
     {
      "code": "1",
      "libelle": "Victoire Inter (t. rég)",
-     "proba": 0.5811,
+     "proba": 0.5978,
      "cote": 1.797,
      "proba_cote": 0.5164,
-     "ecart": 0.0647,
-     "esperance": 0.0443,
+     "ecart": 0.0814,
+     "esperance": 0.0743,
      "etiquettes": [
       "VALUE"
      ],
@@ -391,11 +409,11 @@
     {
      "code": "1N",
      "libelle": "Rennes ou nul (t. rég)",
-     "proba": 0.8338,
+     "proba": 0.7828,
      "cote": 1.327,
      "proba_cote": 0.7062,
-     "ecart": 0.1277,
-     "esperance": 0.1065,
+     "ecart": 0.0766,
+     "esperance": 0.0387,
      "etiquettes": [
       "SOLIDE"
      ],
@@ -405,13 +423,13 @@
      "competition": "Coupe de France"
     },
     {
-     "code": "-3.5",
-     "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.6076,
-     "cote": 1.777,
-     "proba_cote": 0.5341,
-     "ecart": 0.0735,
-     "esperance": 0.0797,
+     "code": "BTTS_non",
+     "libelle": "Les 2 équipes marquent : non (t. rég)",
+     "proba": 0.4425,
+     "cote": 2.55,
+     "proba_cote": 0.3699,
+     "ecart": 0.0726,
+     "esperance": 0.1285,
      "etiquettes": [
       "VALUE"
      ],
@@ -421,9 +439,9 @@
      "competition": "Ligue 1"
     }
    ],
-   "cote_totale": 23.35,
-   "proba": 0.0701,
-   "esperance": 0.6363
+   "cote_totale": 26.52,
+   "proba": 0.065,
+   "esperance": 0.7239
   }
  },
  "matchs": [
@@ -451,8 +469,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 2.28,
-    "ext": 0.61
+    "dom": 2.34,
+    "ext": 0.59
    },
    "coef_absences": {
     "dom": 1.0,
@@ -461,7 +479,7 @@
    "favori": {
     "code": "1",
     "equipe": "Arsenal",
-    "proba": 0.7263
+    "proba": 0.7467
    },
    "conseil_api": "Double chance : Arsenal or draw",
    "stats": {
@@ -556,11 +574,11 @@
     {
      "code": "1",
      "libelle": "Victoire Arsenal (t. rég)",
-     "proba": 0.7263,
+     "proba": 0.7467,
      "cote": 1.433,
      "proba_cote": 0.6511,
-     "ecart": 0.0751,
-     "esperance": 0.0408,
+     "ecart": 0.0956,
+     "esperance": 0.07,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -569,41 +587,41 @@
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.1822,
+     "proba": 0.17,
      "cote": 4.527,
      "proba_cote": 0.2061,
-     "ecart": -0.0239,
-     "esperance": -0.175,
+     "ecart": -0.0362,
+     "esperance": -0.2306,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Everton (t. rég)",
-     "proba": 0.0915,
+     "proba": 0.0833,
      "cote": 6.537,
      "proba_cote": 0.1427,
-     "ecart": -0.0513,
-     "esperance": -0.402,
+     "ecart": -0.0594,
+     "esperance": -0.4553,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Arsenal ou nul (t. rég)",
-     "proba": 0.9085,
+     "proba": 0.9167,
      "cote": 1.103,
      "proba_cote": 0.8573,
-     "ecart": 0.0513,
-     "esperance": 0.0021,
+     "ecart": 0.0594,
+     "esperance": 0.0111,
      "etiquettes": []
     },
     {
      "code": "12",
      "libelle": "Arsenal ou Everton (t. rég)",
-     "proba": 0.8178,
+     "proba": 0.83,
      "cote": 1.18,
      "proba_cote": 0.7939,
-     "ecart": 0.0239,
-     "esperance": -0.035,
+     "ecart": 0.0362,
+     "esperance": -0.0206,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -611,21 +629,21 @@
     {
      "code": "N2",
      "libelle": "Nul ou Everton (t. rég)",
-     "proba": 0.2737,
+     "proba": 0.2533,
      "cote": 2.75,
      "proba_cote": 0.3489,
-     "ecart": -0.0751,
-     "esperance": -0.2473,
+     "ecart": -0.0956,
+     "esperance": -0.3035,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.783,
+     "proba": 0.7893,
      "cote": 1.223,
      "proba_cote": 0.7688,
-     "ecart": 0.0141,
-     "esperance": -0.0424,
+     "ecart": 0.0204,
+     "esperance": -0.0347,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -633,41 +651,41 @@
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.5505,
+     "proba": 0.5596,
      "cote": 1.78,
      "proba_cote": 0.5279,
-     "ecart": 0.0226,
-     "esperance": -0.0201,
+     "ecart": 0.0318,
+     "esperance": -0.0039,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.6731,
+     "proba": 0.6642,
      "cote": 1.387,
      "proba_cote": 0.6876,
-     "ecart": -0.0146,
-     "esperance": -0.0665,
+     "ecart": -0.0234,
+     "esperance": -0.0788,
      "etiquettes": []
     },
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.4088,
+     "proba": 0.4017,
      "cote": 1.95,
      "proba_cote": 0.4814,
-     "ecart": -0.0726,
-     "esperance": -0.2028,
+     "ecart": -0.0797,
+     "esperance": -0.2166,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.5912,
+     "proba": 0.5983,
      "cote": 1.81,
      "proba_cote": 0.5186,
-     "ecart": 0.0726,
-     "esperance": 0.07,
+     "ecart": 0.0797,
+     "esperance": 0.0829,
      "etiquettes": [
       "VALUE"
      ]
@@ -745,8 +763,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 1.72,
-    "ext": 0.95
+    "dom": 1.75,
+    "ext": 0.9
    },
    "coef_absences": {
     "dom": 1.0,
@@ -755,7 +773,7 @@
    "favori": {
     "code": "1",
     "equipe": "Saint Etienne",
-    "proba": 0.5273
+    "proba": 0.5517
    },
    "conseil_api": "Double chance : Saint Etienne or draw",
    "stats": {
@@ -850,53 +868,56 @@
     {
      "code": "1",
      "libelle": "Victoire Saint Etienne (t. rég)",
-     "proba": 0.5273,
+     "proba": 0.5517,
      "cote": 1.927,
      "proba_cote": 0.4905,
-     "ecart": 0.0368,
-     "esperance": 0.016,
-     "etiquettes": []
+     "ecart": 0.0612,
+     "esperance": 0.063,
+     "etiquettes": [
+      "VALUE"
+     ]
     },
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.2689,
+     "proba": 0.2542,
      "cote": 3.68,
      "proba_cote": 0.2568,
-     "ecart": 0.0121,
-     "esperance": -0.0103,
+     "ecart": -0.0026,
+     "esperance": -0.0646,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Red Star FC 93 (t. rég)",
-     "proba": 0.2038,
+     "proba": 0.1942,
      "cote": 3.74,
      "proba_cote": 0.2527,
-     "ecart": -0.0489,
-     "esperance": -0.2378,
+     "ecart": -0.0585,
+     "esperance": -0.2738,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Saint Etienne ou nul (t. rég)",
-     "proba": 0.7962,
+     "proba": 0.8058,
      "cote": 1.287,
      "proba_cote": 0.7473,
-     "ecart": 0.0489,
-     "esperance": 0.0247,
+     "ecart": 0.0585,
+     "esperance": 0.0371,
      "etiquettes": [
-      "SOLIDE"
+      "SOLIDE",
+      "VALUE"
      ]
     },
     {
      "code": "12",
      "libelle": "Saint Etienne ou Red Star FC 93 (t. rég)",
-     "proba": 0.7311,
+     "proba": 0.7458,
      "cote": 1.28,
      "proba_cote": 0.7432,
-     "ecart": -0.0121,
-     "esperance": -0.0642,
+     "ecart": 0.0026,
+     "esperance": -0.0454,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -904,21 +925,21 @@
     {
      "code": "N2",
      "libelle": "Nul ou Red Star FC 93 (t. rég)",
-     "proba": 0.4727,
+     "proba": 0.4483,
      "cote": 1.84,
      "proba_cote": 0.5095,
-     "ecart": -0.0368,
-     "esperance": -0.1301,
+     "ecart": -0.0612,
+     "esperance": -0.175,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.7465,
+     "proba": 0.7415,
      "cote": 1.343,
      "proba_cote": 0.7107,
-     "ecart": 0.0358,
-     "esperance": 0.0026,
+     "ecart": 0.0307,
+     "esperance": -0.0042,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -926,21 +947,21 @@
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.4999,
+     "proba": 0.4932,
      "cote": 2.083,
      "proba_cote": 0.4551,
-     "ecart": 0.0448,
-     "esperance": 0.0413,
+     "ecart": 0.0381,
+     "esperance": 0.0274,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7199,
+     "proba": 0.7258,
      "cote": 1.233,
      "proba_cote": 0.7644,
-     "ecart": -0.0445,
-     "esperance": -0.1124,
+     "ecart": -0.0386,
+     "esperance": -0.1051,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -948,21 +969,21 @@
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.5044,
+     "proba": 0.4899,
      "cote": 1.957,
      "proba_cote": 0.489,
-     "ecart": 0.0154,
-     "esperance": -0.0128,
+     "ecart": 0.0009,
+     "esperance": -0.0412,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.4956,
+     "proba": 0.5101,
      "cote": 1.873,
      "proba_cote": 0.511,
-     "ecart": -0.0154,
-     "esperance": -0.0718,
+     "ecart": -0.0009,
+     "esperance": -0.0446,
      "etiquettes": []
     }
    ]
@@ -991,8 +1012,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 3.16,
-    "ext": 0.81
+    "dom": 3.3,
+    "ext": 0.79
    },
    "coef_absences": {
     "dom": 1.0,
@@ -1001,7 +1022,7 @@
    "favori": {
     "code": "1",
     "equipe": "Bayern München",
-    "proba": 0.8147
+    "proba": 0.8331
    },
    "conseil_api": "Double chance : Bayern München or draw",
    "stats": {
@@ -1096,11 +1117,11 @@
     {
      "code": "1",
      "libelle": "Victoire Bayern München (t. rég)",
-     "proba": 0.8147,
+     "proba": 0.8331,
      "cote": 1.183,
      "proba_cote": 0.7922,
-     "ecart": 0.0225,
-     "esperance": -0.0362,
+     "ecart": 0.0409,
+     "esperance": -0.0144,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1108,71 +1129,71 @@
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.1042,
+     "proba": 0.0989,
      "cote": 7.34,
      "proba_cote": 0.1277,
-     "ecart": -0.0235,
-     "esperance": -0.2352,
+     "ecart": -0.0288,
+     "esperance": -0.274,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire FSV Mainz 05 (t. rég)",
-     "proba": 0.0811,
+     "proba": 0.0679,
      "cote": 11.703,
      "proba_cote": 0.0801,
-     "ecart": 0.001,
-     "esperance": -0.0507,
+     "ecart": -0.0121,
+     "esperance": -0.2048,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Bayern München ou nul (t. rég)",
-     "proba": 0.9189,
+     "proba": 0.9321,
      "cote": 1.02,
      "proba_cote": 0.9199,
-     "ecart": -0.001,
-     "esperance": -0.0627,
+     "ecart": 0.0121,
+     "esperance": -0.0493,
      "etiquettes": []
     },
     {
      "code": "12",
      "libelle": "Bayern München ou FSV Mainz 05 (t. rég)",
-     "proba": 0.8958,
+     "proba": 0.9011,
      "cote": 1.047,
      "proba_cote": 0.8723,
-     "ecart": 0.0235,
-     "esperance": -0.0621,
+     "ecart": 0.0288,
+     "esperance": -0.0566,
      "etiquettes": []
     },
     {
      "code": "N2",
      "libelle": "Nul ou FSV Mainz 05 (t. rég)",
-     "proba": 0.1853,
+     "proba": 0.1669,
      "cote": 4.513,
      "proba_cote": 0.2078,
-     "ecart": -0.0225,
-     "esperance": -0.1637,
+     "ecart": -0.0409,
+     "esperance": -0.247,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.9059,
+     "proba": 0.9146,
      "cote": 1.033,
      "proba_cote": 0.902,
-     "ecart": 0.0039,
-     "esperance": -0.0642,
+     "ecart": 0.0126,
+     "esperance": -0.0552,
      "etiquettes": []
     },
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.7569,
+     "proba": 0.7744,
      "cote": 1.26,
      "proba_cote": 0.7407,
-     "ecart": 0.0161,
-     "esperance": -0.0463,
+     "ecart": 0.0337,
+     "esperance": -0.0243,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1180,31 +1201,31 @@
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.4402,
+     "proba": 0.4167,
      "cote": 2.037,
      "proba_cote": 0.4539,
-     "ecart": -0.0137,
-     "esperance": -0.1033,
+     "ecart": -0.0372,
+     "esperance": -0.1512,
      "etiquettes": []
     },
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.5305,
+     "proba": 0.525,
      "cote": 1.67,
      "proba_cote": 0.5643,
-     "ecart": -0.0338,
-     "esperance": -0.114,
+     "ecart": -0.0393,
+     "esperance": -0.1232,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.4695,
+     "proba": 0.475,
      "cote": 2.163,
      "proba_cote": 0.4357,
-     "ecart": 0.0338,
-     "esperance": 0.0155,
+     "ecart": 0.0393,
+     "esperance": 0.0273,
      "etiquettes": []
     }
    ]
@@ -1233,8 +1254,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 2.21,
-    "ext": 0.99
+    "dom": 2.32,
+    "ext": 0.84
    },
    "coef_absences": {
     "dom": 1.0,
@@ -1243,7 +1264,7 @@
    "favori": {
     "code": "1",
     "equipe": "Al-Nassr",
-    "proba": 0.625
+    "proba": 0.6738
    },
    "conseil_api": "Double chance : Al-Nassr or draw",
    "stats": {
@@ -1338,51 +1359,51 @@
     {
      "code": "1",
      "libelle": "Victoire Al-Nassr (t. rég)",
-     "proba": 0.625,
+     "proba": 0.6738,
      "cote": 1.467,
      "proba_cote": 0.6434,
-     "ecart": -0.0183,
-     "esperance": -0.0831,
+     "ecart": 0.0304,
+     "esperance": -0.0116,
      "etiquettes": []
     },
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.2212,
+     "proba": 0.1977,
      "cote": 4.87,
      "proba_cote": 0.1938,
-     "ecart": 0.0274,
-     "esperance": 0.0773,
+     "ecart": 0.0039,
+     "esperance": -0.037,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Al-Fayha (t. rég)",
-     "proba": 0.1537,
+     "proba": 0.1285,
      "cote": 5.797,
      "proba_cote": 0.1628,
-     "ecart": -0.0091,
-     "esperance": -0.1087,
+     "ecart": -0.0343,
+     "esperance": -0.255,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Al-Nassr ou nul (t. rég)",
-     "proba": 0.8463,
+     "proba": 0.8715,
      "cote": 1.123,
      "proba_cote": 0.8372,
-     "ecart": 0.0091,
-     "esperance": -0.0497,
+     "ecart": 0.0343,
+     "esperance": -0.0213,
      "etiquettes": []
     },
     {
      "code": "12",
      "libelle": "Al-Nassr ou Al-Fayha (t. rég)",
-     "proba": 0.7788,
+     "proba": 0.8023,
      "cote": 1.173,
      "proba_cote": 0.8062,
-     "ecart": -0.0274,
-     "esperance": -0.0865,
+     "ecart": -0.0039,
+     "esperance": -0.0589,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1390,61 +1411,61 @@
     {
      "code": "N2",
      "libelle": "Nul ou Al-Fayha (t. rég)",
-     "proba": 0.375,
+     "proba": 0.3262,
      "cote": 2.657,
      "proba_cote": 0.3566,
-     "ecart": 0.0183,
-     "esperance": -0.0037,
+     "ecart": -0.0304,
+     "esperance": -0.1332,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.829,
+     "proba": 0.8234,
      "cote": 1.137,
      "proba_cote": 0.8277,
-     "ecart": 0.0013,
-     "esperance": -0.0574,
+     "ecart": -0.0044,
+     "esperance": -0.0638,
      "etiquettes": []
     },
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.6204,
+     "proba": 0.6114,
      "cote": 1.51,
      "proba_cote": 0.6247,
-     "ecart": -0.0043,
-     "esperance": -0.0632,
+     "ecart": -0.0132,
+     "esperance": -0.0767,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.6022,
+     "proba": 0.6117,
      "cote": 1.533,
      "proba_cote": 0.6072,
-     "ecart": -0.005,
-     "esperance": -0.0768,
+     "ecart": 0.0045,
+     "esperance": -0.0623,
      "etiquettes": []
     },
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.56,
+     "proba": 0.5123,
      "cote": 1.697,
      "proba_cote": 0.5612,
-     "ecart": -0.0012,
-     "esperance": -0.0497,
+     "ecart": -0.0488,
+     "esperance": -0.1306,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.44,
+     "proba": 0.4877,
      "cote": 2.17,
      "proba_cote": 0.4388,
-     "ecart": 0.0012,
-     "esperance": -0.0452,
+     "ecart": 0.0488,
+     "esperance": 0.0583,
      "etiquettes": []
     }
    ]
@@ -1473,8 +1494,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 1.66,
-    "ext": 0.79
+    "dom": 1.67,
+    "ext": 0.75
    },
    "coef_absences": {
     "dom": 1.0,
@@ -1483,7 +1504,7 @@
    "favori": {
     "code": "1",
     "equipe": "Lens",
-    "proba": 0.5401
+    "proba": 0.5665
    },
    "conseil_api": "Double chance : Lens or draw",
    "stats": {
@@ -1578,11 +1599,11 @@
     {
      "code": "1",
      "libelle": "Victoire Lens (t. rég)",
-     "proba": 0.5401,
+     "proba": 0.5665,
      "cote": 1.96,
      "proba_cote": 0.4824,
-     "ecart": 0.0578,
-     "esperance": 0.0587,
+     "ecart": 0.0841,
+     "esperance": 0.1104,
      "etiquettes": [
       "VALUE"
      ]
@@ -1590,31 +1611,31 @@
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.2714,
+     "proba": 0.2583,
      "cote": 3.633,
      "proba_cote": 0.2602,
-     "ecart": 0.0111,
-     "esperance": -0.0141,
+     "ecart": -0.002,
+     "esperance": -0.0617,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Nantes (t. rég)",
-     "proba": 0.1885,
+     "proba": 0.1752,
      "cote": 3.673,
      "proba_cote": 0.2574,
-     "ecart": -0.0689,
-     "esperance": -0.3078,
+     "ecart": -0.0822,
+     "esperance": -0.3564,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Lens ou nul (t. rég)",
-     "proba": 0.8115,
+     "proba": 0.8248,
      "cote": 1.263,
      "proba_cote": 0.7426,
-     "ecart": 0.0689,
-     "esperance": 0.025,
+     "ecart": 0.0822,
+     "esperance": 0.0417,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -1623,11 +1644,11 @@
     {
      "code": "12",
      "libelle": "Lens ou Nantes (t. rég)",
-     "proba": 0.7286,
+     "proba": 0.7417,
      "cote": 1.273,
      "proba_cote": 0.7398,
-     "ecart": -0.0111,
-     "esperance": -0.0725,
+     "ecart": 0.002,
+     "esperance": -0.0558,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1635,43 +1656,41 @@
     {
      "code": "N2",
      "libelle": "Nul ou Nantes (t. rég)",
-     "proba": 0.4599,
+     "proba": 0.4335,
      "cote": 1.843,
      "proba_cote": 0.5176,
-     "ecart": -0.0578,
-     "esperance": -0.1525,
+     "ecart": -0.0841,
+     "esperance": -0.2011,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.7018,
+     "proba": 0.6949,
      "cote": 1.33,
      "proba_cote": 0.7115,
-     "ecart": -0.0097,
-     "esperance": -0.0666,
-     "etiquettes": [
-      "SOLIDE"
-     ]
+     "ecart": -0.0166,
+     "esperance": -0.0758,
+     "etiquettes": []
     },
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.4427,
+     "proba": 0.4343,
      "cote": 2.04,
      "proba_cote": 0.4556,
-     "ecart": -0.0128,
-     "esperance": -0.0968,
+     "ecart": -0.0213,
+     "esperance": -0.1141,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7687,
+     "proba": 0.7755,
      "cote": 1.247,
      "proba_cote": 0.7596,
-     "ecart": 0.0091,
-     "esperance": -0.0415,
+     "ecart": 0.0159,
+     "esperance": -0.0329,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1679,21 +1698,21 @@
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.4422,
+     "proba": 0.4266,
      "cote": 1.953,
      "proba_cote": 0.4927,
-     "ecart": -0.0505,
-     "esperance": -0.1363,
+     "ecart": -0.0661,
+     "esperance": -0.1668,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.5578,
+     "proba": 0.5734,
      "cote": 1.897,
      "proba_cote": 0.5073,
-     "ecart": 0.0505,
-     "esperance": 0.0581,
+     "ecart": 0.0661,
+     "esperance": 0.0877,
      "etiquettes": [
       "VALUE"
      ]
@@ -1724,8 +1743,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 1.97,
-    "ext": 0.59
+    "dom": 2.0,
+    "ext": 0.57
    },
    "coef_absences": {
     "dom": 1.0,
@@ -1734,7 +1753,7 @@
    "favori": {
     "code": "1",
     "equipe": "Real Madrid",
-    "proba": 0.7279
+    "proba": 0.7254
    },
    "conseil_api": "Double chance : Real Madrid or draw",
    "stats": {
@@ -1838,11 +1857,11 @@
     {
      "code": "1",
      "libelle": "Victoire Real Madrid (t. rég)",
-     "proba": 0.7279,
+     "proba": 0.7254,
      "cote": 1.267,
      "proba_cote": 0.7525,
-     "ecart": -0.0246,
-     "esperance": -0.0778,
+     "ecart": -0.0271,
+     "esperance": -0.0809,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1850,61 +1869,61 @@
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.1731,
+     "proba": 0.179,
      "cote": 6.04,
      "proba_cote": 0.1579,
-     "ecart": 0.0153,
-     "esperance": 0.0456,
+     "ecart": 0.0211,
+     "esperance": 0.081,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Getafe (t. rég)",
-     "proba": 0.099,
+     "proba": 0.0956,
      "cote": 10.64,
      "proba_cote": 0.0896,
-     "ecart": 0.0094,
-     "esperance": 0.0533,
+     "ecart": 0.006,
+     "esperance": 0.0172,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Real Madrid ou nul (t. rég)",
-     "proba": 0.901,
+     "proba": 0.9044,
      "cote": 1.04,
      "proba_cote": 0.9104,
-     "ecart": -0.0094,
-     "esperance": -0.063,
+     "ecart": -0.006,
+     "esperance": -0.0594,
      "etiquettes": []
     },
     {
      "code": "12",
      "libelle": "Real Madrid ou Getafe (t. rég)",
-     "proba": 0.8269,
+     "proba": 0.821,
      "cote": 1.147,
      "proba_cote": 0.8421,
-     "ecart": -0.0153,
-     "esperance": -0.0516,
+     "ecart": -0.0211,
+     "esperance": -0.0583,
      "etiquettes": []
     },
     {
      "code": "N2",
      "libelle": "Nul ou Getafe (t. rég)",
-     "proba": 0.2721,
+     "proba": 0.2746,
      "cote": 3.833,
      "proba_cote": 0.2475,
-     "ecart": 0.0246,
-     "esperance": 0.043,
+     "ecart": 0.0271,
+     "esperance": 0.0525,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.724,
+     "proba": 0.7272,
      "cote": 1.177,
      "proba_cote": 0.8144,
-     "ecart": -0.0904,
-     "esperance": -0.1479,
+     "ecart": -0.0871,
+     "esperance": -0.1441,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -1912,21 +1931,21 @@
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.4704,
+     "proba": 0.4746,
      "cote": 1.607,
      "proba_cote": 0.5942,
-     "ecart": -0.1238,
-     "esperance": -0.244,
+     "ecart": -0.1196,
+     "esperance": -0.2373,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7456,
+     "proba": 0.742,
      "cote": 1.553,
      "proba_cote": 0.6218,
-     "ecart": 0.1238,
-     "esperance": 0.1579,
+     "ecart": 0.1203,
+     "esperance": 0.1524,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -1935,21 +1954,21 @@
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.3832,
+     "proba": 0.3761,
      "cote": 2.05,
      "proba_cote": 0.4567,
-     "ecart": -0.0735,
-     "esperance": -0.2145,
+     "ecart": -0.0806,
+     "esperance": -0.229,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.6168,
+     "proba": 0.6239,
      "cote": 1.723,
      "proba_cote": 0.5433,
-     "ecart": 0.0735,
-     "esperance": 0.0628,
+     "ecart": 0.0806,
+     "esperance": 0.075,
      "etiquettes": [
       "VALUE"
      ]
@@ -1980,8 +1999,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 1.86,
-    "ext": 0.9
+    "dom": 1.89,
+    "ext": 0.87
    },
    "coef_absences": {
     "dom": 1.0,
@@ -1990,7 +2009,7 @@
    "favori": {
     "code": "1",
     "equipe": "Inter",
-    "proba": 0.5811
+    "proba": 0.5978
    },
    "conseil_api": "Double chance : Inter or draw",
    "stats": {
@@ -2102,11 +2121,11 @@
     {
      "code": "1",
      "libelle": "Victoire Inter (t. rég)",
-     "proba": 0.5811,
+     "proba": 0.5978,
      "cote": 1.797,
      "proba_cote": 0.5164,
-     "ecart": 0.0647,
-     "esperance": 0.0443,
+     "ecart": 0.0814,
+     "esperance": 0.0743,
      "etiquettes": [
       "VALUE"
      ]
@@ -2114,31 +2133,31 @@
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.236,
+     "proba": 0.2279,
      "cote": 3.96,
      "proba_cote": 0.2343,
-     "ecart": 0.0017,
-     "esperance": -0.0654,
+     "ecart": -0.0064,
+     "esperance": -0.0974,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Lazio (t. rég)",
-     "proba": 0.1829,
+     "proba": 0.1742,
      "cote": 3.723,
      "proba_cote": 0.2493,
-     "ecart": -0.0664,
-     "esperance": -0.3192,
+     "ecart": -0.075,
+     "esperance": -0.3513,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Inter ou nul (t. rég)",
-     "proba": 0.8171,
+     "proba": 0.8258,
      "cote": 1.23,
      "proba_cote": 0.7507,
-     "ecart": 0.0664,
-     "esperance": 0.0051,
+     "ecart": 0.075,
+     "esperance": 0.0157,
      "etiquettes": [
       "SOLIDE",
       "VALUE"
@@ -2147,11 +2166,11 @@
     {
      "code": "12",
      "libelle": "Inter ou Lazio (t. rég)",
-     "proba": 0.764,
+     "proba": 0.7721,
      "cote": 1.227,
      "proba_cote": 0.7657,
-     "ecart": -0.0017,
-     "esperance": -0.0626,
+     "ecart": 0.0064,
+     "esperance": -0.0527,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2159,21 +2178,21 @@
     {
      "code": "N2",
      "libelle": "Nul ou Lazio (t. rég)",
-     "proba": 0.4189,
+     "proba": 0.4022,
      "cote": 1.923,
      "proba_cote": 0.4836,
-     "ecart": -0.0647,
-     "esperance": -0.1945,
+     "ecart": -0.0814,
+     "esperance": -0.2266,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.7615,
+     "proba": 0.7623,
      "cote": 1.23,
      "proba_cote": 0.7665,
-     "ecart": -0.005,
-     "esperance": -0.0634,
+     "ecart": -0.0041,
+     "esperance": -0.0623,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2181,21 +2200,21 @@
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.5202,
+     "proba": 0.5214,
      "cote": 1.773,
      "proba_cote": 0.5263,
-     "ecart": -0.0061,
-     "esperance": -0.0777,
+     "ecart": -0.0049,
+     "esperance": -0.0756,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.7015,
+     "proba": 0.7004,
      "cote": 1.337,
      "proba_cote": 0.6915,
-     "ecart": 0.01,
-     "esperance": -0.0621,
+     "ecart": 0.0089,
+     "esperance": -0.0635,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2203,22 +2222,24 @@
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.5012,
+     "proba": 0.4944,
      "cote": 1.713,
      "proba_cote": 0.5468,
-     "ecart": -0.0456,
-     "esperance": -0.1414,
+     "ecart": -0.0525,
+     "esperance": -0.1531,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.4988,
+     "proba": 0.5056,
      "cote": 2.067,
      "proba_cote": 0.4532,
-     "ecart": 0.0456,
-     "esperance": 0.031,
-     "etiquettes": []
+     "ecart": 0.0525,
+     "esperance": 0.0451,
+     "etiquettes": [
+      "VALUE"
+     ]
     }
    ]
   },
@@ -2246,8 +2267,8 @@
     "predictions API"
    ],
    "buts_attendus": {
-    "dom": 2.11,
-    "ext": 1.06
+    "dom": 2.14,
+    "ext": 1.0
    },
    "coef_absences": {
     "dom": 0.955,
@@ -2256,7 +2277,7 @@
    "favori": {
     "code": "1",
     "equipe": "Paris Saint Germain",
-    "proba": 0.6012
+    "proba": 0.6201
    },
    "conseil_api": "Double chance : Paris Saint Germain or draw",
    "stats": {
@@ -2377,41 +2398,41 @@
     {
      "code": "1",
      "libelle": "Victoire Paris Saint Germain (t. rég)",
-     "proba": 0.6012,
+     "proba": 0.6201,
      "cote": 1.56,
      "proba_cote": 0.6147,
-     "ecart": -0.0135,
-     "esperance": -0.0622,
+     "ecart": 0.0054,
+     "esperance": -0.0326,
      "etiquettes": []
     },
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.2053,
+     "proba": 0.2017,
      "cote": 4.923,
      "proba_cote": 0.1948,
-     "ecart": 0.0106,
-     "esperance": 0.0109,
+     "ecart": 0.0069,
+     "esperance": -0.007,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Lyon (t. rég)",
-     "proba": 0.1935,
+     "proba": 0.1782,
      "cote": 5.033,
      "proba_cote": 0.1905,
-     "ecart": 0.003,
-     "esperance": -0.0262,
+     "ecart": -0.0124,
+     "esperance": -0.1033,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Paris Saint Germain ou nul (t. rég)",
-     "proba": 0.8065,
+     "proba": 0.8218,
      "cote": 1.16,
      "proba_cote": 0.8095,
-     "ecart": -0.003,
-     "esperance": -0.0644,
+     "ecart": 0.0124,
+     "esperance": -0.0467,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2419,11 +2440,11 @@
     {
      "code": "12",
      "libelle": "Paris Saint Germain ou Lyon (t. rég)",
-     "proba": 0.7947,
+     "proba": 0.7983,
      "cote": 1.15,
      "proba_cote": 0.8052,
-     "ecart": -0.0106,
-     "esperance": -0.0861,
+     "ecart": -0.0069,
+     "esperance": -0.082,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2431,41 +2452,41 @@
     {
      "code": "N2",
      "libelle": "Nul ou Lyon (t. rég)",
-     "proba": 0.3988,
+     "proba": 0.3799,
      "cote": 2.46,
      "proba_cote": 0.3853,
-     "ecart": 0.0135,
-     "esperance": -0.0189,
+     "ecart": -0.0054,
+     "esperance": -0.0655,
      "etiquettes": []
     },
     {
      "code": "+1.5",
      "libelle": "Plus de 1,5 but (t. rég)",
-     "proba": 0.8258,
+     "proba": 0.8205,
      "cote": 1.09,
      "proba_cote": 0.8634,
-     "ecart": -0.0375,
-     "esperance": -0.0999,
+     "ecart": -0.0429,
+     "esperance": -0.1057,
      "etiquettes": []
     },
     {
      "code": "+2.5",
      "libelle": "Plus de 2,5 buts (t. rég)",
-     "proba": 0.6153,
+     "proba": 0.6069,
      "cote": 1.403,
      "proba_cote": 0.6742,
-     "ecart": -0.0588,
-     "esperance": -0.1367,
+     "ecart": -0.0673,
+     "esperance": -0.1485,
      "etiquettes": []
     },
     {
      "code": "-3.5",
      "libelle": "Moins de 3,5 buts (t. rég)",
-     "proba": 0.6076,
+     "proba": 0.6165,
      "cote": 1.777,
      "proba_cote": 0.5341,
-     "ecart": 0.0735,
-     "esperance": 0.0797,
+     "ecart": 0.0824,
+     "esperance": 0.0955,
      "etiquettes": [
       "VALUE"
      ]
@@ -2473,21 +2494,21 @@
     {
      "code": "BTTS_oui",
      "libelle": "Les 2 équipes marquent : oui (t. rég)",
-     "proba": 0.5755,
+     "proba": 0.5575,
      "cote": 1.497,
      "proba_cote": 0.6301,
-     "ecart": -0.0546,
-     "esperance": -0.1384,
+     "ecart": -0.0726,
+     "esperance": -0.1655,
      "etiquettes": []
     },
     {
      "code": "BTTS_non",
      "libelle": "Les 2 équipes marquent : non (t. rég)",
-     "proba": 0.4245,
+     "proba": 0.4425,
      "cote": 2.55,
      "proba_cote": 0.3699,
-     "ecart": 0.0546,
-     "esperance": 0.0824,
+     "ecart": 0.0726,
+     "esperance": 0.1285,
      "etiquettes": [
       "VALUE"
      ]
@@ -2525,7 +2546,7 @@
    "favori": {
     "code": "1",
     "equipe": "Rennes",
-    "proba": 0.4584
+    "proba": 0.4494
    },
    "conseil_api": "Double chance : Rennes or draw",
    "stats": {
@@ -2606,41 +2627,41 @@
     {
      "code": "1",
      "libelle": "Victoire Rennes (t. rég)",
-     "proba": 0.4584,
+     "proba": 0.4494,
      "cote": 2.177,
      "proba_cote": 0.436,
-     "ecart": 0.0224,
-     "esperance": -0.0021,
+     "ecart": 0.0134,
+     "esperance": -0.0216,
      "etiquettes": []
     },
     {
      "code": "N",
      "libelle": "Match nul (t. rég)",
-     "proba": 0.3755,
+     "proba": 0.3334,
      "cote": 3.513,
      "proba_cote": 0.2702,
-     "ecart": 0.1053,
-     "esperance": 0.319,
+     "ecart": 0.0632,
+     "esperance": 0.1711,
      "etiquettes": []
     },
     {
      "code": "2",
      "libelle": "Victoire Stade Brestois 29 (t. rég)",
-     "proba": 0.1662,
+     "proba": 0.2172,
      "cote": 3.23,
      "proba_cote": 0.2938,
-     "ecart": -0.1277,
-     "esperance": -0.4633,
+     "ecart": -0.0766,
+     "esperance": -0.2983,
      "etiquettes": []
     },
     {
      "code": "1N",
      "libelle": "Rennes ou nul (t. rég)",
-     "proba": 0.8338,
+     "proba": 0.7828,
      "cote": 1.327,
      "proba_cote": 0.7062,
-     "ecart": 0.1277,
-     "esperance": 0.1065,
+     "ecart": 0.0766,
+     "esperance": 0.0387,
      "etiquettes": [
       "SOLIDE"
      ]
@@ -2648,21 +2669,21 @@
     {
      "code": "12",
      "libelle": "Rennes ou Stade Brestois 29 (t. rég)",
-     "proba": 0.6245,
+     "proba": 0.6666,
      "cote": 1.287,
      "proba_cote": 0.7298,
-     "ecart": -0.1053,
-     "esperance": -0.1962,
+     "ecart": -0.0632,
+     "esperance": -0.142,
      "etiquettes": []
     },
     {
      "code": "N2",
      "libelle": "Nul ou Stade Brestois 29 (t. rég)",
-     "proba": 0.5416,
+     "proba": 0.5506,
      "cote": 1.707,
      "proba_cote": 0.564,
-     "ecart": -0.0224,
-     "esperance": -0.0754,
+     "ecart": -0.0134,
+     "esperance": -0.0602,
      "etiquettes": []
     }
    ]

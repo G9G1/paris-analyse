@@ -21,8 +21,6 @@ def _ligne_pari(i: int, p: dict, avec_ecart: bool = False) -> str:
     extra = ""
     if avec_ecart:
         extra = f" | {pc(p['proba_cote'])} | **+{round(p['ecart'] * 100)} pts**"
-        if "SUSPECT" in p["etiquettes"]:
-            extra += " ⚠️ suspect"
     return f"| {i} | {p['heure']} | {p['competition']} | {p['match']} | {p['libelle']} | **{pc(p['proba'])}** | {cote}{extra} |"
 
 
@@ -112,7 +110,9 @@ def generer_markdown(r: dict, cfg: dict) -> str:
         "> **Tous les paris sont en temps réglementaire (t. rég)** : 90 minutes + arrêts de jeu, "
         "sans prolongation ni tirs au but (important pour les coupes).",
         f"> SOLIDE = notre probabilité ≥ {pc(s['solide'])} ; VALUE = notre probabilité dépasse d'au moins "
-        f"{round(s['value_ecart'] * 100)} points celle de la cote (marge retirée). Ce sont des estimations, pas des certitudes.",
+        f"{round(s['value_ecart'] * 100)} points celle de la cote (marge retirée) ; SUSPECT = écart de plus de "
+        f"{round(s['value_ecart_suspect'] * 100)} points avec le marché (données probablement incomplètes) : "
+        "exclu des tops et des combinés. Ce sont des estimations, pas des certitudes.",
         "",
     ]
     if r["alertes"]:

@@ -77,12 +77,19 @@ modele:
   # "moyens" à chaque équipe (évite les extrêmes en début de saison).
   lissage_matchs: 3
   # Part du modèle de Poisson dans les probabilités 1N2 (le reste = predictions).
+  # Testé sur données réelles (16/12/2026) : les pourcentages de predictions sont
+  # grossiers (souvent 10/45/45 ou 0/50/50, nuls surestimés) ; à 50/50 ils créaient
+  # de fausses value bets. D'où 70/30 par défaut.
   poids_poisson:
-    championnat: 0.5
-    europe: 0.4
-    coupe: 0.2
+    championnat: 0.7
+    europe: 0.6
+    coupe: 0.5
+  # Nombre minimum de matchs joués par chaque équipe dans la compétition pour
+  # utiliser ses stats de saison (en coupe, 1-2 matchs ne veulent rien dire :
+  # on bascule alors sur predictions + marché, sans VALUE possible).
+  min_matchs_stats: 5
   # Buts attendus : part des stats de la saison (dom./ext.) vs forme des 5 derniers.
-  poids_classement_buts: 0.7
+  poids_classement_buts: 0.85
   # Moyennes de buts par match utilisées quand le classement complet n'est pas
   # disponible (plan gratuit). Surcharge possible par compétition :
   # moyennes_par_competition: { 61: { dom: 1.50, ext: 1.15 } }
@@ -90,7 +97,7 @@ modele:
   moyennes_par_competition: {}
   # Sans modèle de Poisson (coupe sans stats), les predictions de l'API sont
   # grossières (ex. 50/50/0) : on les mélange avec les probabilités du marché.
-  poids_marche_sans_modele: 0.5
+  poids_marche_sans_modele: 0.7
   # Aucune issue n'est jamais à 0 % : plancher appliqué aux predictions.
   plancher_proba: 0.04
   absences:
@@ -107,7 +114,8 @@ seuils:
   solide: 0.70
   # VALUE : notre probabilité dépasse celle de la cote (sans marge) d'au moins 5 points
   value_ecart: 0.05
-  # Au-delà de cet écart, on signale une "value suspecte" (données douteuses ?)
+  # Écart avec le marché (dans un sens ou dans l'autre) au-delà duquel un pari est
+  # SUSPECT (données probablement incomplètes) : exclu des tops et des combinés.
   value_ecart_suspect: 0.20
   # Cote minimale pour qu'un pari ait un intérêt (en dessous : ignoré des tops)
   cote_min: 1.15

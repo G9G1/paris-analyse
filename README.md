@@ -74,6 +74,13 @@ $env:API_FOOTBALL_KEY = "votre-clé"      # seulement pour cette fenêtre de ter
 .\.venv\Scripts\python.exe -m paris --mode verifier
 ```
 
+### Régénérer le rapport sans requête
+Après un changement de `config.yaml`, recalculer le rapport du jour à partir des données déjà
+collectées (`data/AAAA-MM-JJ.json`), sans consommer de quota :
+```powershell
+.\.venv\Scripts\python.exe -m paris --sans-collecte
+```
+
 ### Sans clé : mode `--dry-run`
 ```powershell
 .\.venv\Scripts\python.exe -m paris --dry-run --mode matin
@@ -94,7 +101,9 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
 1. **Alertes** : quota atteint, endpoint refusé, données partielles.
 2. **Top 10 paris solides du jour** : nos probabilités ≥ 70 % (un pari par match).
 3. **Top value bets** : notre probabilité dépasse d'au moins 5 points celle de la cote moyenne
-   (marge du bookmaker retirée). « ⚠️ suspect » = écart ≥ 20 points, souvent un manque de données.
+   (marge du bookmaker retirée). Les paris **SUSPECT** (plus de 20 points d'écart avec le marché,
+   dans un sens ou dans l'autre : presque toujours un manque de données) sont exclus des tops et
+   des combinés, mais restent visibles dans la fiche du match.
 4. **Combinés** : un combiné **sécurité** (cote 3 à 5, le plus probable) et un combiné **audacieux**
    (cote 15 à 30, meilleure espérance), jamais deux paris sur le même match, avec leur probabilité
    estimée (produit des probabilités).
@@ -125,11 +134,14 @@ Tout est modifiable sans toucher au code :
 
 1. **Buts attendus (Poisson)** : forces d'attaque et de défense à domicile / à l'extérieur
    (buts marqués et encaissés par match ÷ moyenne de la ligue, lissées sur 3 matchs fictifs),
-   mélangées à 70/30 avec la forme des 5 derniers matchs.
+   mélangées à 85/15 avec la forme des 5 derniers matchs. Il faut au moins 5 matchs joués par
+   équipe dans la compétition, sinon (coupes) pas de Poisson.
 2. **Probabilités** : matrice des scores 0-10 → 1N2, double chance, +1,5 / +2,5 / -3,5 buts, les 2 marquent.
-3. **Mélange avec predictions de l'API** sur le 1N2 : 50/50 en championnat, 40/60 en coupe d'Europe,
-   20/80 en coupe nationale. Sans statistiques (coupe), les predictions sont mélangées avec le marché
-   et aucune VALUE n'est signalée.
+3. **Mélange avec predictions de l'API** sur le 1N2 : 70/30 en championnat, 60/40 en coupe d'Europe,
+   50/50 en coupe nationale (Poisson/predictions). Sans statistiques (coupe), les predictions sont
+   mélangées avec le marché (30/70), aucune VALUE n'est signalée et un SOLIDE doit être confirmé
+   par la cote. Pourquoi pas 50/50 partout ? Testé sur données réelles, les pourcentages de
+   predictions sont grossiers (souvent 10/45/45, nuls surestimés) et créaient de fausses value bets.
 4. **Absents** : -3 % de buts attendus par absent, -1,5 % par incertain, plafonné à -15 %.
 5. **Cotes** : moyenne de tous les bookmakers renvoyés par l'API, marge retirée par normalisation.
 
