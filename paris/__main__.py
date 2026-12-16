@@ -28,6 +28,7 @@ from .api import ClientAPI, ErreurAPI, QuotaAtteint
 from .collecte import collecter, nouvelles_donnees
 from .exemples import SessionExemple
 from .memoire import Memoire
+from .notif import construire as construire_notif, notifier
 from .rapport import ecrire
 from .site import ecrire_site
 from .suivi import charger_bilan, suivre
@@ -196,6 +197,17 @@ def main(argv: list[str] | None = None) -> int:
     ecrire_site(rapport, cfg, bilan, dossier_site)
     print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)} ; "
           f"page web : {(dossier_site / 'index.html').relative_to(RACINE)}")
+    if args.dry_run:
+        # Jamais d'envoi en dry-run : on montre seulement la notification qui partirait.
+        n = construire_notif(rapport, cfg, mode)
+        print("Notification (dry-run, non envoyée) :" if n else "Pas de notification pour ce passage.")
+        if n:
+            print(f"  {n['title']}\n" + "\n".join("  " + l for l in n["message"].split("\n")))
+    else:
+        titre = notifier(rapport, cfg, donnees, mode)
+        if titre:
+            print(f"Notification envoyée : {titre}")
+            chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
     print(f"{client.appels} requêtes utilisées, reste aujourd'hui : {client.restant_jour}")
     for a in donnees["alertes"]:
         print(f"ALERTE : {a}")

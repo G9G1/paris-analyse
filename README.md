@@ -44,6 +44,26 @@ La clé n'est **jamais** écrite dans le code : le workflow la lit dans un secre
 gh secret set API_FOOTBALL_KEY --repo G9G1/paris-analyse
 ```
 
+## 2 bis. Notifications sur le téléphone (ntfy)
+
+Après le passage du matin, le script envoie une notification **seulement les jours où il y a des
+combinés à jouer** : « ⚽ À jouer aujourd'hui 19/12 : 4 combinés (20 €) », puis chaque combiné avec
+son **heure limite** (le coup d'envoi de son premier match), la mise, le gain et les paris.
+Titre « 🔥 Grosse journée » (notification prioritaire) quand il y a beaucoup de matchs ou un match de
+sélections / de coupe d'Europe dans les combinés. Le soir (18 h, 20 h 15), une notification
+« 🔄 Mise à jour » seulement si les combinés ont changé (compos, rotation, match reporté).
+
+Mise en place (2 minutes) :
+1. Installer l'appli **ntfy** (Android / iPhone, gratuite, sans compte).
+2. Choisir un nom de « topic » difficile à deviner (il sert de mot de passe : quiconque le connaît
+   peut lire tes notifications), par exemple `paris-` suivi de 20 caractères au hasard, et s'y abonner dans l'appli.
+3. Le mettre dans le secret GitHub `NTFY_TOPIC` :
+   ```powershell
+   gh secret set NTFY_TOPIC --repo G9G1/paris-analyse
+   ```
+Sans ce secret, aucune notification n'est envoyée. Réglages dans `config.yaml` → `notifications`.
+Le contenu des notifications (les combinés) transite par le serveur public ntfy.sh.
+
 ## 3. Lancer l'analyse
 
 ### Automatiquement

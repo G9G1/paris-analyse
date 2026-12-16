@@ -214,6 +214,16 @@ competitions:
   - { id: 143, nom: "Coupe du Roi",         pays: "Espagne",     priorite: 2, type: coupe }
   - { id: 137, nom: "Coppa Italia",         pays: "Italie",      priorite: 2, type: coupe }
   - { id: 81,  nom: "DFB Pokal",            pays: "Allemagne",   priorite: 2, type: coupe, cotes: false }
+  # Sélections nationales (IDs vérifiés avec /leagues?current=true le 16/12/2026).
+  # Pas de classement ; l'API n'annonce pas toujours de cotes pour ces compétitions.
+  - { id: 1,   nom: "Coupe du monde",       pays: "Monde",       priorite: 1, type: selection }
+  - { id: 4,   nom: "Euro",                 pays: "Europe",      priorite: 1, type: selection }
+  - { id: 6,   nom: "CAN",                  pays: "Afrique",     priorite: 1, type: selection }
+  - { id: 9,   nom: "Copa América",         pays: "Amérique du Sud", priorite: 1, type: selection }
+  - { id: 5,   nom: "Ligue des nations",    pays: "Europe",      priorite: 2, type: selection }
+  - { id: 32,  nom: "Qualif. Coupe du monde (Europe)", pays: "Europe", priorite: 2, type: selection }
+  - { id: 960, nom: "Qualif. Euro",         pays: "Europe",      priorite: 2, type: selection }
+  - { id: 36,  nom: "Qualif. CAN",          pays: "Afrique",     priorite: 3, type: selection }
   # Priorité 3
   - { id: 79,  nom: "2. Bundesliga",        pays: "Allemagne",   priorite: 3, type: championnat }
   - { id: 141, nom: "LaLiga 2",             pays: "Espagne",     priorite: 3, type: championnat }
@@ -233,6 +243,7 @@ modele:
     championnat: 0.7
     europe: 0.6
     coupe: 0.5
+    selection: 0.5
   # Nombre minimum de matchs joués par chaque équipe dans la compétition pour
   # utiliser ses stats de saison (en coupe, 1-2 matchs ne veulent rien dire :
   # on bascule alors sur predictions + marché, sans VALUE possible).
@@ -321,6 +332,24 @@ combines:
     cote_selection_max: 2.30
     proba_selection_min: 0.55
     nb_candidats: 12            # meilleurs paris (1 par match) parmi lesquels on cherche
+
+# Notifications sur le téléphone via ntfy (appli gratuite, sans compte : https://ntfy.sh).
+# Le nom du "topic" sert de mot de passe : il est dans le secret GitHub NTFY_TOPIC,
+# jamais dans le code. Sans ce secret, aucune notification n'est envoyée.
+notifications:
+  actif: true
+  serveur: "https://ntfy.sh/"
+  # Matin : notification seulement s'il y a au moins un combiné à jouer.
+  si_rien_a_jouer: false
+  # Soir / tardif : notification seulement si les combinés ont changé depuis la dernière
+  # (compos, rotation, match reporté…).
+  mises_a_jour: true
+  # "Grosse journée" (notification prioritaire) : au moins ce nombre de matchs jouables,
+  # ou un match de sélections / de coupe d'Europe parmi les combinés.
+  grosse_journee_matchs: 15
+  # Lien ouvert quand on touche la notification ({date} remplacé). Rapport sur GitHub
+  # (dépôt privé : il faut être connecté à GitHub sur le téléphone).
+  lien: "https://github.com/G9G1/paris-analyse/blob/main/reports/{date}.md"
 
 # Suivi des résultats (history/) : le lendemain, les paris conseillés sont réglés
 # sur le score à 90 min (t. rég) et history/bilan.md est mis à jour.
