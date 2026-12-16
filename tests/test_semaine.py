@@ -97,3 +97,13 @@ def test_semaine_marquee_pas_jouee(tmp_path):
     marquer_pas_joue(tmp_path, MERCREDI)
     d = decider(charger(tmp_path), {}, MERCREDI, prog(20), COMBIS)
     assert d["semaine_pas_jouee"] and d["lundi"] == "2026-12-14"
+
+
+def test_treve_des_fetes_avance_le_budget():
+    cfg = {"semaine": {"max_seances_semaine": 3, "treves": [{"debut": "2026-12-21", "fin": "2027-01-03"}]}}
+    e = etat({"2026-12-19": prog(30), "2026-12-20": prog(30)}, seances=[{"date": "2026-12-09", "mise": 20}])
+    jeudi = date(2026, 12, 17)
+    d = decider(e, cfg, jeudi, prog(18), COMBIS)
+    assert d["seances_prevues"] == 3 and d["jouer"]  # 2 semaines de trêve avancées sur celle-ci
+    d = decider(etat(seances=[{"date": "2026-12-09", "mise": 20}]), cfg, date(2026, 12, 26), prog(30), COMBIS)
+    assert not d["jouer"] and "Trêve" in d["raison"]

@@ -336,7 +336,11 @@ combines:
 # programme est chargé (Ligue des champions, Ligue Europa, gros week-end…).
 semaine:
   budget_seance: 20.0
-  max_seances_semaine: 2       # 1 + 1 reportée d'une semaine sans jeu
+  max_seances_semaine: 3       # 1 + 1 reportée d'une semaine sans jeu (+ avance de trêve)
+  # Trêves : semaines où tu ne joueras pas (fêtes, pas de match). Leur budget est avancé sur
+  # la semaine juste avant (jusqu'à max_seances_semaine séances de 20 €).
+  treves:
+    - { debut: "2026-12-21", fin: "2027-01-03" }
   # Une journée n'est "jouable" que si elle propose au moins ce nombre de combinés,
   # dont le sécurité.
   min_combines: 3

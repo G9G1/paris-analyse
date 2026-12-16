@@ -101,6 +101,20 @@ def _lundi(d: date) -> date:
     return d - timedelta(days=d.weekday())
 
 
+def semaines_de_treve_suivantes(lundi: date, treves: list[dict]) -> int:
+    """Nombre de semaines de trêve qui suivent immédiatement la semaine de `lundi`.
+
+    Une semaine compte si elle est entièrement comprise dans une trêve (config semaine.treves).
+    """
+    def en_treve(l: date) -> bool:
+        return any(date.fromisoformat(str(t["debut"])) <= l and l + timedelta(days=6) <= date.fromisoformat(str(t["fin"]))
+                   for t in treves)
+    n, l = 0, lundi + timedelta(days=7)
+    while en_treve(l) and n < 8:
+        n, l = n + 1, l + timedelta(days=7)
+    return n
+
+
 def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: dict) -> dict:
     """Faut-il jouer aujourd'hui ? Retourne la décision, sa raison et le programme de la semaine."""
     sc = cfg.get("semaine") or {}
@@ -115,7 +129,9 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
     lundi_prec = lundi - timedelta(days=7)
     semaine_prec = [s for s in seances if lundi_prec.isoformat() <= s["date"] < lundi.isoformat()]
     report = bool(etat.get("debut") and etat["debut"] <= lundi_prec.isoformat() and not semaine_prec)
-    prevues = min(1 + report, sc.get("max_seances_semaine", 2))
+    # Trêve à venir (fêtes…) : le budget des semaines où tu ne joueras pas est avancé sur celle-ci.
+    avance = semaines_de_treve_suivantes(lundi, sc.get("treves") or [])
+    prevues = min(1 + report + avance, sc.get("max_seances_semaine", 2))
     restantes = prevues - len(jouees)
 
     futurs = [{"date": j.isoformat(), "jour": JOURS[j.weekday()], **etat["programme"][j.isoformat()]}
@@ -132,6 +148,9 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
                 "seances_jouees": len(jouees), "seance_numero": len(jouees) + 1 if jouer else None,
                 "nb_combines": nb_combines, "programme": programme}
 
+    if semaines_de_treve_suivantes(lundi - timedelta(days=7), sc.get("treves") or []):
+        # Cette semaine est elle-même en trêve : son budget a été avancé sur la semaine d'avant.
+        return res(False, "Trêve (fêtes) : pas de séance cette semaine, le budget a été joué avant.")
     if deja_aujourdhui:
         return res(True, "Séance du jour déjà décidée ce matin.")
     if restantes <= 0:
