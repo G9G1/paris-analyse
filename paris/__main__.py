@@ -99,9 +99,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--maintenant", help="Heure simulée ISO (tests), ex. 2026-12-19T08:30")
     ap.add_argument("--sans-collecte", action="store_true",
                     help="Régénère le rapport depuis data/AAAA-MM-JJ.json sans aucune requête (après un changement de config)")
+    ap.add_argument("--pas-joue", action="store_true",
+                    help="Note que tu n'as pas joué cette semaine (history/pas-joue/<lundi>.txt), puis git push")
     ap.add_argument("--config", default=str(RACINE / "config.yaml"))
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if args.pas_joue:
+        jour = Date.fromisoformat(args.date) if args.date else datetime.now(PARIS).date()
+        f = semaine.marquer_pas_joue(RACINE / "history" / ("exemple" if args.dry_run else ""), jour)
+        print(f"Noté : {f.relative_to(RACINE)}. Pense à faire git add, commit et push pour que GitHub le voie.")
+        return 0
 
     cfg = charger_config(Path(args.config))
     api = cfg["api"]

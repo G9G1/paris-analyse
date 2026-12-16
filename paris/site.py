@@ -58,6 +58,8 @@ def donnees_site(r: dict, cfg: dict, bilan: dict | None) -> dict:
         "mise_par_combine": cfg["combines"].get("mise_par_combine", 5.0),
         "combines": combis, "top_solides": [_selection(s) for s in r["top_solides"]],
         "matchs": matchs, "bilan": b, "semaine": r.get("semaine"),
+        "depot": (cfg.get("semaine") or {}).get("depot_github"),
+        "branche": (cfg.get("semaine") or {}).get("branche", "main"),
     }
 
 
@@ -116,6 +118,7 @@ section{display:none}section.actif{display:block}
 .combi{cursor:pointer;margin:0}.combi:hover{border-color:var(--bleu)}
 .combi h3{margin:0 0 6px;font-size:16px}
 .gain{color:var(--vert);font-weight:700}
+.bouton{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--orange-f);color:var(--orange);font-weight:700;text-decoration:none;border:1px solid var(--orange)}
 .carte.oui{border-left:5px solid var(--vert)}.carte.non{border-left:5px solid var(--orange)}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;margin:0 4px 2px 0}
 .b-solide{background:var(--vert-f);color:var(--vert)}.b-value{background:var(--bleu-f);color:var(--bleu)}
@@ -205,6 +208,23 @@ function montrer(id) {
   window.scrollTo(0, 0);
 }
 
+// Bouton « Je n'ai pas joué cette semaine » : ouvre GitHub avec la note déjà remplie
+// (history/pas-joue/<lundi>.txt) ; il reste à cliquer « Commit changes ».
+function boutonPasJoue(S) {
+  if (!S || !S.lundi) return "";
+  const lu = S.lundi.slice(8, 10) + "/" + S.lundi.slice(5, 7);
+  if (S.semaine_pas_jouee)
+    return `<p class="doux">📝 Semaine du ${lu} notée « pas jouée » : elle ne compte pas dans ton budget.</p>`;
+  if (!D.depot) return "";
+  const f = encodeURIComponent(`history/pas-joue/${S.lundi}.txt`);
+  const v = encodeURIComponent(`Pas joué la semaine du ${lu}.\n`);
+  const m = encodeURIComponent(`Pas joué la semaine du ${lu}`);
+  const url = `https://github.com/${D.depot}/new/${D.branche}?filename=${f}&value=${v}&message=${m}`;
+  return `<p><a class="bouton" href="${url}" target="_blank" rel="noopener">🙅 Je n'ai pas joué cette semaine</a></p>
+    <p class="doux">Ouvre GitHub avec la note déjà remplie : clique « Commit changes ». Au prochain passage, cette semaine
+    ne compte plus (tu pourras rejouer cette semaine, et la semaine prochaine passera à 2 séances).</p>`;
+}
+
 // ---------- 🎯 Ce soir
 (function () {
   let total = 0, gainMax = 0, nb = 0;
@@ -214,7 +234,8 @@ function montrer(id) {
   const S = D.semaine;
   if (S) h += `<div class="carte ${S.jouer ? "oui" : "non"}"><div class="grand">${S.jouer ? "✅ Aujourd'hui, on joue" : "⏸️ Aujourd'hui, on ne joue pas"}</div>
     <p>${esc(S.raison)}</p><div class="doux">Budget de la semaine : ${S.seances_prevues} séance${S.seances_prevues > 1 ? "s" : ""} de ${eur(S.budget_seance)}, ${S.seances_jouees} déjà jouée${S.seances_jouees > 1 ? "s" : ""}.
-    ${S.programme.length > 1 ? "Programme : " + S.programme.map(j => `${j.jour} ${j.nb_matchs} matchs`).join(" · ") : ""}</div></div>`;
+    ${S.programme.length > 1 ? "Programme : " + S.programme.map(j => `${j.jour} ${j.nb_matchs} matchs`).join(" · ") : ""}</div>
+    ${boutonPasJoue(S)}</div>`;
   for (const c of D.corrections) h += `<div class="alerte">📉 ${esc(c.valeur)} : ${pc(c.taux)} de réussite sur ${c.n} paris (prévu ${pc(c.attendu)}) — confiance baissée.</div>`;
   if (S && !S.jouer) { /* pas un jour de jeu : combinés donnés pour info seulement */ h += `<p class="doux">Les combinés ci-dessous sont donnés pour info : on garde l'argent pour un meilleur jour.</p>`; }
   if (!nb) {

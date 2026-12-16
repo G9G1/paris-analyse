@@ -26,14 +26,29 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 FICHIER = "semaine.json"
 
 
+DOSSIER_PAS_JOUE = "pas-joue"  # history/pas-joue/<lundi>.txt = "je n'ai pas joué cette semaine"
+
+
 def charger(dossier: Path) -> dict:
     f = Path(dossier) / FICHIER
-    if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
-    return {"debut": None, "seances": [], "programme": {}}
+    etat = (json.loads(f.read_text(encoding="utf-8")) if f.exists()
+            else {"debut": None, "seances": [], "programme": {}})
+    pj = Path(dossier) / DOSSIER_PAS_JOUE
+    etat["pas_joue"] = sorted(p.stem for p in pj.glob("*.txt")) if pj.exists() else []
+    return etat
+
+
+def marquer_pas_joue(dossier: Path, jour: date) -> Path:
+    """Note que la semaine de `jour` n'a pas été jouée (crée history/pas-joue/<lundi>.txt)."""
+    lundi = _lundi(jour)
+    f = Path(dossier) / DOSSIER_PAS_JOUE / f"{lundi.isoformat()}.txt"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"Pas joué la semaine du {lundi:%d/%m/%Y}.\n", encoding="utf-8")
+    return f
 
 
 def sauver(etat: dict, dossier: Path, aujourdhui: date) -> None:
+    etat = {k: v for k, v in etat.items() if k != "pas_joue"}  # relu depuis history/pas-joue/
     # On oublie le programme des jours passés.
     etat["programme"] = {d: v for d, v in etat["programme"].items() if d >= aujourdhui.isoformat()}
     Path(dossier).mkdir(parents=True, exist_ok=True)
@@ -91,7 +106,9 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
     sc = cfg.get("semaine") or {}
     budget = sc.get("budget_seance", 20.0)
     lundi = _lundi(aujourdhui)
-    seances = etat.get("seances") or []
+    # Les semaines marquées « pas joué » (bouton de la page) ne comptent aucune séance.
+    annulees = set(etat.get("pas_joue") or [])
+    seances = [s for s in etat.get("seances") or [] if _lundi(date.fromisoformat(s["date"])).isoformat() not in annulees]
     jouees = [s for s in seances if lundi.isoformat() <= s["date"] < aujourdhui.isoformat()]
     deja_aujourdhui = any(s["date"] == aujourdhui.isoformat() for s in seances)
     # Report d'une semaine sans jeu (seulement si l'outil tournait déjà la semaine dernière).
@@ -111,6 +128,7 @@ def decider(etat: dict, cfg: dict, aujourdhui: date, prog_jour: dict, combines: 
 
     def res(jouer: bool, raison: str) -> dict:
         return {"jouer": jouer, "raison": raison, "budget_seance": budget, "seances_prevues": prevues,
+                "lundi": lundi.isoformat(), "semaine_pas_jouee": lundi.isoformat() in annulees,
                 "seances_jouees": len(jouees), "seance_numero": len(jouees) + 1 if jouer else None,
                 "nb_combines": nb_combines, "programme": programme}
 

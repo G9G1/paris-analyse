@@ -55,7 +55,10 @@ pondérés par leur priorité) à celui des jours restants de la semaine (1 requ
 - **une semaine sans jouer → la semaine suivante, 2 séances possibles** (2 × 20 €), par exemple un
   soir de Ligue des champions / Ligue Europa puis le week-end. Jamais plus de 2.
 
-Les séances décidées sont notées dans `history/semaine.json`. Le rapport et la page commencent par
+Les séances décidées sont notées dans `history/semaine.json`. **Tu n'as finalement pas joué ?** Sur la
+page, clique « 🙅 Je n'ai pas joué cette semaine » : GitHub s'ouvre avec la note déjà remplie
+(`history/pas-joue/<lundi>.txt`), clique « Commit changes ». Au passage suivant, cette semaine ne compte
+plus (et la suivante passe à 2 séances). Depuis le PC : `python -m paris --pas-joue`, puis commit et push. Le rapport et la page commencent par
 « ✅ Aujourd'hui, on joue » ou « ⏸️ Aujourd'hui, on ne joue pas », avec la raison.
 
 ## 2 ter. Notifications sur le téléphone (ntfy)

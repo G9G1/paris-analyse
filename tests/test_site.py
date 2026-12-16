@@ -23,7 +23,7 @@ def test_page_autonome(cfg, dossier_exemples):
     html = generer_html(r, cfg)
     assert html.startswith("<!DOCTYPE html>") and 'data-date="2026-12-19"' in html
     assert "__DONNEES__" not in html and "__DATE__" not in html
-    assert "http://" not in html and "https://" not in html  # aucune ressource externe
+    assert "src=\"http" not in html and "<link" not in html  # aucune ressource externe (seul lien : GitHub)
     # Les données intégrées sont du JSON valide et ne peuvent pas fermer la balise <script>
     debut = html.index("const D = ") + len("const D = ")
     brut = html[debut:html.index(";\nconst pc")]

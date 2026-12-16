@@ -81,3 +81,19 @@ def test_programme_cache_et_quota(cfg):
     assert Client.appels == 4 and set(e["programme"]) == {"2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"}
     mettre_a_jour_programme(Client(), cfg, e, date(2026, 12, 17))  # cache de 2 jours : aucune requête
     assert Client.appels == 4
+
+
+def test_semaine_marquee_pas_jouee(tmp_path):
+    from paris.semaine import charger, marquer_pas_joue, sauver
+    e = charger(tmp_path)
+    e["debut"] = "2026-11-01"
+    noter_seance(e, date(2026, 12, 9), 20)  # séance le mercredi 09/12…
+    marquer_pas_joue(tmp_path, date(2026, 12, 11))  # … mais finalement pas jouée
+    sauver(e, tmp_path, MERCREDI)
+    e = charger(tmp_path)
+    assert e["pas_joue"] == ["2026-12-07"]
+    d = decider(e, {}, MERCREDI, prog(20), COMBIS)
+    assert d["seances_prevues"] == 2  # la semaine du 07/12 compte comme sans jeu
+    marquer_pas_joue(tmp_path, MERCREDI)
+    d = decider(charger(tmp_path), {}, MERCREDI, prog(20), COMBIS)
+    assert d["semaine_pas_jouee"] and d["lundi"] == "2026-12-14"

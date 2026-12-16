@@ -4002,6 +4002,8 @@
   "raison": "Meilleure journée de la semaine : 11 matchs suivis, 4 combinés fiables.",
   "budget_seance": 20.0,
   "seances_prevues": 1,
+  "lundi": "2026-12-14",
+  "semaine_pas_jouee": false,
   "seances_jouees": 0,
   "seance_numero": 1,
   "nb_combines": 4,

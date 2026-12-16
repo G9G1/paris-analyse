@@ -342,6 +342,10 @@ semaine:
   min_combines: 3
   # Programme des jours suivants (1 requête par jour, gardé en mémoire 2 jours).
   regarder_jours: 6
+  # Bouton « Je n'ai pas joué cette semaine » de la page : ouvre GitHub pour créer
+  # history/pas-joue/<lundi>.txt dans ce dépôt (il suffit de cliquer « Commit changes »).
+  depot_github: "G9G1/paris-analyse"
+  branche: "main"
   # Poids d'un match dans le "programme" d'un jour, selon la priorité de la compétition.
   poids_priorite: { 1: 3, 2: 2, 3: 1 }
 
