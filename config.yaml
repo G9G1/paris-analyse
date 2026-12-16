@@ -280,6 +280,9 @@ rapport:
 
 combines:
   largeur_recherche: 300
+  # Mes mises : 5 € par combiné, 4 combinés (sécurité, système, audacieux, gros coup)
+  # = 20 € par séance, une séance par semaine environ.
+  mise_par_combine: 5.0
   # Jamais plus de 5 matchs par combiné (à 9-10 matchs, une seule surprise fait tout tomber).
   # Un même match ne figure jamais dans plus de 2 combinés du jour.
   max_combines_par_match: 2
@@ -309,12 +312,11 @@ combines:
     cote_selection_min: 1.20
     cote_selection_max: 2.50
     proba_selection_min: 0.50
-    mise_conseillee: "1 à 2 € maximum"
   # Système : toutes les combinaisons de k matchs parmi n (ex. 3/4 = 4 combinés de 3).
   # On ne retient que des sélections qui restent rentables avec UN match raté.
   systeme:
     formats: [[3, 4], [4, 5]]
-    mise_unitaire: 1.0          # mise par combinaison (en €)
+    # La mise du combiné (5 €) est répartie sur les combinaisons : 3/4 -> 4 × 1,25 €, 4/5 -> 5 × 1 €.
     cote_selection_min: 1.40
     cote_selection_max: 2.30
     proba_selection_min: 0.55

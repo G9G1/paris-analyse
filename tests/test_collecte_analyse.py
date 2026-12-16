@@ -151,6 +151,17 @@ def test_systeme_gagnant_avec_un_rate(rapport):
     assert s is not None and s["format"] in ("3/4", "4/5")
     assert s["gain_un_rate_min"] >= s["mise_totale"]
     assert s["nb_combinaisons"] == len(s["selections"])  # k = n - 1
+    assert s["mise_totale"] == pytest.approx(5.0)  # les 5 € répartis sur les combinaisons
+
+
+def test_mises_en_euros(rapport, cfg):
+    for nom, c in rapport["combines"].items():
+        assert c["mise"] == pytest.approx(5.0), nom
+        if nom != "systeme":
+            assert c["gain_potentiel"] == pytest.approx(5 * c["cote_totale"], abs=0.01)
+            assert c["esperance_euros"] == pytest.approx(5 * c["esperance"], abs=0.01)
+    md = generer_markdown(rapport, cfg)
+    assert "Tes mises (5,00 € par combiné)" in md and "Total joué : 20,00 €" in md
 
 
 def test_evaluer_systeme_calcul_exact():

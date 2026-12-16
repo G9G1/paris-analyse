@@ -115,15 +115,27 @@
    "n": 1,
    "gagnes": 1,
    "attendu": 0.3343,
-   "taux": 1.0
+   "mise": 5.0,
+   "retour": 15.98,
+   "taux": 1.0,
+   "net": 10.98
   },
   "Combiné audacieux": {
    "n": 1,
    "gagnes": 0,
    "attendu": 0.0756,
-   "taux": 0.0
+   "mise": 5.0,
+   "retour": 0.0,
+   "taux": 0.0,
+   "net": -5.0
   }
  },
+ "euros": {
+  "mise": 10.0,
+  "retour": 15.98,
+  "net": 5.98,
+  "seances": 1
+ },
  "corrections": [],
- "resume": "8/10 paris gagnés (80 %, prévu 68 %)"
+ "resume": "8/10 paris gagnés (80 %, prévu 68 %) ; combinés : 10,00 € misés, 15,98 € récupérés (+5,98 €)"
 }

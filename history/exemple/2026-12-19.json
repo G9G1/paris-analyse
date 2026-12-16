@@ -220,7 +220,9 @@
    "bons": 4,
    "nb": 4,
    "proba": 0.3343,
-   "cote": 3.2
+   "cote": 3.2,
+   "mise": 5.0,
+   "retour": 15.98
   },
   {
    "type": "audacieux",
@@ -229,7 +231,9 @@
    "bons": 3,
    "nb": 5,
    "proba": 0.0756,
-   "cote": 24.15
+   "cote": 24.15,
+   "mise": 5.0,
+   "retour": 0.0
   }
  ],
  "complet": true

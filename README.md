@@ -108,7 +108,10 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
    (marge du bookmaker retirée). Les paris **SUSPECT** (plus de 20 points d'écart avec le marché,
    dans un sens ou dans l'autre : presque toujours un manque de données) sont exclus des tops et
    des combinés, mais restent visibles dans la fiche du match.
-4. **Combinés** (jamais deux paris sur le même match, probabilité réelle = produit des probabilités) :
+4. **💶 Tes mises** : les 4 combinés à 5 € (réglable : `combines.mise_par_combine`), soit 20 € par
+   séance, avec le gain si ça passe, la chance de passer et l'espérance en euros. Pas de combiné
+   fiable = mise gardée.
+5. **Combinés** (jamais deux paris sur le même match, probabilité réelle = produit des probabilités) :
    - **sécurité** : cote 3 à 5, le plus probable, **5 matchs maximum**, sans match à risque surprise ;
    - **système** (3/4 ou 4/5) : choisi pour rester **gagnant avec un match raté**, avec la mise totale à prévoir ;
    - **audacieux** : cote 15 à 30, meilleure espérance, 5 matchs maximum ;
@@ -116,9 +119,9 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
      une petite mise conseillée.
    Un même match ne figure jamais dans plus de 2 combinés (sauf le gros coup). Chaque combiné court
    affiche aussi ce que donnerait le même niveau de risque sur 10 matchs.
-5. **Récapitulatif par heure** : compétition, division de chaque équipe (D1, D2…), favori (cote la
+6. **Récapitulatif par heure** : compétition, division de chaque équipe (D1, D2…), favori (cote la
    plus basse), probabilités 1/N/2, cotes moyennes, meilleurs paris.
-6. **Détail par match** : division, forme, bilan de la saison, H2H, absents, compos (si publiées) et
+7. **Détail par match** : division, forme, bilan de la saison, H2H, absents, compos (si publiées) et
    rotation, buts attendus, avertissements, tableau de tous les marchés.
 
 ### Règles tirées des paris perdus
@@ -136,7 +139,7 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
 Chaque matin, les paris conseillés de la veille (tops + combinés) sont réglés sur le **score à 90 min** :
 `history/AAAA-MM-JJ.json`. `history/bilan.md` donne le taux de réussite par étiquette (SOLIDE, VALUE),
 par type de pari (victoire sèche, double chance, buts…), par compétition, en coupe / championnat,
-et pour chaque combiné. Si une catégorie réussit moins que prévu (≥ 30 paris, plus de 5 points sous la
+et pour chaque combiné, avec l'argent misé, récupéré et le bilan en euros. Si une catégorie réussit moins que prévu (≥ 30 paris, plus de 5 points sous la
 prévision), c'est signalé en haut du rapport et ses probabilités sont baissées (facteur réel / prévu,
 au moins 0,80). `history/equipes.json` et `history/compos.json` mémorisent la division de chaque équipe
 et les compos passées.

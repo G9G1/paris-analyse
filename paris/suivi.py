@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 from datetime import date as Date, timedelta
+from itertools import combinations
 from pathlib import Path
 
 from .api import ClientAPI, ErreurAPI, QuotaAtteint
@@ -119,15 +121,23 @@ def suivre_rapport(rapport: dict, res: dict[int, dict]) -> dict:
         etats = [resultat_pari(s["code"], res.get(s["match_id"]))[0] for s in c["selections"]]
         bons = etats.count("gagne")
         valides = [e for e in etats if e != "annule"]  # sélection annulée = cote 1 chez le bookmaker
+        # Cote effective de chaque sélection : sa cote si gagnée, 1 si annulée, 0 si perdue.
+        effectives = [s["cote"] if e == "gagne" else (1.0 if e == "annule" else 0.0)
+                      for s, e in zip(c["selections"], etats)]
+        retour = None
         if "en_attente" in etats:
             r = "en_attente"
         elif nom == "systeme":
-            r = "gagne" if bons >= c["k"] else "perdu"
+            r = "gagne" if bons + etats.count("annule") >= c["k"] else "perdu"
+            retour = sum(c["mise_unitaire"] * math.prod(effectives[i] for i in combi)
+                         for combi in combinations(range(len(etats)), c["k"]))
         else:
             r = "gagne" if valides and all(e == "gagne" for e in valides) else ("annule" if not valides else "perdu")
+            retour = (c.get("mise") or 0) * math.prod(effectives)
         combis.append({"type": nom, "nom": NOMS_COMBINES.get(nom, nom), "resultat": r, "bons": bons,
                        "nb": len(etats), "proba": c.get("proba", c.get("proba_au_moins_k")),
-                       "cote": c.get("cote_totale")})
+                       "cote": c.get("cote_totale"), "mise": c.get("mise"),
+                       "retour": round(retour, 2) if retour is not None else None})
     return {"date": rapport["date"], "paris": paris, "combines": combis,
             "complet": all(p["resultat"] != "en_attente" for p in paris)
                        and all(c["resultat"] != "en_attente" for c in combis)}
@@ -175,23 +185,38 @@ def calculer_bilan(historique: list[dict], cfg: dict) -> dict:
     combis: dict[str, dict] = {}
     for h in historique:
         for c in h["combines"]:
-            s = combis.setdefault(c["nom"], {"n": 0, "gagnes": 0, "attendu": 0.0})
+            s = combis.setdefault(c["nom"], {"n": 0, "gagnes": 0, "attendu": 0.0, "mise": 0.0, "retour": 0.0})
             if c["resultat"] in ("gagne", "perdu"):
                 s["n"] += 1
                 s["gagnes"] += c["resultat"] == "gagne"
                 s["attendu"] += c["proba"] or 0
+            if c.get("mise") and c.get("retour") is not None:
+                s["mise"] += c["mise"]
+                s["retour"] += c["retour"]
     for s in combis.values():
         s["taux"] = s["gagnes"] / s["n"] if s["n"] else None
         s["attendu"] = s["attendu"] / s["n"] if s["n"] else None
+        s["net"] = round(s["retour"] - s["mise"], 2)
+    euros = {"mise": round(sum(s["mise"] for s in combis.values()), 2),
+             "retour": round(sum(s["retour"] for s in combis.values()), 2)}
+    euros["net"] = round(euros["retour"] - euros["mise"], 2)
+    euros["seances"] = sum(1 for h in historique if any(c.get("mise") for c in h["combines"]))
     total = _stat(paris)
+    resume = None
+    if total["n"]:
+        resume = (f"{total['gagnes']}/{total['n']} paris gagnés ({round(total['taux'] * 100)} %, "
+                  f"prévu {round(total['attendu'] * 100)} %)")
+        if euros["mise"]:
+            resume += (f" ; combinés : {euros['mise']:.2f} € misés, {euros['retour']:.2f} € récupérés "
+                       f"({euros['net']:+.2f} €)").replace(".", ",")
     return {
         "jours": sorted(h["date"] for h in historique),
         "total": total,
         "categories": categories,
         "combines": combis,
+        "euros": euros,
         "corrections": corrections,
-        "resume": (f"{total['gagnes']}/{total['n']} paris gagnés ({round(total['taux'] * 100)} %, "
-                   f"prévu {round(total['attendu'] * 100)} %)") if total["n"] else None,
+        "resume": resume,
     }
 
 
@@ -226,9 +251,21 @@ def bilan_markdown(b: dict, cfg: dict) -> str:
             roi = f"{s['roi'] * 100:+.0f} %" if s["roi"] is not None else "–"
             L.append(f"| {c}{alerte} | {s['n']} | {s['gagnes']} | {_pc(s['taux'])} | {_pc(s['attendu'])} | {roi} |")
         L.append("")
-    L += ["## Combinés", "", "| Combiné | Joués | Gagnés | Réussite | Prévu |", "|---|---|---|---|---|"]
+    eu = lambda x: f"{x:.2f} €".replace(".", ",")
+    e = b.get("euros") or {}
+    L += ["## 💶 Mon argent (combinés)", ""]
+    if e.get("mise"):
+        L += [f"**{e['seances']} séance(s) : {eu(e['mise'])} misés, {eu(e['retour'])} récupérés, "
+              f"bilan {'+' if e['net'] >= 0 else ''}{eu(e['net'])}.**", ""]
+    else:
+        L += ["_Aucun combiné réglé pour l'instant._", ""]
+    L += ["| Combiné | Joués | Gagnés | Réussite | Prévu | Misé | Récupéré | Bilan |",
+          "|---|---|---|---|---|---|---|---|"]
     for nom, s in b["combines"].items():
-        L.append(f"| {nom} | {s['n']} | {s['gagnes']} | {_pc(s['taux'])} | {_pc(s['attendu'])} |")
+        L.append(f"| {nom} | {s['n']} | {s['gagnes']} | {_pc(s['taux'])} | {_pc(s['attendu'])} | "
+                 f"{eu(s['mise'])} | {eu(s['retour'])} | {'+' if s['net'] >= 0 else ''}{eu(s['net'])} |")
+    L += ["", "_Montants calculés avec les cotes moyennes du rapport : sur Betclic, le gain réel peut être un peu "
+          "plus bas. Le bilan suppose que tous les combinés proposés ont été joués à la mise habituelle._"]
     L += ["", f"_Une catégorie est signalée quand, sur au moins {sc.get('min_paris', 30)} paris, sa réussite est "
           f"inférieure de plus de {round(sc.get('ecart_alerte', 0.05) * 100)} points à la prévision._", ""]
     return "\n".join(L)

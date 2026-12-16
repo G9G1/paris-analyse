@@ -29,6 +29,9 @@ Les fichiers de `reports/exemple/` sont des données FICTIVES de démonstration 
      citer la division (`divisions`) et la rotation (`rotation`) quand elles sont connues.
    - Proposer aussi l'option `systeme` (3/4 ou 4/5) avec la mise totale à prévoir.
    - Lire `corrections` (catégories qui réussissent moins que prévu) et `history/bilan.md`, et le dire.
+   - L'utilisateur joue en général **4 combinés à 5 € = 20 € par séance**, une séance par semaine
+     (week-end ou soir de coupe). Donner pour chaque combiné le gain en euros pour 5 € ; s'il n'y a
+     pas de combiné fiable, le dire franchement plutôt que de forcer.
 5. Pour chaque sélection, donner : heure, match, pari (préciser **t. rég** = 90 min, sans prolongation
    ni tirs au but : un match de coupe nul à la 90e est un NUL), notre probabilité, la cote moyenne. Donner la cote totale et la probabilité du
    combiné (produit des probabilités).

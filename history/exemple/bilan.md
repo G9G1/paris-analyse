@@ -39,11 +39,15 @@ Réglés sur le score à 90 min (t. rég) : un match de coupe nul à la 90e est 
 | Ligue 1 | 3 | 2 | 67 % | 63 % | -2 % |
 | Serie A | 3 | 2 | 67 % | 71 % | -14 % |
 
-## Combinés
+## 💶 Mon argent (combinés)
 
-| Combiné | Joués | Gagnés | Réussite | Prévu |
-|---|---|---|---|---|
-| Combiné sécurité | 1 | 1 | 100 % | 33 % |
-| Combiné audacieux | 1 | 0 | 0 % | 8 % |
+**1 séance(s) : 10,00 € misés, 15,98 € récupérés, bilan +5,98 €.**
+
+| Combiné | Joués | Gagnés | Réussite | Prévu | Misé | Récupéré | Bilan |
+|---|---|---|---|---|---|---|---|
+| Combiné sécurité | 1 | 1 | 100 % | 33 % | 5,00 € | 15,98 € | +10,98 € |
+| Combiné audacieux | 1 | 0 | 0 % | 8 % | 5,00 € | 0,00 € | -5,00 € |
+
+_Montants calculés avec les cotes moyennes du rapport : sur Betclic, le gain réel peut être un peu plus bas. Le bilan suppose que tous les combinés proposés ont été joués à la mise habituelle._
 
 _Une catégorie est signalée quand, sur au moins 30 paris, sa réussite est inférieure de plus de 5 points à la prévision._

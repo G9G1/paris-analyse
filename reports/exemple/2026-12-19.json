@@ -287,7 +287,10 @@
     "nb_matchs": 10,
     "proba": 0.0646,
     "cote": 18.3
-   }
+   },
+   "mise": 5.0,
+   "gain_potentiel": 16.0,
+   "esperance_euros": 0.34
   },
   "systeme": null,
   "audacieux": {
@@ -397,7 +400,10 @@
     "nb_matchs": 10,
     "proba": 0.0057,
     "cote": 583.2
-   }
+   },
+   "mise": 5.0,
+   "gain_potentiel": 120.75,
+   "esperance_euros": 4.13
   },
   "gros_coup": null
  },

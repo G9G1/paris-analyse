@@ -549,7 +549,7 @@ def evaluer_systeme(selections: list[dict], k: int, mise: float) -> dict:
     }
 
 
-def chercher_systeme(candidats: list[dict], sc: dict) -> dict | None:
+def chercher_systeme(candidats: list[dict], sc: dict, mise_totale: float = 5.0) -> dict | None:
     """Meilleur système (ex. 3/4 ou 4/5) qui reste rentable avec un match raté.
 
     Parmi les meilleurs paris (1 par match), on garde la combinaison qui maximise la
@@ -568,8 +568,9 @@ def chercher_systeme(candidats: list[dict], sc: dict) -> dict | None:
     for k, n in sc["formats"]:
         if len(pool) < n:
             continue
+        mise_unitaire = mise_totale / math.comb(n, k)  # la mise du combiné répartie sur les combinaisons
         for sel in combinations(pool, n):
-            r = evaluer_systeme(list(sel), k, sc["mise_unitaire"])
+            r = evaluer_systeme(list(sel), k, mise_unitaire)
             if r["gain_un_rate_min"] < r["mise_totale"]:
                 continue
             cle = (r["proba_au_moins_k"], r["esperance"])
@@ -590,9 +591,22 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
     usage: Counter = Counter()
     max_cm = cc.get("max_combines_par_match", 2)
     nb_comp = cc.get("comparaison_nb_matchs", 10)
+    mise = cc.get("mise_par_combine", 5.0)
 
     def libres(paris: list[dict]) -> list[dict]:
         return [p for p in paris if usage[p["match_id"]] < max_cm]
+
+    def en_euros(c: dict | None) -> dict | None:
+        """Mise, gain potentiel et espérance en euros pour la mise habituelle."""
+        if c and "cote_totale" in c:
+            c["mise"] = mise
+            c["gain_potentiel"] = round(mise * c["cote_totale"], 2)
+            c["esperance_euros"] = round(mise * c["esperance"], 2)
+        elif c:  # système : mise déjà répartie sur les combinaisons
+            c["mise"] = c["mise_totale"]
+            c["gain_potentiel"] = c["gain_tout_passe"]
+            c["esperance_euros"] = round(c["mise_totale"] * c["esperance"], 2)
+        return c
 
     def retenir(c: dict | None) -> dict | None:
         if c:
@@ -600,7 +614,7 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
                 usage[s["match_id"]] += 1
             if "cote_totale" in c:
                 c["comparaison"] = comparaison(c["proba"], c["cote_totale"], len(c["selections"]), nb_comp)
-        return c
+        return en_euros(c)
 
     s = cc["securite"]
     cand_s = [p for p in tous if "SOLIDE" in p["etiquettes"] and not p["risque_surprise"]
@@ -611,7 +625,7 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
     if cc.get("systeme"):
         cand_y = [p for p in tous if "SOLIDE" in p["etiquettes"] or "VALUE" in p["etiquettes"]
                   or (p["ecart"] or 0) >= 0]
-        systeme = retenir(chercher_systeme(libres(cand_y), cc["systeme"]))
+        systeme = retenir(chercher_systeme(libres(cand_y), cc["systeme"], mise))
     a = cc["audacieux"]
     cand_a = [p for p in tous
               if a["cote_selection_min"] <= p["cote"] <= a["cote_selection_max"]
@@ -628,9 +642,7 @@ def combines(analyses: list[dict], cfg: dict) -> dict:
                   and p["proba"] >= g["proba_selection_min"] and (p["ecart"] or 0) >= -0.03]
         c = chercher_combine(cand_g, g["cote_min"], g["cote_max"], g["max_selections"], "proba",
                              cc["largeur_recherche"], min_sel=g["min_selections"])
-        if c:
-            c["mise_conseillee"] = g.get("mise_conseillee")
-        out["gros_coup"] = c
+        out["gros_coup"] = en_euros(c)
     return out
 
 

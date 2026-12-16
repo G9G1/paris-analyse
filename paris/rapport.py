@@ -51,6 +51,8 @@ def _combine(titre: str, c: dict | None, fourchette: str) -> list[str]:
     lignes += _lignes_selections(c)
     lignes += ["", f"**{len(c['selections'])} matchs — cote totale : {co(c['cote_totale'])} — probabilité réelle "
                f"estimée : {pc1(c['proba'])}** (espérance {_esp(c['esperance'])})"]
+    if c.get("mise"):
+        lignes.append(f"Mise {eur(c['mise'])} → **{eur(c['gain_potentiel'])}** si ça passe.")
     comp = c.get("comparaison")
     if comp:
         lignes.append(f"> Comparaison : le même niveau de risque par match sur **{comp['nb_matchs']} matchs** donnerait "
@@ -66,15 +68,57 @@ def _systeme(s: dict | None) -> list[str]:
     k, n = s["k"], len(s["selections"])
     L += _lignes_selections(s)
     L += ["",
-          f"**Système {s['format']}** : {s['nb_combinaisons']} combinés de {k} matchs × {co(s['mise_unitaire'])} € "
-          f"= **mise totale {co(s['mise_totale'])} €**.",
-          f"- Tout passe ({pc1(s['proba_tout'])}) : retour {co(s['gain_tout_passe'])} €.",
-          f"- Un seul match raté : retour d'au moins {co(s['gain_un_rate_min'])} € (pire cas), donc toujours gagnant.",
+          f"**Système {s['format']}** : {s['nb_combinaisons']} combinés de {k} matchs × {eur(s['mise_unitaire'])} "
+          f"= **mise totale {eur(s['mise_totale'])}**.",
+          f"- Tout passe ({pc1(s['proba_tout'])}) : retour {eur(s['gain_tout_passe'])}.",
+          f"- Un seul match raté : retour d'au moins {eur(s['gain_un_rate_min'])} (pire cas), donc toujours gagnant.",
           f"- Probabilité d'avoir au moins {k} bons sur {n} : **{pc1(s['proba_au_moins_k'])}** "
           f"(espérance {_esp(s['esperance'])}).",
           "- Sur Betclic : choisir « Système » dans le coupon et la formule "
-          f"{k}/{n}, avec {co(s['mise_unitaire'])} € par combinaison.", ""]
+          f"{k}/{n}, avec {eur(s['mise_unitaire'])} par combinaison.", ""]
     return L
+
+
+NOMS = {"securite": "Sécurité", "systeme": "Système", "audacieux": "Audacieux", "gros_coup": "🎰 Gros coup"}
+
+
+def eur(x: float) -> str:
+    """12.5 -> '12,50 €'."""
+    return f"{x:.2f} €".replace(".", ",")
+
+
+def _tes_mises(r: dict, cc: dict) -> list[str]:
+    """Résumé de la séance : 4 combinés × mise habituelle."""
+    mise = cc.get("mise_par_combine", 5.0)
+    L = [f"## 💶 Tes mises ({eur(mise)} par combiné)", "",
+         "| Combiné | Matchs | Mise | Cote | Gain si ça passe | Chance de passer | Espérance |",
+         "|---|---|---|---|---|---|---|"]
+    total = esp = 0.0
+    nb = 0
+    for cle, nom in NOMS.items():
+        if cle not in r["combines"]:
+            continue
+        c = r["combines"][cle]
+        if not c:
+            L.append(f"| {nom} | – | 0 € | – | – | – | _pas de combiné fiable : mise gardée_ |")
+            continue
+        nb += 1
+        total += c["mise"]
+        esp += c["esperance_euros"]
+        if cle == "systeme":
+            cote, chance = f"système {c['format']}", f"{pc1(c['proba_au_moins_k'])} (≥ {c['k']} bons)"
+        else:
+            cote, chance = co(c["cote_totale"]), pc1(c["proba"])
+        L.append(f"| {nom} | {len(c['selections'])} | {eur(c['mise'])} | {cote} | {eur(c['gain_potentiel'])} | "
+                 f"{chance} | {'+' if c['esperance_euros'] >= 0 else ''}{eur(c['esperance_euros'])} |")
+    if nb:
+        L += ["", f"**Total joué : {eur(total)}** ({nb} combiné{'s' if nb > 1 else ''}). Espérance estimée : "
+              f"{'+' if esp >= 0 else ''}{eur(esp)} (moyenne sur beaucoup de séances, pas une promesse ; "
+              "les cotes Betclic sont souvent un peu plus basses que la moyenne)."]
+    else:
+        prevu = mise * sum(1 for k in NOMS if k in r["combines"])
+        L += ["", f"**Aucun combiné fiable aujourd'hui : le mieux est de garder tes {eur(prevu)} pour une autre séance.**"]
+    return L + [""]
 
 
 def _division_txt(d: dict | None) -> str:
@@ -230,7 +274,8 @@ def generer_markdown(r: dict, cfg: dict) -> str:
         L += [_ligne_pari(i, p, True) for i, p in enumerate(r["top_value"], 1)]
     else:
         L.append("_Aucune value bet détectée (ou pas de cotes disponibles)._")
-    L += ["", "## Combinés proposés", "",
+    L += [""] + _tes_mises(r, cc)
+    L += ["## Combinés proposés", "",
           f"_Au plus {cc['securite']['max_selections']} matchs par combiné, un seul pari par match, et un même match "
           f"dans {cc.get('max_combines_par_match', 2)} combinés au maximum (une seule surprise ne fait pas tout tomber). "
           "Pas de match à risque surprise dans le combiné sécurité. Probabilité d'un combiné = produit des "
@@ -256,8 +301,8 @@ def generer_markdown(r: dict, cfg: dict) -> str:
             L += _lignes_selections(c)
             L += ["", f"**{len(c['selections'])} matchs — cote totale : {co(c['cote_totale'])} — probabilité réelle "
                   f"estimée : {pc1(c['proba'])}** (environ 1 chance sur {max(1, round(1 / c['proba']))}).",
-                  f"> Mise conseillée : **{c.get('mise_conseillee') or 'petite'}**. À ne jouer qu'avec de l'argent "
-                  "qu'on accepte de perdre.", ""]
+                  f"Mise {eur(c['mise'])} → **{eur(c['gain_potentiel'])}** si les {len(c['selections'])} matchs passent. "
+                  "La plupart du temps, ces 5 € sont perdus : c'est le prix du ticket pour viser gros.", ""]
 
     L += ["## Récapitulatif par heure", "",
           "| Heure | Compétition | Match (division) | État | Favori (cote) | 1 / N / 2 | Cotes 1 / N / 2 | Meilleurs paris |",

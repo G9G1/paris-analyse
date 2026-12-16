@@ -202,9 +202,29 @@ def test_paris_conseilles_sources():
     p = {"match_id": 1, "match": "A - B", "heure": "20:00", "competition": "L1", "code": "1N", "libelle": "x",
          "famille": "Double chance", "proba": 0.8, "cote": 1.3, "etiquettes": ["SOLIDE", "SUSPECT"]}
     r = {"date": "2026-12-19", "matchs": [{"id": 1, "type": "championnat"}], "top_solides": [p], "top_value": [],
-         "combines": {"securite": {"selections": [p], "cote_totale": 1.3, "proba": 0.8}}}
+         "combines": {"securite": {"selections": [p], "cote_totale": 1.3, "proba": 0.8, "mise": 5.0}}}
     lst = paris_conseilles(r)
     assert len(lst) == 1 and lst[0]["sources"] == ["Top solides", "Combiné sécurité"]
     assert lst[0]["etiquettes"] == ["SOLIDE"]
     e = suivre_rapport(r, {1: {"statut": "FT", "score_90": (0, 0)}})
     assert e["paris"][0]["resultat"] == "gagne" and e["combines"][0]["resultat"] == "gagne"
+    assert e["combines"][0]["retour"] == pytest.approx(6.5)
+
+
+def test_bilan_en_euros():
+    sel = lambda i, cote: {"match_id": i, "match": f"M{i}", "heure": "21:00", "competition": "L1", "code": "1N",
+                           "libelle": "x", "famille": "Double chance", "proba": 0.7, "cote": cote, "etiquettes": []}
+    s = [sel(i, 2.0) for i in range(4)]
+    r = {"date": "2026-12-19", "matchs": [], "top_solides": [], "top_value": [], "combines": {
+        "securite": {"selections": s[:2], "cote_totale": 4.0, "proba": 0.49, "mise": 5.0},
+        "systeme": {"selections": s, "k": 3, "mise_unitaire": 1.25, "mise": 5.0, "proba_au_moins_k": 0.65}}}
+    # Match 0 perdu (2-0 pour l'extérieur), les autres gagnés
+    res = {0: {"statut": "FT", "score_90": (0, 2)}, **{i: {"statut": "FT", "score_90": (1, 0)} for i in (1, 2, 3)}}
+    e = suivre_rapport(r, res)
+    c = {x["type"]: x for x in e["combines"]}
+    assert c["securite"]["resultat"] == "perdu" and c["securite"]["retour"] == 0
+    # Système 3/4 avec un raté : une seule combinaison gagnante, 1,25 € × 2 × 2 × 2 = 10 €
+    assert c["systeme"]["resultat"] == "gagne" and c["systeme"]["retour"] == pytest.approx(10.0)
+    from paris.__main__ import charger_config
+    b = calculer_bilan([e], charger_config())
+    assert b["euros"] == {"mise": 10.0, "retour": 10.0, "net": 0.0, "seances": 1}
