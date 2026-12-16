@@ -1,0 +1,129 @@
+{
+ "jours": [
+  "2026-12-19"
+ ],
+ "total": {
+  "n": 10,
+  "gagnes": 8,
+  "taux": 0.8,
+  "attendu": 0.67578,
+  "roi": 0.2271
+ },
+ "categories": {
+  "etiquette": {
+   "SOLIDE": {
+    "n": 6,
+    "gagnes": 6,
+    "taux": 1.0,
+    "attendu": 0.7681333333333334,
+    "roi": 0.3228333333333333
+   },
+   "VALUE": {
+    "n": 6,
+    "gagnes": 4,
+    "taux": 0.6666666666666666,
+    "attendu": 0.6194666666666667,
+    "roi": 0.18616666666666662
+   }
+  },
+  "marche": {
+   "Buts (plus/moins)": {
+    "n": 4,
+    "gagnes": 4,
+    "taux": 1.0,
+    "attendu": 0.698725,
+    "roi": 0.49924999999999997
+   },
+   "Double chance": {
+    "n": 4,
+    "gagnes": 4,
+    "taux": 1.0,
+    "attendu": 0.73065,
+    "roi": 0.5685
+   },
+   "Les 2 équipes marquent": {
+    "n": 1,
+    "gagnes": 0,
+    "taux": 0.0,
+    "attendu": 0.4425,
+    "roi": -1.0
+   },
+   "Victoire sèche": {
+    "n": 1,
+    "gagnes": 0,
+    "taux": 0.0,
+    "attendu": 0.5978,
+    "roi": -1.0
+   }
+  },
+  "type": {
+   "championnat": {
+    "n": 7,
+    "gagnes": 5,
+    "taux": 0.7142857142857143,
+    "attendu": 0.6781142857142858,
+    "roi": 0.008142857142857103
+   },
+   "coupe": {
+    "n": 3,
+    "gagnes": 3,
+    "taux": 1.0,
+    "attendu": 0.6703333333333333,
+    "roi": 0.738
+   }
+  },
+  "competition": {
+   "Coupe de France": {
+    "n": 1,
+    "gagnes": 1,
+    "taux": 1.0,
+    "attendu": 0.7828,
+    "roi": 0.32699999999999996
+   },
+   "Coupe du Roi": {
+    "n": 2,
+    "gagnes": 2,
+    "taux": 1.0,
+    "attendu": 0.6141,
+    "roi": 0.9435
+   },
+   "LaLiga": {
+    "n": 1,
+    "gagnes": 1,
+    "taux": 1.0,
+    "attendu": 0.742,
+    "roi": 0.5529999999999999
+   },
+   "Ligue 1": {
+    "n": 3,
+    "gagnes": 2,
+    "taux": 0.6666666666666666,
+    "attendu": 0.6269333333333333,
+    "roi": -0.021000000000000057
+   },
+   "Serie A": {
+    "n": 3,
+    "gagnes": 2,
+    "taux": 0.6666666666666666,
+    "attendu": 0.7080000000000001,
+    "roi": -0.14433333333333334
+   }
+  }
+ },
+ "combines": {
+  "Combiné sécurité": {
+   "n": 1,
+   "gagnes": 1,
+   "attendu": 0.3343,
+   "taux": 1.0
+  },
+  "Combiné audacieux": {
+   "n": 1,
+   "gagnes": 0,
+   "attendu": 0.0756,
+   "taux": 0.0
+  }
+ },
+ "corrections": [],
+ "resume": "8/10 paris gagnés (80 %, prévu 68 %)"
+}

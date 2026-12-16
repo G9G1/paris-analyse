@@ -32,8 +32,8 @@ def test_passage_matin(cfg, dossier_exemples):
     assert "standings" not in endpoints  # plan gratuit
     assert "1500011" not in d["matchs"]  # MLS hors config : filtrée
     assert "1500010" in d["matchs"] and "1500010" not in d["predictions"]  # match reporté : pas d'appel
-    assert endpoints.count("predictions") == 9 and endpoints.count("odds") == 9
-    assert client.appels == 20
+    assert endpoints.count("predictions") == 10 and endpoints.count("odds") == 10
+    assert client.appels == 22  # sans mémoire : pas de recherche de division
     assert d["passages"][0]["mode"] == "matin"
     # Ordre de priorité : la Saudi Pro League (priorité 2) passe après la priorité 1
     preds = [p["fixture"] for e, p in session.appels if e == "predictions"]
@@ -46,7 +46,7 @@ def test_quota_atteint_arret_propre(cfg, dossier_exemples):
     assert len(d["predictions"]) == 2  # fixtures + blessés + 2 × (predictions + cotes)
     assert any("Budget du passage épuisé" in a for a in d["alertes"])
     r = analyser(d, cfg, MATIN)  # le rapport se génère quand même
-    assert r["nb_matchs"] == 10
+    assert r["nb_matchs"] == 11
 
 
 def test_passage_soir(cfg, dossier_exemples):
@@ -54,8 +54,8 @@ def test_passage_soir(cfg, dossier_exemples):
     d, session, client = passage(cfg, dossier_exemples, "soir", SOIR, donnees=d, budget=20)
     endpoints = [e for e, _ in session.appels]
     assert endpoints[:2] == ["fixtures", "injuries"]
-    # compos seulement pour le match de 18 h 30 (fenêtre de 90 min)
-    assert [p["fixture"] for e, p in session.appels if e == "fixtures/lineups"] == [1500006]
+    # compos seulement pour les matchs de 18 h 30 et 19 h (fenêtre de 90 min)
+    assert [p["fixture"] for e, p in session.appels if e == "fixtures/lineups"] == [1500006, 1500012]
     assert d["compos"]["1500006"][0]["formation"] == "4-3-3"
     assert d["matchs"]["1500001"]["fixture"]["status"]["short"] == "FT"
     assert [p["mode"] for p in d["passages"]] == ["matin", "soir"]
@@ -89,7 +89,7 @@ def test_etats_et_jouables(rapport):
 
 
 def test_coupe_sans_stats(rapport):
-    coupe = next(a for a in rapport["matchs"] if a["type"] == "coupe")
+    coupe = next(a for a in rapport["matchs"] if a["id"] == 1500009)
     assert coupe["buts_attendus"] is None
     assert {m["code"] for m in coupe["marches"]} == {"1", "N", "2", "1N", "12", "N2"}
     assert not any("VALUE" in m["etiquettes"] for m in coupe["marches"])
@@ -120,17 +120,46 @@ def test_tops(rapport, cfg):
 
 
 def test_combines(rapport, cfg):
-    for nom in ("securite", "audacieux"):
+    for nom in ("securite", "audacieux", "gros_coup"):
         c = rapport["combines"][nom]
         assert c is not None, nom
         bornes = cfg["combines"][nom]
         assert bornes["cote_min"] <= c["cote_totale"] <= bornes["cote_max"]
+        assert len(c["selections"]) <= bornes["max_selections"]
         ids = [s["match_id"] for s in c["selections"]]
         assert len(ids) == len(set(ids))
         produit = 1.0
         for s in c["selections"]:
             produit *= s["proba"]
         assert c["proba"] == pytest.approx(produit, abs=1e-3)
+    assert len(rapport["combines"]["securite"]["selections"]) <= 5
+    assert len(rapport["combines"]["gros_coup"]["selections"]) >= 8
+    # Comparaison "et sur 10 matchs ?" affichée pour les combinés courts
+    comp = rapport["combines"]["securite"]["comparaison"]
+    assert comp["nb_matchs"] == 10 and comp["proba"] < rapport["combines"]["securite"]["proba"]
+
+
+def test_un_match_dans_deux_combines_au_plus(rapport):
+    from collections import Counter
+    usage = Counter(s["match_id"] for nom in ("securite", "systeme", "audacieux")
+                    for s in (rapport["combines"][nom] or {}).get("selections", []))
+    assert usage and max(usage.values()) <= 2
+
+
+def test_systeme_gagnant_avec_un_rate(rapport):
+    s = rapport["combines"]["systeme"]
+    assert s is not None and s["format"] in ("3/4", "4/5")
+    assert s["gain_un_rate_min"] >= s["mise_totale"]
+    assert s["nb_combinaisons"] == len(s["selections"])  # k = n - 1
+
+
+def test_evaluer_systeme_calcul_exact():
+    from paris.analyse import evaluer_systeme
+    sel = [{"cote": 2.0, "proba": 0.5, "heure": "20:00"} for _ in range(4)]
+    s = evaluer_systeme(sel, 3, 1.0)
+    assert s["mise_totale"] == 4 and s["gain_tout_passe"] == 32 and s["gain_un_rate_min"] == 8
+    assert s["proba_au_moins_k"] == pytest.approx(5 / 16)  # 4 issues à 3 bons + 1 à 4 bons
+    assert s["esperance"] == pytest.approx((4 / 16 * 8 + 1 / 16 * 32) / 4 - 1)
 
 
 def test_suspect_exclu_des_tops_et_combines(cfg):
@@ -141,7 +170,7 @@ def test_suspect_exclu_des_tops_et_combines(cfg):
                  "competition": "Test", "marches": [marche("1N", 0.95, 1.40, 0.70, ["SOLIDE", "VALUE", "SUSPECT"])]}
                 for i in range(6)]
     assert top_solides(analyses, cfg) == []
-    assert combines(analyses, cfg) == {"securite": None, "audacieux": None}
+    assert all(c is None for c in combines(analyses, cfg).values())
 
 
 def test_stats_de_coupe_trop_courtes_pas_de_poisson(cfg, dossier_exemples):
@@ -177,6 +206,11 @@ def test_mode_auto():
     assert choisir_mode_auto(datetime(2026, 12, 19, 9, 35, tzinfo=PARIS), fait) is None  # 2e cron (heure d'été)
     assert choisir_mode_auto(datetime(2026, 12, 19, 17, 5, tzinfo=PARIS), fait) is None
     assert choisir_mode_auto(datetime(2026, 12, 19, 18, 10, tzinfo=PARIS), fait) == "soir"
+    soir = {"passages": [{"mode": "matin"}, {"mode": "soir"}]}
+    assert choisir_mode_auto(datetime(2026, 12, 19, 19, 20, tzinfo=PARIS), soir) is None  # cron tardif en hiver
+    assert choisir_mode_auto(datetime(2026, 12, 19, 20, 20, tzinfo=PARIS), soir) == "tardif"
+    tout = {"passages": [{"mode": "matin"}, {"mode": "soir"}, {"mode": "tardif"}]}
+    assert choisir_mode_auto(datetime(2026, 12, 19, 21, 20, tzinfo=PARIS), tout) is None
 
 
 def test_sans_cle_api(monkeypatch, capsys):

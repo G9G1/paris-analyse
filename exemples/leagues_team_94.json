@@ -1,0 +1,37 @@
+{
+ "get": "leagues",
+ "parameters": {
+  "team": "94",
+  "current": "true"
+ },
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "league": {
+    "id": 61,
+    "name": "Ligue 1",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "France"
+   }
+  },
+  {
+   "league": {
+    "id": 66,
+    "name": "Coupe de France",
+    "type": "Cup",
+    "logo": ""
+   },
+   "country": {
+    "name": "France"
+   }
+  }
+ ]
+}

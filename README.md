@@ -48,9 +48,11 @@ gh secret set API_FOOTBALL_KEY --repo G9G1/paris-analyse
 
 ### Automatiquement
 Le workflow `.github/workflows/analyse.yml` tourne tout seul :
-- **vers 8 h 30 (Paris)** : passage complet (budget 75 requêtes) ;
-- **vers 18 h (Paris)** : mise à jour (budget 20 requêtes) : statuts des matchs, derniers blessés,
-  compos officielles des matchs qui commencent dans les 90 minutes, cotes rafraîchies.
+- **vers 8 h 30 (Paris)** : résultats de la veille (suivi, `history/`) puis passage complet (budget 65 requêtes) ;
+- **vers 18 h (Paris)** : mise à jour (budget 15 requêtes) : statuts des matchs, derniers blessés,
+  compos officielles des matchs qui commencent dans les 90 minutes, cotes rafraîchies ;
+- **vers 20 h 15 (Paris)** : mise à jour « tardive » (budget 15) : compos des matchs de 20 h 45 / 21 h,
+  indispensables pour repérer une rotation en coupe.
 
 Les cron GitHub sont en UTC : chaque passage est programmé deux fois (heure d'été / d'hiver) et le
 script ne s'exécute qu'à la bonne heure de Paris, une seule fois par jour. GitHub peut retarder
@@ -58,7 +60,8 @@ les tâches planifiées de quelques minutes à une demi-heure.
 
 ### À la main sur GitHub
 Onglet **Actions** → **Analyse des matchs** → **Run workflow**, puis choisir le mode :
-`matin`, `soir`, `verifier` (contrôle des IDs de compétitions, 1 requête) ou `dry-run` (exemple sans clé).
+`matin`, `soir`, `tardif`, `suivi` (seulement les résultats des jours précédents), `verifier`
+(contrôle des IDs de compétitions, 1 requête) ou `dry-run` (exemple sans clé).
 
 Ou en ligne de commande :
 
@@ -85,9 +88,10 @@ collectées (`data/AAAA-MM-JJ.json`), sans consommer de quota :
 ```powershell
 .\.venv\Scripts\python.exe -m paris --dry-run --mode matin
 .\.venv\Scripts\python.exe -m paris --dry-run --mode soir
+.\.venv\Scripts\python.exe -m paris --dry-run --mode suivi
 ```
 Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) et écrit
-`reports/exemple/2026-12-19.md`.
+`reports/exemple/2026-12-19.md`, puis règle ses paris avec des scores fictifs (`history/exemple/bilan.md`).
 
 ### Tests
 ```powershell
@@ -104,12 +108,38 @@ Il tourne sur les réponses d'API d'exemple de `exemples/` (données fictives) e
    (marge du bookmaker retirée). Les paris **SUSPECT** (plus de 20 points d'écart avec le marché,
    dans un sens ou dans l'autre : presque toujours un manque de données) sont exclus des tops et
    des combinés, mais restent visibles dans la fiche du match.
-4. **Combinés** : un combiné **sécurité** (cote 3 à 5, le plus probable) et un combiné **audacieux**
-   (cote 15 à 30, meilleure espérance), jamais deux paris sur le même match, avec leur probabilité
-   estimée (produit des probabilités).
-5. **Récapitulatif par heure** : compétition, favori, probabilités 1/N/2, cotes moyennes, meilleurs paris.
-6. **Détail par match** : forme, bilan de la saison, H2H, absents, compos (si publiées), buts attendus
-   et tableau de tous les marchés (notre proba, cote moyenne, proba de la cote, écart, étiquette).
+4. **Combinés** (jamais deux paris sur le même match, probabilité réelle = produit des probabilités) :
+   - **sécurité** : cote 3 à 5, le plus probable, **5 matchs maximum**, sans match à risque surprise ;
+   - **système** (3/4 ou 4/5) : choisi pour rester **gagnant avec un match raté**, avec la mise totale à prévoir ;
+   - **audacieux** : cote 15 à 30, meilleure espérance, 5 matchs maximum ;
+   - **🎰 gros coup** : 8 à 10 matchs pour viser un gros gain, avec sa (faible) probabilité réelle et
+     une petite mise conseillée.
+   Un même match ne figure jamais dans plus de 2 combinés (sauf le gros coup). Chaque combiné court
+   affiche aussi ce que donnerait le même niveau de risque sur 10 matchs.
+5. **Récapitulatif par heure** : compétition, division de chaque équipe (D1, D2…), favori (cote la
+   plus basse), probabilités 1/N/2, cotes moyennes, meilleurs paris.
+6. **Détail par match** : division, forme, bilan de la saison, H2H, absents, compos (si publiées) et
+   rotation, buts attendus, avertissements, tableau de tous les marchés.
+
+### Règles tirées des paris perdus
+- **Coupes** : quand le favori affronte une équipe de division inférieure, « risque surprise » :
+  -10 points sur sa victoire s'il joue chez le petit (-5 s'il reçoit), avertissement
+  « ⚠️ Match de Coupe : rotation probable », jamais de victoire sèche du favori à l'extérieur
+  (🔒 : on propose « favori ou nul » ou un marché de buts), et pas de place dans le combiné sécurité.
+  Ce malus ne crée jamais de VALUE sur l'outsider. Coupe serrée : seulement les doubles chances.
+- **Rotation** : quand les compos sont sorties, chaque titulaire est comparé au onze habituel
+  (titulaires les plus fréquents des derniers matchs de championnat connus).
+- **t. rég** : un match de coupe nul à la 90e est un **NUL**, même si une équipe se qualifie ensuite.
+- **Favori** : toujours l'équipe à la cote la plus basse, jamais la « grosse » équipe sur le papier.
+
+### Suivi des résultats (`history/`)
+Chaque matin, les paris conseillés de la veille (tops + combinés) sont réglés sur le **score à 90 min** :
+`history/AAAA-MM-JJ.json`. `history/bilan.md` donne le taux de réussite par étiquette (SOLIDE, VALUE),
+par type de pari (victoire sèche, double chance, buts…), par compétition, en coupe / championnat,
+et pour chaque combiné. Si une catégorie réussit moins que prévu (≥ 30 paris, plus de 5 points sous la
+prévision), c'est signalé en haut du rapport et ses probabilités sont baissées (facteur réel / prévu,
+au moins 0,80). `history/equipes.json` et `history/compos.json` mémorisent la division de chaque équipe
+et les compos passées.
 
 Repères :
 - **t. rég** = temps réglementaire : 90 min + arrêts de jeu, **sans prolongation ni tirs au but**
@@ -128,7 +158,9 @@ Tout est modifiable sans toucher au code :
 - `budget` : requêtes par passage ;
 - `modele` : poids du Poisson vs predictions, lissage, malus d'absence, joueurs clés ;
 - `seuils` : SOLIDE, VALUE, match serré, cote minimale ;
-- `combines` : fourchettes de cotes et nombre de sélections.
+- `combines` : fourchettes de cotes, nombre de sélections, système, gros coup ;
+- `coupes` : malus du risque surprise, seuil de rotation ; `divisions` : niveau de chaque championnat ;
+- `suivi` : nombre de paris et écart à partir desquels une catégorie est jugée sous-performante.
 
 ## 6. Méthode
 
@@ -150,9 +182,11 @@ Tout est modifiable sans toucher au code :
   `x-ratelimit-requests-remaining`, fait une pause de 6,5 s entre deux appels et s'arrête proprement.
 - La **saison en cours est refusée** pour `standings` et pour `odds?league=…&season=…` :
   le script lit donc les stats de saison dans `predictions` et demande les cotes match par match
-  (`odds?fixture=ID`). Coût : environ 2 requêtes par match, soit ~35 matchs analysés par matin
-  (priorité 1 d'abord).
-- `fixtures?ids=…` est refusé : les compos du soir viennent de `fixtures/lineups?fixture=ID`.
+  (`odds?fixture=ID`). Coût : environ 2 requêtes par match, soit ~30 matchs analysés par matin
+  (priorité 1 d'abord), plus 1 requête par équipe de coupe dont la division est inconnue.
+- `fixtures?ids=…` et `fixtures?team=…&last=5` sont refusés : les compos viennent de
+  `fixtures/lineups?fixture=ID`, et les derniers matchs de chaque équipe sont mémorisés à partir des
+  matchs de chaque jour (le onze habituel devient fiable après une à deux semaines de fonctionnement).
 - Sans classement complet, le rang et les points ne s'affichent pas, et la moyenne de buts de la
   ligue est une valeur par défaut (réglable par compétition dans `config.yaml`).
 - Avec un plan payant, mettre `plan_gratuit: false` : le script utilise alors `standings` et les cotes
@@ -161,10 +195,11 @@ Tout est modifiable sans toucher au code :
 ## Structure
 
 ```
-paris/            code (api, collecte, modele, cotes, analyse, rapport)
+paris/            code (api, collecte, modele, cotes, analyse, rapport, memoire, suivi)
 exemples/         réponses d'API d'exemple + générateur (dry-run, tests)
 tests/            tests pytest
 reports/          rapports quotidiens (.md + .json)
-data/             données brutes du jour (réutilisées par le passage du soir)
+data/             données brutes du jour (réutilisées par les passages du soir)
+history/          résultats des paris conseillés, bilan, mémoire des équipes et des compos
 config.yaml       réglages
 ```

@@ -1,0 +1,359 @@
+{
+ "get": "predictions",
+ "parameters": {
+  "fixture": "1500012"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "predictions": {
+    "winner": {
+     "id": 5301,
+     "name": "Ourense CF",
+     "comment": "Win or draw"
+    },
+    "win_or_draw": true,
+    "under_over": "-3.5",
+    "goals": {
+     "home": "-2.5",
+     "away": "-1.5"
+    },
+    "advice": "Double chance : Ourense CF or draw",
+    "percent": {
+     "home": "15%",
+     "draw": "25%",
+     "away": "60%"
+    }
+   },
+   "league": {
+    "id": 143,
+    "name": "Copa del Rey",
+    "country": "Spain",
+    "season": 2026
+   },
+   "teams": {
+    "home": {
+     "id": 5301,
+     "name": "Ourense CF",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "53%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 8,
+        "average": "1.6"
+       },
+       "against": {
+        "total": 4,
+        "average": "0.8"
+       }
+      }
+     },
+     "league": {
+      "form": "WW",
+      "fixtures": {
+       "played": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "wins": {
+        "home": 1,
+        "away": 1,
+        "total": 2
+       },
+       "draws": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "loses": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 2,
+         "away": 1,
+         "total": 3
+        },
+        "average": {
+         "home": "2.0",
+         "away": "1.0",
+         "total": "1.5"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 0,
+         "away": 1,
+         "total": 1
+        },
+        "average": {
+         "home": "0.0",
+         "away": "1.0",
+         "total": "0.5"
+        }
+       }
+      }
+     }
+    },
+    "away": {
+     "id": 530,
+     "name": "Atletico Madrid",
+     "logo": "",
+     "last_5": {
+      "played": 5,
+      "form": "34%",
+      "att": "60%",
+      "def": "50%",
+      "goals": {
+       "for": {
+        "total": 10,
+        "average": "2.0"
+       },
+       "against": {
+        "total": 4,
+        "average": "0.8"
+       }
+      }
+     },
+     "league": {
+      "form": "W",
+      "fixtures": {
+       "played": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       },
+       "wins": {
+        "home": 0,
+        "away": 1,
+        "total": 1
+       },
+       "draws": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       },
+       "loses": {
+        "home": 0,
+        "away": 0,
+        "total": 0
+       }
+      },
+      "goals": {
+       "for": {
+        "total": {
+         "home": 0,
+         "away": 3,
+         "total": 3
+        },
+        "average": {
+         "home": "0.0",
+         "away": "3.0",
+         "total": "3.0"
+        }
+       },
+       "against": {
+        "total": {
+         "home": 0,
+         "away": 0,
+         "total": 0
+        },
+        "average": {
+         "home": "0.0",
+         "away": "0.0",
+         "total": "0.0"
+        }
+       }
+      }
+     }
+    }
+   },
+   "comparison": {
+    "form": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "att": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "def": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "poisson_distribution": {
+     "home": "60%",
+     "away": "40%"
+    },
+    "h2h": {
+     "home": "55%",
+     "away": "45%"
+    },
+    "goals": {
+     "home": "58%",
+     "away": "42%"
+    },
+    "total": {
+     "home": "58.0%",
+     "away": "42.0%"
+    }
+   },
+   "h2h": [
+    {
+     "fixture": {
+      "id": 1400120,
+      "date": "2026-03-10T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 143,
+      "name": "Copa del Rey",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 5301,
+       "name": "Ourense CF"
+      },
+      "away": {
+       "id": 530,
+       "name": "Atletico Madrid"
+      }
+     },
+     "goals": {
+      "home": 1,
+      "away": 0
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400121,
+      "date": "2026-04-11T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 143,
+      "name": "Copa del Rey",
+      "season": 2026
+     },
+     "teams": {
+      "home": {
+       "id": 530,
+       "name": "Atletico Madrid"
+      },
+      "away": {
+       "id": 5301,
+       "name": "Ourense CF"
+      }
+     },
+     "goals": {
+      "home": 2,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400122,
+      "date": "2025-05-12T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 143,
+      "name": "Copa del Rey",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 5301,
+       "name": "Ourense CF"
+      },
+      "away": {
+       "id": 530,
+       "name": "Atletico Madrid"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 2
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400123,
+      "date": "2025-06-13T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 143,
+      "name": "Copa del Rey",
+      "season": 2025
+     },
+     "teams": {
+      "home": {
+       "id": 530,
+       "name": "Atletico Madrid"
+      },
+      "away": {
+       "id": 5301,
+       "name": "Ourense CF"
+      }
+     },
+     "goals": {
+      "home": 0,
+      "away": 1
+     }
+    },
+    {
+     "fixture": {
+      "id": 1400124,
+      "date": "2024-07-14T19:00:00+00:00",
+      "status": {
+       "short": "FT"
+      }
+     },
+     "league": {
+      "id": 143,
+      "name": "Copa del Rey",
+      "season": 2024
+     },
+     "teams": {
+      "home": {
+       "id": 5301,
+       "name": "Ourense CF"
+      },
+      "away": {
+       "id": 530,
+       "name": "Atletico Madrid"
+      }
+     },
+     "goals": {
+      "home": 3,
+      "away": 2
+     }
+    }
+   ]
+  }
+ ]
+}

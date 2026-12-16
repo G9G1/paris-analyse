@@ -5,7 +5,7 @@
   "timezone": "Europe/Paris"
  },
  "errors": [],
- "results": 11,
+ "results": 12,
  "paging": {
   "current": 1,
   "total": 1
@@ -754,6 +754,76 @@
     "away": {
      "id": 1595,
      "name": "Seattle Sounders",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": null,
+    "away": null
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": null,
+     "away": null
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500012,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T19:00:00+01:00",
+    "timestamp": 1797703200,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Not Started",
+     "short": "NS",
+     "elapsed": null,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 143,
+    "name": "Copa del Rey",
+    "country": "Spain",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Round of 32",
+    "standings": false
+   },
+   "teams": {
+    "home": {
+     "id": 5301,
+     "name": "Ourense CF",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 530,
+     "name": "Atletico Madrid",
      "logo": "",
      "winner": null
     }

@@ -5,8 +5,9 @@ de faire tourner toute la chaîne (y compris la gestion du quota) sans clé API.
 
 Fichiers lus dans exemples/ :
     fixtures.json (1er appel) puis fixtures_soir.json (appels suivants, si présent)
+    fixtures_<date>.json (autre jour), fixtures_final.json (mode final)
     predictions_<id>.json, odds_<id>.json, lineups_<id>.json, injuries.json,
-    standings_<ligue>.json, odds_ligue_<ligue>.json, leagues.json
+    standings_<ligue>.json, odds_ligue_<ligue>.json, leagues.json, leagues_team_<équipe>.json
 Un fichier absent = réponse vide (comme l'API quand elle n'a pas de données).
 """
 
@@ -31,11 +32,15 @@ class ReponseExemple:
 
 
 class SessionExemple:
-    def __init__(self, dossier: Path, quota_jour: int = 100, soir: bool = False):
+    """soir=True : les matchs du jour viennent de fixtures_soir.json (statuts à jour) ;
+    final=True : de fixtures_final.json (tous terminés, pour le suivi des résultats)."""
+
+    def __init__(self, dossier: Path, quota_jour: int = 100, soir: bool = False, final: bool = False):
         self.dossier = Path(dossier)
         self.restant = quota_jour
         # Le passage du soir relit les matchs : statuts à jour dans fixtures_soir.json.
         self.nb_fixtures = 1 if soir else 0
+        self.final = final
         self.appels: list[tuple[str, dict]] = []
         self.date = json.loads((self.dossier / "fixtures.json").read_text(encoding="utf-8"))["parameters"]["date"]
 
@@ -47,6 +52,10 @@ class SessionExemple:
 
     def _fichier(self, endpoint: str, p: dict) -> str:
         if endpoint == "fixtures":
+            if p.get("date") and p["date"] != self.date:
+                return f"fixtures_{p['date']}.json"  # autre jour (résultats de la veille)
+            if self.final:
+                return "fixtures_final.json"
             self.nb_fixtures += 1
             if self.nb_fixtures > 1 and (self.dossier / "fixtures_soir.json").exists():
                 return "fixtures_soir.json"
@@ -59,6 +68,8 @@ class SessionExemple:
             return f"predictions_{p['fixture']}.json"
         if endpoint == "standings":
             return f"standings_{p['league']}.json"
+        if endpoint == "leagues" and "team" in p:
+            return f"leagues_team_{p['team']}.json"
         return f"{endpoint}.json"  # injuries, leagues, status
 
     def get(self, url: str, headers: dict | None = None, params: dict | None = None, timeout: float | None = None):

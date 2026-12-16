@@ -1,0 +1,316 @@
+{
+ "get": "odds",
+ "parameters": {
+  "fixture": "1500012"
+ },
+ "errors": [],
+ "results": 1,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "league": {
+    "id": 143,
+    "season": 2026
+   },
+   "fixture": {
+    "id": 1500012,
+    "timezone": "UTC",
+    "date": "2026-12-19T19:00:00+01:00"
+   },
+   "update": "2026-12-19T06:00:00+00:00",
+   "bookmakers": [
+    {
+     "id": 8,
+     "name": "Bet365",
+     "bets": [
+      {
+       "id": 1,
+       "name": "Match Winner",
+       "values": [
+        {
+         "value": "Home",
+         "odd": "6.18"
+        },
+        {
+         "value": "Draw",
+         "odd": "4.47"
+        },
+        {
+         "value": "Away",
+         "odd": "1.52"
+        }
+       ]
+      },
+      {
+       "id": 5,
+       "name": "Goals Over/Under",
+       "values": [
+        {
+         "value": "Over 1.5",
+         "odd": "1.23"
+        },
+        {
+         "value": "Under 1.5",
+         "odd": "3.90"
+        },
+        {
+         "value": "Over 2.5",
+         "odd": "1.88"
+        },
+        {
+         "value": "Under 2.5",
+         "odd": "1.95"
+        },
+        {
+         "value": "Over 3.5",
+         "odd": "3.34"
+        },
+        {
+         "value": "Under 3.5",
+         "odd": "1.32"
+        }
+       ]
+      },
+      {
+       "id": 8,
+       "name": "Both Teams Score",
+       "values": [
+        {
+         "value": "Yes",
+         "odd": "2.04"
+        },
+        {
+         "value": "No",
+         "odd": "1.82"
+        }
+       ]
+      },
+      {
+       "id": 12,
+       "name": "Double Chance",
+       "values": [
+        {
+         "value": "Home/Draw",
+         "odd": "2.54"
+        },
+        {
+         "value": "Home/Away",
+         "odd": "1.22"
+        },
+        {
+         "value": "Draw/Away",
+         "odd": "1.11"
+        }
+       ]
+      },
+      {
+       "id": 6,
+       "name": "Goals Over/Under First Half",
+       "values": [
+        {
+         "value": "Over 0.5",
+         "odd": "1.40"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "Pinnacle",
+     "bets": [
+      {
+       "id": 1,
+       "name": "Match Winner",
+       "values": [
+        {
+         "value": "Home",
+         "odd": "6.22"
+        },
+        {
+         "value": "Draw",
+         "odd": "4.44"
+        },
+        {
+         "value": "Away",
+         "odd": "1.47"
+        }
+       ]
+      },
+      {
+       "id": 5,
+       "name": "Goals Over/Under",
+       "values": [
+        {
+         "value": "Over 1.5",
+         "odd": "1.28"
+        },
+        {
+         "value": "Under 1.5",
+         "odd": "3.87"
+        },
+        {
+         "value": "Over 2.5",
+         "odd": "1.82"
+        },
+        {
+         "value": "Under 2.5",
+         "odd": "1.96"
+        },
+        {
+         "value": "Over 3.5",
+         "odd": "3.25"
+        },
+        {
+         "value": "Under 3.5",
+         "odd": "1.32"
+        }
+       ]
+      },
+      {
+       "id": 8,
+       "name": "Both Teams Score",
+       "values": [
+        {
+         "value": "Yes",
+         "odd": "2.03"
+        },
+        {
+         "value": "No",
+         "odd": "1.76"
+        }
+       ]
+      },
+      {
+       "id": 12,
+       "name": "Double Chance",
+       "values": [
+        {
+         "value": "Home/Draw",
+         "odd": "2.50"
+        },
+        {
+         "value": "Home/Away",
+         "odd": "1.23"
+        },
+        {
+         "value": "Draw/Away",
+         "odd": "1.09"
+        }
+       ]
+      },
+      {
+       "id": 6,
+       "name": "Goals Over/Under First Half",
+       "values": [
+        {
+         "value": "Over 0.5",
+         "odd": "1.40"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "name": "1xBet",
+     "bets": [
+      {
+       "id": 1,
+       "name": "Match Winner",
+       "values": [
+        {
+         "value": "Home",
+         "odd": "6.42"
+        },
+        {
+         "value": "Draw",
+         "odd": "4.39"
+        },
+        {
+         "value": "Away",
+         "odd": "1.54"
+        }
+       ]
+      },
+      {
+       "id": 5,
+       "name": "Goals Over/Under",
+       "values": [
+        {
+         "value": "Over 1.5",
+         "odd": "1.28"
+        },
+        {
+         "value": "Under 1.5",
+         "odd": "3.78"
+        },
+        {
+         "value": "Over 2.5",
+         "odd": "1.83"
+        },
+        {
+         "value": "Under 2.5",
+         "odd": "1.98"
+        },
+        {
+         "value": "Over 3.5",
+         "odd": "3.25"
+        },
+        {
+         "value": "Under 3.5",
+         "odd": "1.35"
+        }
+       ]
+      },
+      {
+       "id": 8,
+       "name": "Both Teams Score",
+       "values": [
+        {
+         "value": "Yes",
+         "odd": "2.04"
+        },
+        {
+         "value": "No",
+         "odd": "1.82"
+        }
+       ]
+      },
+      {
+       "id": 12,
+       "name": "Double Chance",
+       "values": [
+        {
+         "value": "Home/Draw",
+         "odd": "2.63"
+        },
+        {
+         "value": "Home/Away",
+         "odd": "1.23"
+        },
+        {
+         "value": "Draw/Away",
+         "odd": "1.12"
+        }
+       ]
+      },
+      {
+       "id": 6,
+       "name": "Goals Over/Under First Half",
+       "values": [
+        {
+         "value": "Over 0.5",
+         "odd": "1.40"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

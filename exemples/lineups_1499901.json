@@ -1,0 +1,246 @@
+{
+ "get": "fixtures/lineups",
+ "parameters": {
+  "fixture": "1499901"
+ },
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "team": {
+    "id": 530,
+    "name": "Atletico Madrid",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Atletico Madrid",
+    "photo": ""
+   },
+   "formation": "4-4-2",
+   "startXI": [
+    {
+     "player": {
+      "id": 101,
+      "name": "Oblak",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 102,
+      "name": "Llorente",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 103,
+      "name": "Le Normand",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 104,
+      "name": "Giménez",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 105,
+      "name": "Hancko",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 106,
+      "name": "Koke",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 107,
+      "name": "Barrios",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 108,
+      "name": "Simeone",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 109,
+      "name": "Baena",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 110,
+      "name": "Griezmann",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 111,
+      "name": "Julián Álvarez",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  },
+  {
+   "team": {
+    "id": 536,
+    "name": "Sevilla",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Sevilla",
+    "photo": ""
+   },
+   "formation": "4-3-3",
+   "startXI": [
+    {
+     "player": {
+      "id": 301,
+      "name": "Joueur Sevilla 1",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 302,
+      "name": "Joueur Sevilla 2",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 303,
+      "name": "Joueur Sevilla 3",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 304,
+      "name": "Joueur Sevilla 4",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 305,
+      "name": "Joueur Sevilla 5",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 306,
+      "name": "Joueur Sevilla 6",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 307,
+      "name": "Joueur Sevilla 7",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 308,
+      "name": "Joueur Sevilla 8",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 309,
+      "name": "Joueur Sevilla 9",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 310,
+      "name": "Joueur Sevilla 10",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 311,
+      "name": "Joueur Sevilla 11",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  }
+ ]
+}

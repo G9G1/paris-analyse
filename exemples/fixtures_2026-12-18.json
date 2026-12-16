@@ -1,0 +1,155 @@
+{
+ "get": "fixtures",
+ "parameters": {
+  "date": "2026-12-18",
+  "timezone": "Europe/Paris"
+ },
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "fixture": {
+    "id": 1499901,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-18T20:00:00+01:00",
+    "timestamp": 1797706800,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "La Liga",
+    "country": "Spain",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 16",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 530,
+     "name": "Atletico Madrid",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 536,
+     "name": "Sevilla",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 0
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 2,
+     "away": 0
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1499902,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-18T20:00:00+01:00",
+    "timestamp": 1797706800,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 435,
+    "name": "Primera División RFEF - Group 1",
+    "country": "Spain",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 16",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 5302,
+     "name": "Pontevedra",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 5301,
+     "name": "Ourense CF",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 0,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 0,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  }
+ ]
+}

@@ -19,8 +19,10 @@ LIGUES = {
     61: ("Ligue 1", "France"), 62: ("Ligue 2", "France"), 39: ("Premier League", "England"),
     140: ("La Liga", "Spain"), 135: ("Serie A", "Italy"), 78: ("Bundesliga", "Germany"),
     66: ("Coupe de France", "France"), 136: ("Serie B", "Italy"), 307: ("Pro League", "Saudi-Arabia"),
+    143: ("Copa del Rey", "Spain"), 435: ("Primera División RFEF - Group 1", "Spain"),
     253: ("Major League Soccer", "USA"),  # hors config : doit être filtrée
 }
+COUPES = {66, 143}
 
 # Équipe : (id, nom, (j_dom, bp_dom, bc_dom), (j_ext, bp_ext, bc_ext), forme saison, last_5 (bp, bc))
 EQ = {
@@ -46,6 +48,11 @@ EQ = {
     "FAY": (2944, "Al-Fayha", (8, 15, 13), (7, 5, 11), "LLDWDLDDLL", (10, 7)),
     "LAG": (1605, "Los Angeles Galaxy", (8, 12, 10), (8, 9, 12), "WDLWD", (6, 7)),
     "SEA": (1595, "Seattle Sounders", (8, 13, 8), (8, 10, 11), "DWLWD", (7, 6)),
+    # Coupe du Roi : Ourense (3e division) reçoit l'Atlético (favori, D1)
+    "OUR": (5301, "Ourense CF", (1, 2, 0), (1, 1, 1), "WW", (8, 4)),
+    "ATM": (530, "Atletico Madrid", (0, 0, 0), (1, 3, 0), "W", (10, 4)),
+    "SEV": (536, "Sevilla", (8, 10, 9), (8, 8, 11), "DLWDL", (6, 7)),
+    "PON": (5302, "Pontevedra", (8, 9, 9), (8, 7, 10), "DWLDL", (5, 6)),
 }
 
 # (id, ligue, heure, dom, ext, tour, statut matin, statut soir, score soir, % predictions)
@@ -61,10 +68,22 @@ MATCHS = [
     (1500009, 66, "21:00", "REN", "BRE", "Round of 64", "NS", "NS", None, ("50%", "50%", "0%")),
     (1500010, 136, "14:00", "SAM", "BAR", "Regular Season - 17", "PST", "PST", None, ("40%", "35%", "25%")),
     (1500011, 253, "20:00", "LAG", "SEA", "Regular Season - 30", "NS", "NS", None, ("45%", "25%", "30%")),
+    (1500012, 143, "19:00", "OUR", "ATM", "Round of 32", "NS", "NS", None, ("15%", "25%", "60%")),
 ]
 
+# Scores finaux (suivi des résultats) : (statut, score à 90 min, score final).
+# Rennes - Brest : 1-1 à la 90e puis 2-1 en prolongation -> pour un pari "t. rég", c'est un NUL.
+FINAL = {1500001: ("FT", (2, 0), (2, 0)), 1500002: ("FT", (1, 1), (1, 1)), 1500003: ("FT", (4, 1), (4, 1)),
+         1500004: ("FT", (3, 1), (3, 1)), 1500005: ("FT", (0, 1), (0, 1)), 1500006: ("FT", (3, 0), (3, 0)),
+         1500007: ("FT", (1, 1), (1, 1)), 1500008: ("FT", (2, 1), (2, 1)), 1500009: ("AET", (1, 1), (2, 1)),
+         1500010: ("PST", None, None), 1500011: ("FT", (2, 2), (2, 2)), 1500012: ("FT", (1, 0), (1, 0))}
+
+# Matchs de championnat de la veille (18/12) : nourrissent la mémoire des équipes
+# (division, onze habituel) pour repérer la rotation de l'Atlético en coupe.
+VEILLE = [(1499901, 140, "ATM", "SEV", (2, 0)), (1499902, 435, "PON", "OUR", (0, 1))]
+
 STATUT_LONG = {"NS": "Not Started", "FT": "Match Finished", "1H": "First Half", "2H": "Second Half",
-               "PST": "Match Postponed"}
+               "PST": "Match Postponed", "AET": "Match Finished After Extra Time"}
 
 
 def enveloppe(get: str, parametres: dict, reponse: list) -> dict:
@@ -72,26 +91,30 @@ def enveloppe(get: str, parametres: dict, reponse: list) -> dict:
             "paging": {"current": 1, "total": 1}, "response": reponse}
 
 
-def fixture(m: tuple, soir: bool) -> dict:
+def fixture(m: tuple, soir: bool, final: bool = False, jour: str = DATE) -> dict:
     fid, lid, heure, d, e, tour, st_m, st_s, score, _ = m
     st = st_s if soir else st_m
     h, mi = map(int, heure.split(":"))
     ts = 1797638400 + (h - 1) * 3600 + mi * 60  # 19/12/2026 00:00 UTC + heure Paris (UTC+1)
     buts = score if (soir and score) else (None, None)
+    ft = (None, None)
+    if final:
+        st, ft, fin = FINAL[fid]
+        ft, buts = ft or (None, None), fin or (None, None)
     return {
         "fixture": {"id": fid, "referee": None, "timezone": "Europe/Paris",
-                    "date": f"{DATE}T{heure}:00+01:00", "timestamp": ts,
+                    "date": f"{jour}T{heure}:00+01:00", "timestamp": ts,
                     "periods": {"first": None, "second": None},
                     "venue": {"id": None, "name": None, "city": None},
                     "status": {"long": STATUT_LONG[st], "short": st,
                                "elapsed": 90 if st == "FT" else (60 if st == "2H" else (20 if st == "1H" else None)),
                                "extra": None}},
         "league": {"id": lid, "name": LIGUES[lid][0], "country": LIGUES[lid][1], "logo": "", "flag": "",
-                   "season": 2026, "round": tour, "standings": lid != 66},
+                   "season": 2026, "round": tour, "standings": lid not in COUPES},
         "teams": {"home": {"id": EQ[d][0], "name": EQ[d][1], "logo": "", "winner": None},
                   "away": {"id": EQ[e][0], "name": EQ[e][1], "logo": "", "winner": None}},
         "goals": {"home": buts[0], "away": buts[1]},
-        "score": {"halftime": {"home": None, "away": None}, "fulltime": {"home": None, "away": None},
+        "score": {"halftime": {"home": None, "away": None}, "fulltime": {"home": ft[0], "away": ft[1]},
                   "extratime": {"home": None, "away": None}, "penalty": {"home": None, "away": None}},
     }
 
@@ -193,7 +216,7 @@ def odds(m: tuple, lam_d: float, lam_e: float) -> dict:
 # Buts attendus "du marché" pour chaque match (volontairement un peu différents du modèle).
 MARCHE = {1500001: (2.0, 0.8), 1500002: (1.5, 1.0), 1500003: (3.0, 0.9), 1500004: (2.2, 1.0),
           1500005: (1.5, 1.0), 1500006: (2.4, 0.7), 1500007: (1.7, 1.1), 1500008: (2.3, 1.2),
-          1500009: (1.4, 1.1), 1500011: (1.5, 1.3)}
+          1500009: (1.4, 1.1), 1500011: (1.5, 1.3), 1500012: (0.8, 1.9)}
 
 
 def ecrire(nom: str, data: dict) -> None:
@@ -232,12 +255,53 @@ def main() -> None:
                                "Bellingham", "Rodrygo", "Mbappé", "Vinícius Júnior"]),
         compo("GET", "5-3-2", ["Soria", "Iglesias", "Djené", "Duarte", "Alderete", "Diego Rico", "Milla",
                                "Uche", "Maksimović", "Mayoral", "Sola"])]))
+
+    # --- Coupe du Roi : onze habituel de l'Atlético (veille) puis grosse rotation en coupe.
+    # Les ids de joueurs servent à la comparaison (100+ = Atlético, 200+ = Ourense).
+    def compo_ids(code: str, form: str, joueurs: list[tuple[int, str]]) -> dict:
+        c = compo(code, form, [])
+        c["startXI"] = [{"player": {"id": i, "name": n, "number": None, "pos": "M", "grid": None}} for i, n in joueurs]
+        return c
+    atm_habituel = [(101, "Oblak"), (102, "Llorente"), (103, "Le Normand"), (104, "Giménez"), (105, "Hancko"),
+                    (106, "Koke"), (107, "Barrios"), (108, "Simeone"), (109, "Baena"), (110, "Griezmann"),
+                    (111, "Julián Álvarez")]
+    # 5 habituels + 6 remplaçants
+    atm_coupe = [(103, "Le Normand"), (104, "Giménez"), (106, "Koke"), (110, "Griezmann"), (111, "Julián Álvarez"),
+                 (121, "Musso"), (122, "Molina"), (123, "Lenglet"), (124, "Gallagher"), (125, "Raspadori"),
+                 (126, "Sørloth")]
+    our = [(200 + i, f"Joueur Ourense {i}") for i in range(1, 12)]
+    sev = [(300 + i, f"Joueur Sevilla {i}") for i in range(1, 12)]
+    pon = [(400 + i, f"Joueur Pontevedra {i}") for i in range(1, 12)]
+    ecrire("lineups_1500012.json", enveloppe("fixtures/lineups", {"fixture": "1500012"}, [
+        compo_ids("OUR", "4-4-2", our[:9] + [(212, "Joueur Ourense 12"), (213, "Joueur Ourense 13")]),
+        compo_ids("ATM", "4-4-2", atm_coupe)]))
+    ecrire("lineups_1499901.json", enveloppe("fixtures/lineups", {"fixture": "1499901"}, [
+        compo_ids("ATM", "4-4-2", atm_habituel), compo_ids("SEV", "4-3-3", sev)]))
+    ecrire("lineups_1499902.json", enveloppe("fixtures/lineups", {"fixture": "1499902"}, [
+        compo_ids("PON", "4-4-2", pon), compo_ids("OUR", "4-4-2", our)]))
+
+    # --- Résultats de la veille (championnat) et scores finaux du jour (suivi).
+    veille = "2026-12-18"
+    rep = []
+    for fid, lid, d, e, score in VEILLE:
+        f = fixture((fid, lid, "20:00", d, e, "Regular Season - 16", "FT", "FT", score, None), soir=True, jour=veille)
+        f["score"]["fulltime"] = {"home": score[0], "away": score[1]}
+        rep.append(f)
+    ecrire(f"fixtures_{veille}.json", enveloppe("fixtures", {"date": veille, "timezone": "Europe/Paris"}, rep))
+    ecrire("fixtures_final.json", enveloppe("fixtures", params, [fixture(m, True, final=True) for m in MATCHS]))
+
+    # --- Division des équipes de coupe absentes des matchs de la veille (/leagues?team=ID).
+    for code, lid in (("REN", 61), ("BRE", 61)):
+        ecrire(f"leagues_team_{EQ[code][0]}.json", enveloppe("leagues", {"team": str(EQ[code][0]), "current": "true"}, [
+            {"league": {"id": lid, "name": "Ligue 1", "type": "League", "logo": ""}, "country": {"name": "France"}},
+            {"league": {"id": 66, "name": "Coupe de France", "type": "Cup", "logo": ""}, "country": {"name": "France"}}]))
+
     ligues = []
     for lid, (nom, pays) in LIGUES.items():
-        ligues.append({"league": {"id": lid, "name": nom, "type": "Cup" if lid == 66 else "League", "logo": ""},
+        ligues.append({"league": {"id": lid, "name": nom, "type": "Cup" if lid in COUPES else "League", "logo": ""},
                        "country": {"name": pays, "code": None, "flag": ""},
                        "seasons": [{"year": 2026, "current": True, "coverage": {
-                           "standings": lid != 66, "odds": True, "predictions": True, "injuries": True}}]})
+                           "standings": lid not in COUPES, "odds": True, "predictions": True, "injuries": True}}]})
     ecrire("leagues.json", enveloppe("leagues", {"current": "true"}, ligues))
     print(f"Exemples générés dans {DOSSIER}")
 

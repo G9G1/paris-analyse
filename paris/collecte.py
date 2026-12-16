@@ -7,12 +7,15 @@ Passage du MATIN (budget ~75) :
   4. par ordre de priorité puis d'heure : predictions?fixture=ID puis
      [plan gratuit] odds?fixture=ID, tant que le budget le permet.
 
-Passage du SOIR (budget ~20) :
+  En coupe : /leagues?team=ID pour les équipes dont la division est inconnue (history/).
+
+Passages du SOIR (18 h) et TARDIF (20 h 15), budget ~15 chacun :
   1. fixtures?date=… (1 appel) -> statuts à jour (matchs commencés / reportés)
   2. injuries?date=… (1 appel) -> derniers blessés
   3. fixtures/lineups?fixture=ID pour les matchs qui commencent bientôt
      (fixtures?ids=… est refusé en plan gratuit)
-  4. compléments (predictions / cotes manquantes) puis rafraîchissement des cotes.
+  4. coupes : compos de référence manquantes -> rotation vs onze habituel
+  5. compléments (predictions / cotes manquantes) puis rafraîchissement des cotes.
 
 Toutes les données utiles sont gardées dans un dict "données" sauvegardé en JSON
 (data/AAAA-MM-JJ.json) pour que le passage du soir réutilise celles du matin.
@@ -26,6 +29,7 @@ from typing import Any
 
 from .api import ClientAPI, ErreurAPI, QuotaAtteint
 from .cotes import cotes_moyennes
+from .memoire import Memoire, rotation
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +61,8 @@ def nouvelles_donnees(date: str) -> dict:
         "classements": {},   # id compétition -> lignes de classement
         "blesses": [],       # injuries filtrées sur mes matchs
         "compos": {},        # id -> compos
+        "divisions": {},     # id équipe -> division actuelle (copie de history/equipes.json)
+        "rotation": {},      # id match -> id équipe -> remplaçants alignés vs onze habituel
         "refus": [],         # endpoints refusés par le plan (pour ne pas réessayer)
     }
 
@@ -91,11 +97,16 @@ def ordre_matchs(donnees: dict, cfg: dict) -> list[dict]:
 class Collecteur:
     """Enchaîne les appels et note les problèmes (alertes) sans jamais planter."""
 
-    def __init__(self, client: ClientAPI, cfg: dict, donnees: dict, maintenant: datetime):
+    def __init__(self, client: ClientAPI, cfg: dict, donnees: dict, maintenant: datetime,
+                 memoire: Memoire | None = None):
         self.client = client
         self.cfg = cfg
         self.d = donnees
+        self.d.setdefault("divisions", {})
+        self.d.setdefault("rotation", {})
         self.maintenant = maintenant
+        self.memoire = memoire
+        self.coupes_cfg = cfg.get("coupes") or {}
         self.tz = cfg["api"]["fuseau"]
         self.gratuit = cfg["api"].get("plan_gratuit", True)
         self.comps = {c["id"]: c for c in cfg["competitions"]}
@@ -128,6 +139,9 @@ class Collecteur:
         data = self.appel("fixtures", date=self.d["date"], timezone=self.tz)
         if data is None:
             return
+        if self.memoire:
+            # Tous les matchs du monde du jour : divisions des équipes, gratuitement.
+            self.memoire.enregistrer_matchs(data.get("response") or [])
         for m in data.get("response") or []:
             if m["league"]["id"] in self.comps:
                 fid = str(m["fixture"]["id"])
@@ -203,15 +217,74 @@ class Collecteur:
                 if c["cotes"]:
                     self.d["cotes"][fid] = c
 
-    def compos(self, fid: str) -> None:
+    def _lire_compos(self, fid: str, jour: str) -> list[dict] | None:
+        """fixtures/lineups?fixture=ID ; chaque compo est aussi gardée dans la mémoire (onze habituel)."""
         data = self.appel("fixtures/lineups", fixture=int(fid))
-        if data and data.get("response"):
-            self.d["compos"][fid] = [
-                {"equipe": e["team"]["name"], "formation": e.get("formation"),
-                 "titulaires": [j["player"]["name"] for j in e.get("startXI") or []],
-                 "entraineur": (e.get("coach") or {}).get("name")}
-                for e in data["response"]
-            ]
+        if not (data and data.get("response")):
+            return None
+        compos = []
+        for e in data["response"]:
+            xi = [j["player"] for j in e.get("startXI") or []]
+            ids = [j.get("id") or j.get("name") for j in xi]
+            compos.append({"equipe": e["team"]["name"], "equipe_id": e["team"]["id"],
+                           "formation": e.get("formation"), "titulaires": [j["name"] for j in xi],
+                           "titulaires_ids": ids, "entraineur": (e.get("coach") or {}).get("name")})
+            if self.memoire and ids:
+                self.memoire.ajouter_compo(fid, jour, e["team"]["id"], ids)
+        return compos
+
+    def compos(self, fid: str) -> None:
+        c = self._lire_compos(fid, self.d["date"])
+        if c:
+            self.d["compos"][fid] = c
+
+    def division_equipe(self, equipe: dict) -> None:
+        """/leagues?team=ID&current=true si la division de l'équipe n'est pas connue (1 requête)."""
+        if not self.memoire:
+            return
+        validite = self.coupes_cfg.get("division_valide_jours", 30)
+        if not self.memoire.division_a_chercher(equipe["id"], self.d["date"], validite):
+            return
+        data = self.appel("leagues", team=equipe["id"], current="true")
+        if data is not None:
+            self.memoire.enregistrer_ligues_equipe(equipe["id"], equipe["name"], data.get("response") or [],
+                                                  self.d["date"])
+
+    def instantane_divisions(self) -> None:
+        """Copie dans les données du jour la division de chaque équipe de mes matchs."""
+        if not self.memoire:
+            return
+        for m in self.d["matchs"].values():
+            for cote in ("home", "away"):
+                t = m["teams"][cote]
+                div = self.memoire.division(t["id"])
+                if div:
+                    self.d["divisions"][str(t["id"])] = div
+                elif self.memoire.introuvable(t["id"]):
+                    self.d["divisions"][str(t["id"])] = {"introuvable": True}
+
+    def rotation_coupe(self, fid: str) -> None:
+        """Compare la compo d'un match de coupe au onze habituel de chaque équipe.
+
+        Les compos de référence (derniers matchs de championnat connus) qui manquent sont
+        demandées tant que le budget le permet (1 requête par match).
+        """
+        if not self.memoire or fid not in self.d["compos"]:
+            return
+        n = self.coupes_cfg.get("matchs_reference", 3)
+        jour = self.d["date"]
+        for c in self.d["compos"][fid]:
+            for ref in self.memoire.matchs_reference(c["equipe_id"], n, avant=jour):
+                if self.memoire.compo_connue(ref, c["equipe_id"]) or not self.client.peut_appeler():
+                    continue
+                ref_jour = next((j for f, j in self.memoire.equipes[str(c["equipe_id"])]["matchs"] if f == ref), jour)
+                self._lire_compos(str(ref), ref_jour)
+            habituels, nb = self.memoire.onze_habituel(c["equipe_id"], n, avant=jour)
+            if nb:
+                self.d["rotation"].setdefault(fid, {})[str(c["equipe_id"])] = {
+                    "remplacants": rotation(c["titulaires_ids"], habituels),
+                    "matchs_reference": nb,
+                }
 
     # ------------------------------------------------------------- passages
     def a_cotes(self, m: dict) -> bool:
@@ -235,6 +308,10 @@ class Collecteur:
             fid = str(m["fixture"]["id"])
             if fid not in self.d["predictions"]:
                 self.prediction(fid)
+            if self.comps[m["league"]["id"]]["type"] == "coupe":
+                # En coupe, la division des deux équipes sert à repérer le "petit".
+                for cote in ("home", "away"):
+                    self.division_equipe(m["teams"][cote])
             if self.gratuit and self.a_cotes(m) and fid not in self.d["cotes"]:
                 self.cotes_match(fid)
 
@@ -262,6 +339,11 @@ class Collecteur:
             fid = str(m["fixture"]["id"])
             if 0 < delai <= fenetre and fid not in self.d["compos"]:
                 self.compos(fid)
+        # Coupes : compo du jour comparée au onze habituel (rotation ?)
+        for m in a_venir:
+            fid = str(m["fixture"]["id"])
+            if self.comps[m["league"]["id"]]["type"] == "coupe" and fid in self.d["compos"]:
+                self.rotation_coupe(fid)
         self.analyse_detaillee(a_venir)  # compléments éventuels
         if self.gratuit and self.cfg.get("passage_soir", {}).get("rafraichir_cotes", True):
             for m in a_venir:
@@ -272,16 +354,18 @@ class Collecteur:
                     self.cotes_match(fid)
 
 
-def collecter(client: ClientAPI, cfg: dict, donnees: dict, mode: str, maintenant: datetime) -> dict:
-    """Lance un passage ; un quota atteint arrête proprement la collecte."""
-    col = Collecteur(client, cfg, donnees, maintenant)
+def collecter(client: ClientAPI, cfg: dict, donnees: dict, mode: str, maintenant: datetime,
+              memoire: Memoire | None = None) -> dict:
+    """Lance un passage (matin, soir ou tardif) ; un quota atteint arrête proprement la collecte."""
+    col = Collecteur(client, cfg, donnees, maintenant, memoire)
     try:
-        if mode == "soir":
+        if mode in ("soir", "tardif"):
             col.passage_soir()
         else:
             col.passage_matin()
     except QuotaAtteint as exc:
         col.alerte(f"Collecte arrêtée : {exc} Données partielles.")
+    col.instantane_divisions()
     donnees["passages"].append({
         "mode": mode,
         "heure": maintenant.isoformat(timespec="minutes"),

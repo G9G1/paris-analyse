@@ -22,9 +22,13 @@ api:
   plan_gratuit: true
 
 # Nombre maximum de requêtes par passage (plan gratuit : 100 / jour).
+#  - matin (8 h 30)  : résultats de la veille + matchs du jour + analyse
+#  - soir (18 h)     : compos des matchs avant 19 h 30, blessés, cotes
+#  - tardif (20 h 15): compos des matchs de 20 h 45 / 21 h (rotation en coupe)
 budget:
-  matin: 75
-  soir: 20
+  matin: 65
+  soir: 15
+  tardif: 15
 
 passage_soir:
   # Les compos officielles sortent ~1 h avant le coup d'envoi : on ne les
@@ -32,6 +36,151 @@ passage_soir:
   fenetre_compos_minutes: 90
   # Avec le budget restant : rafraîchir les cotes des matchs à venir.
   rafraichir_cotes: true
+
+# ---------------------------------------------------------------------
+# Règles tirées des paris perdus
+# ---------------------------------------------------------------------
+coupes:
+  # "Risque surprise" : en coupe, favori (cote la plus basse) face à une équipe
+  # de division inférieure. On retire ces points à sa probabilité de victoire.
+  malus_favori_exterieur: 0.10   # le favori joue CHEZ la petite équipe
+  malus_favori_domicile: 0.05    # le favori reçoit (rotation possible aussi)
+  # Une équipe dont la division est introuvable est supposée inférieure (amateur)
+  # quand le favori est en D1 ou D2.
+  division_inconnue_inferieure: true
+  # Rotation : onze habituel = titulaires les plus fréquents sur les N derniers
+  # matchs de championnat connus ; compos de référence demandées au passage du
+  # soir pour les matchs de coupe (1 requête par match de référence manquant).
+  matchs_reference: 3
+  # Nombre de remplaçants alignés à partir duquel on parle de rotation.
+  seuil_rotation: 4
+  # Durée pendant laquelle une division trouvée (ou introuvable) reste valable.
+  division_valide_jours: 30
+
+# Division de chaque championnat (1 = première division). Sert à afficher la
+# division de chaque équipe et à repérer le "petit" en coupe. IDs vérifiés avec
+# /leagues?current=true le 16/12/2026. Les équipes sont repérées gratuitement dans
+# les matchs du jour ; sinon 1 requête /leagues?team=ID (gardée 30 jours).
+divisions:
+  # France : Ligue 1, Ligue 2, Ligue 3 (ex-National), National 2, National 3
+  61: 1
+  62: 2
+  63: 3
+  67: 4
+  68: 4
+  69: 4
+  70: 4
+  461: 5
+  462: 5
+  463: 5
+  464: 5
+  465: 5
+  466: 5
+  467: 5
+  468: 5
+  469: 5
+  470: 5
+  471: 5
+  472: 5
+  1029: 5
+  # Angleterre : Premier League, Championship, League One, League Two, National League, N/S, Non League
+  39: 1
+  40: 2
+  41: 3
+  42: 4
+  43: 5
+  50: 6
+  51: 6
+  58: 7
+  59: 7
+  60: 7
+  931: 7
+  # Espagne : LaLiga, LaLiga 2, Primera RFEF, Segunda RFEF, Tercera RFEF
+  140: 1
+  141: 2
+  435: 3
+  436: 3
+  437: 3
+  438: 3
+  692: 3
+  875: 4
+  876: 4
+  877: 4
+  878: 4
+  879: 4
+  439: 5
+  440: 5
+  441: 5
+  442: 5
+  443: 5
+  444: 5
+  445: 5
+  446: 5
+  447: 5
+  448: 5
+  449: 5
+  450: 5
+  451: 5
+  452: 5
+  453: 5
+  454: 5
+  455: 5
+  456: 5
+  # Italie : Serie A, Serie B, Serie C (3 groupes), Serie D
+  135: 1
+  136: 2
+  138: 3
+  942: 3
+  943: 3
+  426: 4
+  427: 4
+  428: 4
+  429: 4
+  430: 4
+  431: 4
+  432: 4
+  433: 4
+  434: 4
+  # Allemagne : Bundesliga, 2. Bundesliga, 3. Liga, Regionalliga, Oberliga
+  78: 1
+  79: 2
+  80: 3
+  83: 4
+  84: 4
+  85: 4
+  86: 4
+  87: 4
+  744: 5
+  745: 5
+  746: 5
+  747: 5
+  748: 5
+  749: 5
+  750: 5
+  751: 5
+  752: 5
+  753: 5
+  754: 5
+  755: 5
+  938: 5
+  939: 5
+  # Pays-Bas, Portugal, Belgique, Turquie, Arabie saoudite
+  88: 1
+  89: 2
+  492: 3
+  92: 4
+  94: 1
+  95: 2
+  865: 3
+  144: 1
+  145: 2
+  487: 3
+  203: 1
+  204: 2
+  205: 3
+  307: 1
+  308: 2
+  309: 3
 
 # ---------------------------------------------------------------------
 # Compétitions suivies.
@@ -131,18 +280,58 @@ rapport:
 
 combines:
   largeur_recherche: 300
+  # Jamais plus de 5 matchs par combiné (à 9-10 matchs, une seule surprise fait tout tomber).
+  # Un même match ne figure jamais dans plus de 2 combinés du jour.
+  max_combines_par_match: 2
+  # Le rapport montre ce que donnerait le même niveau de risque sur ce nombre de matchs.
+  comparaison_nb_matchs: 10
   securite:
     cote_min: 3.0
     cote_max: 5.0
-    max_selections: 6
+    max_selections: 5
     cote_selection_min: 1.15
     cote_selection_max: 1.80
   audacieux:
     cote_min: 15.0
     cote_max: 30.0
-    max_selections: 7
+    max_selections: 5
     cote_selection_min: 1.30
     cote_selection_max: 4.50
+  # "Gros coup" : combiné long (8 à 10 matchs) pour viser un gros gain en acceptant
+  # un gros risque. Seule exception à la règle des 5 matchs maximum, et hors de la
+  # limite "2 combinés par match". Petite mise conseillée : la proba réelle est affichée.
+  gros_coup:
+    actif: true
+    min_selections: 8
+    max_selections: 10
+    cote_min: 30.0
+    cote_max: 500.0
+    cote_selection_min: 1.20
+    cote_selection_max: 2.50
+    proba_selection_min: 0.50
+    mise_conseillee: "1 à 2 € maximum"
+  # Système : toutes les combinaisons de k matchs parmi n (ex. 3/4 = 4 combinés de 3).
+  # On ne retient que des sélections qui restent rentables avec UN match raté.
+  systeme:
+    formats: [[3, 4], [4, 5]]
+    mise_unitaire: 1.0          # mise par combinaison (en €)
+    cote_selection_min: 1.40
+    cote_selection_max: 2.30
+    proba_selection_min: 0.55
+    nb_candidats: 12            # meilleurs paris (1 par match) parmi lesquels on cherche
+
+# Suivi des résultats (history/) : le lendemain, les paris conseillés sont réglés
+# sur le score à 90 min (t. rég) et history/bilan.md est mis à jour.
+suivi:
+  # On revient au plus ce nombre de jours en arrière pour les matchs pas encore joués.
+  jours_max: 3
+  # Une catégorie est "sous-performante" quand, sur au moins min_paris paris,
+  # son taux de réussite réel est inférieur de plus de ecart_alerte au taux prévu.
+  min_paris: 30
+  ecart_alerte: 0.05
+  # Sa confiance est alors baissée : probas multipliées par réel / prévu,
+  # sans descendre sous ce facteur.
+  facteur_min: 0.80
 
 # Noms des marchés dans l'endpoint /odds (les ids servent de secours).
 marches_cotes:

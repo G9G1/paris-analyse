@@ -9,12 +9,14 @@ on:
     - cron: "30 7 * * *"   # 8 h 30 à Paris en hiver (UTC+1)
     - cron: "0 16 * * *"   # 18 h à Paris en été
     - cron: "0 17 * * *"   # 18 h à Paris en hiver
+    - cron: "15 18 * * *"  # 20 h 15 à Paris en été (compos des matchs de 21 h)
+    - cron: "15 19 * * *"  # 20 h 15 à Paris en hiver
   workflow_dispatch:
     inputs:
       mode:
         description: "Passage à lancer"
         type: choice
-        options: [matin, soir, verifier, dry-run]
+        options: [matin, soir, tardif, suivi, verifier, dry-run]
         default: matin
       date:
         description: "Date AAAA-MM-JJ (vide = aujourd'hui)"
@@ -56,6 +58,7 @@ jobs:
           if [ "$MODE" = "dry-run" ]; then
             python -m paris --dry-run --mode matin
             python -m paris --dry-run --mode soir
+            python -m paris --dry-run --mode suivi
             exit 0
           fi
           ARGS="--mode $MODE"
@@ -67,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports data
+          git add reports data history
           if git diff --cached --quiet; then
             echo "Aucun changement à commiter."
             exit 0

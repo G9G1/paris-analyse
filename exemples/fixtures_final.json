@@ -1,0 +1,855 @@
+{
+ "get": "fixtures",
+ "parameters": {
+  "date": "2026-12-19",
+  "timezone": "Europe/Paris"
+ },
+ "errors": [],
+ "results": 12,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "fixture": {
+    "id": 1500001,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T13:30:00+01:00",
+    "timestamp": 1797683400,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 39,
+    "name": "Premier League",
+    "country": "England",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 17",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 42,
+     "name": "Arsenal",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 45,
+     "name": "Everton",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 0
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 2,
+     "away": 0
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500002,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T15:00:00+01:00",
+    "timestamp": 1797688800,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 62,
+    "name": "Ligue 2",
+    "country": "France",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 17",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 1063,
+     "name": "Saint Etienne",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 1301,
+     "name": "Red Star FC 93",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 1,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500003,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T15:30:00+01:00",
+    "timestamp": 1797690600,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 78,
+    "name": "Bundesliga",
+    "country": "Germany",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 15",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 157,
+     "name": "Bayern München",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 164,
+     "name": "FSV Mainz 05",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 4,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 4,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500004,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T16:00:00+01:00",
+    "timestamp": 1797692400,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 307,
+    "name": "Pro League",
+    "country": "Saudi-Arabia",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 12",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 2939,
+     "name": "Al-Nassr",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 2944,
+     "name": "Al-Fayha",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 3,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 3,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500005,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T17:00:00+01:00",
+    "timestamp": 1797696000,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 61,
+    "name": "Ligue 1",
+    "country": "France",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 16",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 116,
+     "name": "Lens",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 83,
+     "name": "Nantes",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 0,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 0,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500006,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T18:30:00+01:00",
+    "timestamp": 1797701400,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 140,
+    "name": "La Liga",
+    "country": "Spain",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 17",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 541,
+     "name": "Real Madrid",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 546,
+     "name": "Getafe",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 3,
+    "away": 0
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 3,
+     "away": 0
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500007,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T20:45:00+01:00",
+    "timestamp": 1797709500,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 135,
+    "name": "Serie A",
+    "country": "Italy",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 16",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 505,
+     "name": "Inter",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 487,
+     "name": "Lazio",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 1,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500008,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T21:00:00+01:00",
+    "timestamp": 1797710400,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 61,
+    "name": "Ligue 1",
+    "country": "France",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 16",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 85,
+     "name": "Paris Saint Germain",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 80,
+     "name": "Lyon",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 2,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500009,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T21:00:00+01:00",
+    "timestamp": 1797710400,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished After Extra Time",
+     "short": "AET",
+     "elapsed": null,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 66,
+    "name": "Coupe de France",
+    "country": "France",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Round of 64",
+    "standings": false
+   },
+   "teams": {
+    "home": {
+     "id": 94,
+     "name": "Rennes",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 106,
+     "name": "Stade Brestois 29",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 1
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 1,
+     "away": 1
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500010,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T14:00:00+01:00",
+    "timestamp": 1797685200,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Postponed",
+     "short": "PST",
+     "elapsed": null,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 136,
+    "name": "Serie B",
+    "country": "Italy",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 17",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 498,
+     "name": "Sampdoria",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 497,
+     "name": "Bari",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": null,
+    "away": null
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": null,
+     "away": null
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500011,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T20:00:00+01:00",
+    "timestamp": 1797706800,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 253,
+    "name": "Major League Soccer",
+    "country": "USA",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Regular Season - 30",
+    "standings": true
+   },
+   "teams": {
+    "home": {
+     "id": 1605,
+     "name": "Los Angeles Galaxy",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 1595,
+     "name": "Seattle Sounders",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 2,
+    "away": 2
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 2,
+     "away": 2
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  },
+  {
+   "fixture": {
+    "id": 1500012,
+    "referee": null,
+    "timezone": "Europe/Paris",
+    "date": "2026-12-19T19:00:00+01:00",
+    "timestamp": 1797703200,
+    "periods": {
+     "first": null,
+     "second": null
+    },
+    "venue": {
+     "id": null,
+     "name": null,
+     "city": null
+    },
+    "status": {
+     "long": "Match Finished",
+     "short": "FT",
+     "elapsed": 90,
+     "extra": null
+    }
+   },
+   "league": {
+    "id": 143,
+    "name": "Copa del Rey",
+    "country": "Spain",
+    "logo": "",
+    "flag": "",
+    "season": 2026,
+    "round": "Round of 32",
+    "standings": false
+   },
+   "teams": {
+    "home": {
+     "id": 5301,
+     "name": "Ourense CF",
+     "logo": "",
+     "winner": null
+    },
+    "away": {
+     "id": 530,
+     "name": "Atletico Madrid",
+     "logo": "",
+     "winner": null
+    }
+   },
+   "goals": {
+    "home": 1,
+    "away": 0
+   },
+   "score": {
+    "halftime": {
+     "home": null,
+     "away": null
+    },
+    "fulltime": {
+     "home": 1,
+     "away": 0
+    },
+    "extratime": {
+     "home": null,
+     "away": null
+    },
+    "penalty": {
+     "home": null,
+     "away": null
+    }
+   }
+  }
+ ]
+}

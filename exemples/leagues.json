@@ -4,7 +4,7 @@
   "current": "true"
  },
  "errors": [],
- "results": 10,
+ "results": 12,
  "paging": {
   "current": 1,
   "total": 1
@@ -219,6 +219,56 @@
    },
    "country": {
     "name": "Saudi-Arabia",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": true,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 143,
+    "name": "Copa del Rey",
+    "type": "Cup",
+    "logo": ""
+   },
+   "country": {
+    "name": "Spain",
+    "code": null,
+    "flag": ""
+   },
+   "seasons": [
+    {
+     "year": 2026,
+     "current": true,
+     "coverage": {
+      "standings": false,
+      "odds": true,
+      "predictions": true,
+      "injuries": true
+     }
+    }
+   ]
+  },
+  {
+   "league": {
+    "id": 435,
+    "name": "Primera División RFEF - Group 1",
+    "type": "League",
+    "logo": ""
+   },
+   "country": {
+    "name": "Spain",
     "code": null,
     "flag": ""
    },

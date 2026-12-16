@@ -24,21 +24,78 @@ def _ligne_pari(i: int, p: dict, avec_ecart: bool = False) -> str:
     return f"| {i} | {p['heure']} | {p['competition']} | {p['match']} | {p['libelle']} | **{pc(p['proba'])}** | {cote}{extra} |"
 
 
+def pc1(x: float | None) -> str:
+    """Pourcentage avec une décimale pour les petites probabilités (0.0123 -> '1,2 %')."""
+    if x is None:
+        return "–"
+    return f"{x * 100:.1f} %".replace(".", ",") if x < 0.1 else pc(x)
+
+
+def _esp(x: float) -> str:
+    return f"{'+' if x >= 0 else ''}{round(x * 100)} %"
+
+
+def _lignes_selections(c: dict) -> list[str]:
+    L = ["| Heure | Match | Pari | Proba | Cote |", "|---|---|---|---|---|"]
+    for s in c["selections"]:
+        alerte = " ⚠️ risque surprise" if s.get("risque_surprise") else ""
+        L.append(f"| {s['heure']} | {s['match']} | {s['libelle']}{alerte} | {pc(s['proba'])} | {co(s['cote'])} |")
+    return L
+
+
 def _combine(titre: str, c: dict | None, fourchette: str) -> list[str]:
     lignes = [f"### {titre}", ""]
     if not c:
         return lignes + [f"_Aucun combiné possible dans la fourchette {fourchette} avec les paris disponibles "
                          "(cotes manquantes ou trop peu de matchs jouables)._", ""]
-    lignes += ["| Heure | Match | Pari | Proba | Cote |", "|---|---|---|---|---|"]
-    for s in c["selections"]:
-        lignes.append(f"| {s['heure']} | {s['match']} | {s['libelle']} | {pc(s['proba'])} | {co(s['cote'])} |")
-    lignes += ["", f"**Cote totale : {co(c['cote_totale'])} — probabilité estimée : {pc(c['proba'])}** "
-               f"(espérance {'+' if c['esperance'] >= 0 else ''}{round(c['esperance'] * 100)} %)", ""]
-    return lignes
+    lignes += _lignes_selections(c)
+    lignes += ["", f"**{len(c['selections'])} matchs — cote totale : {co(c['cote_totale'])} — probabilité réelle "
+               f"estimée : {pc1(c['proba'])}** (espérance {_esp(c['esperance'])})"]
+    comp = c.get("comparaison")
+    if comp:
+        lignes.append(f"> Comparaison : le même niveau de risque par match sur **{comp['nb_matchs']} matchs** donnerait "
+                      f"une cote d'environ {co(comp['cote'])} mais seulement **{pc1(comp['proba'])}** de chances de passer.")
+    return lignes + [""]
+
+
+def _systeme(s: dict | None) -> list[str]:
+    L = ["### Option « Système » (reste gagnant avec un match raté)", ""]
+    if not s:
+        return L + ["_Aucun système rentable avec un match raté parmi les paris disponibles "
+                    "(il faut 4 à 5 paris solides à des cotes d'environ 1,40 à 2,30)._", ""]
+    k, n = s["k"], len(s["selections"])
+    L += _lignes_selections(s)
+    L += ["",
+          f"**Système {s['format']}** : {s['nb_combinaisons']} combinés de {k} matchs × {co(s['mise_unitaire'])} € "
+          f"= **mise totale {co(s['mise_totale'])} €**.",
+          f"- Tout passe ({pc1(s['proba_tout'])}) : retour {co(s['gain_tout_passe'])} €.",
+          f"- Un seul match raté : retour d'au moins {co(s['gain_un_rate_min'])} € (pire cas), donc toujours gagnant.",
+          f"- Probabilité d'avoir au moins {k} bons sur {n} : **{pc1(s['proba_au_moins_k'])}** "
+          f"(espérance {_esp(s['esperance'])}).",
+          "- Sur Betclic : choisir « Système » dans le coupon et la formule "
+          f"{k}/{n}, avec {co(s['mise_unitaire'])} € par combinaison.", ""]
+    return L
+
+
+def _division_txt(d: dict | None) -> str:
+    if not d:
+        return "division n.d."
+    if d.get("introuvable"):
+        return "division introuvable (amateur ?)"
+    return f"{d.get('ligue')}, D{d['niveau']}" if d.get("niveau") else str(d.get("ligue"))
+
+
+def _niv(d: dict | None) -> str:
+    if not d:
+        return ""
+    if d.get("introuvable"):
+        return " (amateur ?)"
+    return f" (D{d['niveau']})" if d.get("niveau") else ""
 
 
 def _meilleurs(a: dict, n: int = 2) -> str:
-    paris = [m for m in a["marches"] if m["etiquettes"]]
+    paris = [m for m in a["marches"] if m["etiquettes"] and not m.get("bloque")
+             and set(m["etiquettes"]) != {"SUSPECT"}]
     paris.sort(key=lambda m: ("VALUE" not in m["etiquettes"], -m["proba"]))
     if not paris:
         return "–"
@@ -56,24 +113,43 @@ def _fiche_match(a: dict) -> list[str]:
         L.append("")
     if a["a_eviter"]:
         L += [f"> 🚫 **À ÉVITER** : {', '.join(a['a_eviter'])}.", ""]
+    for av in a.get("avertissements") or []:
+        L += [f"> {av if av.startswith('⚠️') else '⚠️ ' + av}", ""]
+    if a["type"] == "coupe":
+        L += ["> 🏆 Coupe, pari **t. rég** : un nul à la 90e est un **NUL**, même si une équipe se qualifie "
+              "ensuite en prolongation ou aux tirs au but.", ""]
     st = a["stats"]
+    divs = a.get("divisions") or {}
     def bloc(cote: str, nom: str) -> str:
         s = st[cote]
         f5 = a["forme_5"][cote]
+        tete = f"- **{nom}** [{_division_txt(divs.get(cote))}]"
         if not s:
-            return f"- **{nom}** : pas de stats saison dans cette compétition" + (f" ; forme 5 derniers : {f5}" if f5 else "")
+            return f"{tete} : pas de stats saison dans cette compétition" + (f" ; forme 5 derniers : {f5}" if f5 else "")
         rang = f"{s['rang']}e ({s['points']} pts), " if s["rang"] else ""
-        return (f"- **{nom}** : {rang}{s['bilan']}, buts {s['buts']} en {s['matchs']} matchs ; "
+        return (f"{tete} : {rang}{s['bilan']}, buts {s['buts']} en {s['matchs']} matchs ; "
                 f"forme : {s['forme']}" + (f" (indice 5 derniers : {f5})" if f5 else ""))
     L += [bloc("dom", a["domicile"]), bloc("ext", a["exterieur"])]
+    fav = a.get("favori")
+    if fav:
+        txt = f"- **Favori** (cote la plus basse) : {fav['equipe']}"
+        if fav.get("cote"):
+            txt += f" à {co(fav['cote'])}"
+        if fav.get("source") != "cote":
+            txt += " — pas de cote, favori selon notre modèle"
+        L.append(txt)
     if a["h2h"]:
         L.append("- **H2H** : " + " · ".join(f"{h['date']} {h['dom']} {h['score']} {h['ext']}" for h in a["h2h"]))
     absd = ", ".join(f"{x['nom']} ({x['raison'] or x['type']})" for x in a["absents"]["dom"]) or "aucun signalé"
     abse = ", ".join(f"{x['nom']} ({x['raison'] or x['type']})" for x in a["absents"]["ext"]) or "aucun signalé"
     L.append(f"- **Absents** : {a['domicile']} : {absd} — {a['exterieur']} : {abse}")
     if a["compos"]:
+        rot = {a["domicile"]: (a.get("rotation") or {}).get("dom"), a["exterieur"]: (a.get("rotation") or {}).get("ext")}
         for c in a["compos"]:
-            L.append(f"- **Compo {c['equipe']}** ({c['formation']}) : {', '.join(c['titulaires'])}")
+            r = rot.get(c["equipe"])
+            r_txt = (f" — **rotation : {r['remplacants']} remplaçant(s) aligné(s)** par rapport au onze habituel "
+                     f"({r['matchs_reference']} match(s) de référence)") if r else ""
+            L.append(f"- **Compo {c['equipe']}** ({c['formation']}) : {', '.join(c['titulaires'])}{r_txt}")
     else:
         L.append("- **Compos** : pas encore officielles")
     if a["buts_attendus"]:
@@ -87,12 +163,26 @@ def _fiche_match(a: dict) -> list[str]:
         L.append(f"- _{n}_")
     L += ["", "| Pari (t. rég) | Notre proba | Cote moy. | Proba cote (sans marge) | Écart | Étiquette |",
           "|---|---|---|---|---|---|"]
+    raisons: list[str] = []
     for m in a["marches"]:
         ecart = "–" if m["ecart"] is None else f"{round(m['ecart'] * 100):+d} pts".replace("+0 ", "0 ")
         etiq = " ".join(f"**{e}**" for e in m["etiquettes"]) or ""
-        L.append(f"| {m['libelle'].replace(' (t. rég)', '')} | {pc(m['proba'])} | {co(m['cote'])} | "
+        if m.get("bloque"):
+            etiq = (etiq + " 🔒").strip()
+            if m["bloque"] not in raisons:
+                raisons.append(m["bloque"])
+        if m.get("confiance"):
+            etiq += f" (confiance ×{co(m['confiance'])})"
+        proba = pc(m["proba"]) + (f" (prudente : {pc(m['proba_prudente'])})" if "proba_prudente" in m else "")
+        L.append(f"| {m['libelle'].replace(' (t. rég)', '')} | {proba} | {co(m['cote'])} | "
                  f"{pc(m['proba_cote'])} | {ecart} | {etiq} |")
     L.append("")
+    if any("proba_prudente" in m for m in a["marches"]):
+        L += ["_Proba « prudente » : celle d'avant le malus du favori. Le malus est une prudence, pas une "
+              "information : le nul et l'outsider ne sont jugés (écart, tops, combinés) qu'avec cette proba._", ""]
+    L += [f"🔒 _{r}._" for r in raisons]
+    if raisons:
+        L.append("")
     return L
 
 
@@ -113,8 +203,18 @@ def generer_markdown(r: dict, cfg: dict) -> str:
         f"{round(s['value_ecart'] * 100)} points celle de la cote (marge retirée) ; SUSPECT = écart de plus de "
         f"{round(s['value_ecart_suspect'] * 100)} points avec le marché (données probablement incomplètes) : "
         "exclu des tops et des combinés. Ce sont des estimations, pas des certitudes.",
+        "> **Coupes** : un match nul à la 90e est un **NUL** pour Betclic, même si une équipe se qualifie ensuite "
+        "en prolongation ou aux tirs au but. Le favori est toujours l'équipe à la **cote la plus basse**.",
         "",
     ]
+    if r.get("corrections"):
+        L += ["## ⚠️ Catégories qui réussissent moins que prévu (confiance baissée)", ""]
+        for c in r["corrections"]:
+            L.append(f"- **{c['valeur']}** : {pc(c['taux'])} de réussite sur {c['n']} paris, prévu {pc(c['attendu'])} "
+                     f"→ probabilités multipliées par {co(c['facteur'])}")
+        L += ["", "_Détail dans history/bilan.md._", ""]
+    if r.get("bilan_resume"):
+        L += [f"Bilan des paris conseillés depuis le début : {r['bilan_resume']} — voir history/bilan.md.", ""]
     if r["alertes"]:
         L += ["## ⚠️ Alertes", ""] + [f"- {x}" for x in r["alertes"]] + [""]
     L += ["## Top 10 paris solides du jour", ""]
@@ -131,23 +231,49 @@ def generer_markdown(r: dict, cfg: dict) -> str:
     else:
         L.append("_Aucune value bet détectée (ou pas de cotes disponibles)._")
     L += ["", "## Combinés proposés", "",
-          "_Un seul pari par match. Probabilité du combiné = produit des probabilités (matchs supposés indépendants)._", ""]
+          f"_Au plus {cc['securite']['max_selections']} matchs par combiné, un seul pari par match, et un même match "
+          f"dans {cc.get('max_combines_par_match', 2)} combinés au maximum (une seule surprise ne fait pas tout tomber). "
+          "Pas de match à risque surprise dans le combiné sécurité. Probabilité d'un combiné = produit des "
+          "probabilités (matchs supposés indépendants)._", ""]
     sc, au = cc["securite"], cc["audacieux"]
     L += _combine(f"Combiné sécurité (cote visée {co(sc['cote_min'])} à {co(sc['cote_max'])})",
                   r["combines"]["securite"], f"{sc['cote_min']}-{sc['cote_max']}")
+    if "systeme" in r["combines"]:
+        L += _systeme(r["combines"]["systeme"])
     L += _combine(f"Combiné audacieux (cote visée {co(au['cote_min'])} à {co(au['cote_max'])})",
                   r["combines"]["audacieux"], f"{au['cote_min']}-{au['cote_max']}")
+    g = cc.get("gros_coup") or {}
+    if "gros_coup" in r["combines"]:
+        c = r["combines"]["gros_coup"]
+        L += [f"### 🎰 Gros coup ({g['min_selections']} à {g['max_selections']} matchs, cote visée "
+              f"{co(g['cote_min'])} à {co(g['cote_max'])})", "",
+              "_Pour viser un gros gain en acceptant un gros risque : un seul match raté et tout tombe. "
+              "Seule exception à la règle des 5 matchs, et hors limite des 2 combinés par match._", ""]
+        if not c:
+            L += [f"_Pas assez de paris fiables aujourd'hui pour un combiné de {g['min_selections']} matchs ou plus "
+                  "(il faut des paris à 50 % ou plus, non surestimés par rapport au marché)._", ""]
+        else:
+            L += _lignes_selections(c)
+            L += ["", f"**{len(c['selections'])} matchs — cote totale : {co(c['cote_totale'])} — probabilité réelle "
+                  f"estimée : {pc1(c['proba'])}** (environ 1 chance sur {max(1, round(1 / c['proba']))}).",
+                  f"> Mise conseillée : **{c.get('mise_conseillee') or 'petite'}**. À ne jouer qu'avec de l'argent "
+                  "qu'on accepte de perdre.", ""]
 
     L += ["## Récapitulatif par heure", "",
-          "| Heure | Compétition | Match | État | Favori | 1 / N / 2 | Cotes 1 / N / 2 | Meilleurs paris |",
+          "| Heure | Compétition | Match (division) | État | Favori (cote) | 1 / N / 2 | Cotes 1 / N / 2 | Meilleurs paris |",
           "|---|---|---|---|---|---|---|---|"]
     for a in r["matchs"]:
         p = {m["code"]: m for m in a["marches"]}
         probas = " / ".join(pc(p[k]["proba"]) if k in p else "–" for k in ("1", "N", "2"))
         cotes = " / ".join(co(p[k]["cote"]) if k in p else "–" for k in ("1", "N", "2"))
-        fav = f"{a['favori']['equipe']} ({pc(a['favori']['proba'])})" if a["favori"] else "–"
+        f = a["favori"]
+        fav = (f"{f['equipe']} ({co(f['cote']) if f.get('cote') else 'modèle'})" if f else "–")
+        if a.get("risque_surprise"):
+            fav += " ⚠️"
         etat = a["etat_libelle"] if a["etat"] != "a_venir" else ("🚫 À éviter" if a["a_eviter"] else "À venir")
-        L.append(f"| {a['heure']} | {a['competition']} | {a['domicile']} - {a['exterieur']} | {etat} | {fav} | "
+        dv = a.get("divisions") or {}
+        L.append(f"| {a['heure']} | {a['competition']} | {a['domicile']}{_niv(dv.get('dom'))} - "
+                 f"{a['exterieur']}{_niv(dv.get('ext'))} | {etat} | {fav} | "
                  f"{probas} | {cotes} | {_meilleurs(a) if a['jouable'] else '–'} |")
     L += ["", "## Détail par match", ""]
     for a in r["matchs"]:

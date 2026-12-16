@@ -1,0 +1,246 @@
+{
+ "get": "fixtures/lineups",
+ "parameters": {
+  "fixture": "1500012"
+ },
+ "errors": [],
+ "results": 2,
+ "paging": {
+  "current": 1,
+  "total": 1
+ },
+ "response": [
+  {
+   "team": {
+    "id": 5301,
+    "name": "Ourense CF",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Ourense CF",
+    "photo": ""
+   },
+   "formation": "4-4-2",
+   "startXI": [
+    {
+     "player": {
+      "id": 201,
+      "name": "Joueur Ourense 1",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 202,
+      "name": "Joueur Ourense 2",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 203,
+      "name": "Joueur Ourense 3",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 204,
+      "name": "Joueur Ourense 4",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 205,
+      "name": "Joueur Ourense 5",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 206,
+      "name": "Joueur Ourense 6",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 207,
+      "name": "Joueur Ourense 7",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 208,
+      "name": "Joueur Ourense 8",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 209,
+      "name": "Joueur Ourense 9",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 212,
+      "name": "Joueur Ourense 12",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 213,
+      "name": "Joueur Ourense 13",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  },
+  {
+   "team": {
+    "id": 530,
+    "name": "Atletico Madrid",
+    "logo": "",
+    "colors": null
+   },
+   "coach": {
+    "id": 1,
+    "name": "Entraîneur Atletico Madrid",
+    "photo": ""
+   },
+   "formation": "4-4-2",
+   "startXI": [
+    {
+     "player": {
+      "id": 103,
+      "name": "Le Normand",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 104,
+      "name": "Giménez",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 106,
+      "name": "Koke",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 110,
+      "name": "Griezmann",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 111,
+      "name": "Julián Álvarez",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 121,
+      "name": "Musso",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 122,
+      "name": "Molina",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 123,
+      "name": "Lenglet",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 124,
+      "name": "Gallagher",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 125,
+      "name": "Raspadori",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    },
+    {
+     "player": {
+      "id": 126,
+      "name": "Sørloth",
+      "number": null,
+      "pos": "M",
+      "grid": null
+     }
+    }
+   ],
+   "substitutes": []
+  }
+ ]
+}

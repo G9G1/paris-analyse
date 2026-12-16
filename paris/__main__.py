@@ -1,9 +1,11 @@
-"""Point d'entrée : python -m paris --mode matin|soir|auto|verifier [--dry-run] [--date AAAA-MM-JJ]
+"""Point d'entrée : python -m paris --mode matin|soir|tardif|suivi|auto|verifier [--dry-run] [--date AAAA-MM-JJ]
 
 Exemples :
     python -m paris --dry-run                 # rapport d'exemple, sans clé API
-    python -m paris --mode matin              # passage complet (clé dans API_FOOTBALL_KEY)
-    python -m paris --mode soir               # mise à jour du soir
+    python -m paris --mode matin              # résultats de la veille + passage complet (clé dans API_FOOTBALL_KEY)
+    python -m paris --mode soir               # mise à jour de 18 h
+    python -m paris --mode tardif             # mise à jour de 20 h 15 (compos des matchs de 21 h)
+    python -m paris --mode suivi              # seulement le suivi des résultats (history/)
     python -m paris --mode auto               # choisit selon l'heure de Paris (GitHub Actions)
     python -m paris --mode verifier           # vérifie les IDs des compétitions (1 requête)
 """
@@ -15,7 +17,7 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime
+from datetime import date as Date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -25,7 +27,9 @@ from .analyse import analyser
 from .api import ClientAPI, ErreurAPI, QuotaAtteint
 from .collecte import collecter, nouvelles_donnees
 from .exemples import SessionExemple
+from .memoire import Memoire
 from .rapport import ecrire
+from .suivi import charger_bilan, suivre
 
 RACINE = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
@@ -47,15 +51,18 @@ def choisir_mode_auto(maintenant: datetime, donnees: dict) -> str | None:
     """Mode à lancer par la planification GitHub (cron en UTC, doublé pour l'heure d'été).
 
     - entre 8 h et 13 h (Paris), si le passage du matin n'a pas encore eu lieu -> matin
-    - entre 18 h et 23 h (Paris), si le passage du soir n'a pas encore eu lieu -> soir
+    - entre 18 h et 20 h (Paris), si le passage du soir n'a pas encore eu lieu -> soir
+    - entre 20 h et 23 h (Paris), si le passage tardif n'a pas encore eu lieu -> tardif
     - sinon rien (évite de consommer deux fois le quota).
     """
     faits = {p["mode"] for p in donnees.get("passages", [])}
     h = maintenant.hour
     if 8 <= h < 13 and "matin" not in faits:
         return "matin"
-    if 18 <= h < 23 and "soir" not in faits:
+    if 18 <= h < 20 and "soir" not in faits:
         return "soir"
+    if 20 <= h < 23 and "tardif" not in faits:
+        return "tardif"
     return None
 
 
@@ -83,7 +90,7 @@ def verifier_competitions(client: ClientAPI, cfg: dict) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Analyse des matchs du jour pour les paris sportifs.")
-    ap.add_argument("--mode", choices=["matin", "soir", "auto", "verifier"], default="matin")
+    ap.add_argument("--mode", choices=["matin", "soir", "tardif", "suivi", "auto", "verifier"], default="matin")
     ap.add_argument("--date", help="Date AAAA-MM-JJ (défaut : aujourd'hui, heure de Paris)")
     ap.add_argument("--dry-run", action="store_true", help="Utilise les JSON d'exemple, sans clé API")
     ap.add_argument("--maintenant", help="Heure simulée ISO (tests), ex. 2026-12-19T08:30")
@@ -97,13 +104,17 @@ def main(argv: list[str] | None = None) -> int:
     api = cfg["api"]
 
     if args.dry_run:
-        session = SessionExemple(RACINE / "exemples", soir=args.mode == "soir")
-        date = args.date or session.date
-        heure = "18:00" if args.mode == "soir" else "08:30"
+        session = SessionExemple(RACINE / "exemples", soir=args.mode in ("soir", "tardif"),
+                                 final=args.mode == "suivi")
+        # En dry-run, le suivi règle le rapport d'exemple : on se place le lendemain.
+        date = args.date or (session.date if args.mode != "suivi"
+                             else (Date.fromisoformat(session.date) + timedelta(days=1)).isoformat())
+        heure = {"soir": "18:00", "tardif": "20:15"}.get(args.mode, "08:30")
         maintenant = datetime.fromisoformat(args.maintenant or f"{date}T{heure}").replace(tzinfo=PARIS)
         cle, pause = "dry-run", 0
         dossier_rapports = RACINE / "reports" / "exemple"
         dossier_donnees = RACINE / "data" / "exemple"
+        dossier_history = RACINE / "history" / "exemple"
     else:
         session = None
         maintenant = (datetime.fromisoformat(args.maintenant).replace(tzinfo=PARIS)
@@ -112,13 +123,14 @@ def main(argv: list[str] | None = None) -> int:
         cle, pause = os.environ.get("API_FOOTBALL_KEY", "").strip(), api["pause_entre_appels"]
         dossier_rapports = RACINE / "reports"
         dossier_donnees = RACINE / "data"
+        dossier_history = RACINE / "history"
         if args.sans_collecte:
             chemin = dossier_donnees / f"{date}.json"
             if not chemin.exists():
                 print(f"ERREUR : {chemin} introuvable.")
                 return 1
             donnees = json.loads(chemin.read_text(encoding="utf-8"))
-            md, _ = ecrire(analyser(donnees, cfg, maintenant), cfg, dossier_rapports)
+            md, _ = ecrire(analyser(donnees, cfg, maintenant, charger_bilan(dossier_history)), cfg, dossier_rapports)
             print(f"Rapport régénéré sans requête : {md.relative_to(RACINE)}")
             return 0
         if not cle:
@@ -127,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     chemin_donnees = dossier_donnees / f"{date}.json"
-    if args.dry_run and args.mode != "soir":
+    if args.dry_run and args.mode == "matin":
         donnees = nouvelles_donnees(date)  # le dry-run du matin repart toujours de zéro
     else:
         donnees = charger_donnees(chemin_donnees, date)
@@ -140,8 +152,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"{[p['mode'] for p in donnees['passages']]}).")
             return 0
 
-    budget = cfg["budget"]["soir" if mode == "soir" else "matin"]
-    client = ClientAPI(cle, budget=1 if mode == "verifier" else budget, url_base=api["url_base"],
+    budget = {"verifier": 1}.get(mode) or cfg["budget"].get(mode) or cfg["budget"]["matin"]
+    client = ClientAPI(cle, budget=budget, url_base=api["url_base"],
                        pause=pause, timeout=api["timeout"], reserve=api["reserve_quota"], session=session)
 
     if mode == "verifier":
@@ -151,12 +163,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERREUR : {exc}")
             return 1
 
+    memoire = Memoire(dossier_history, cfg.get("divisions") or {})
+    if args.dry_run and mode == "matin":
+        memoire.equipes, memoire.compos = {}, {}  # mémoire d'exemple repartie de zéro
+
+    if mode in ("matin", "suivi"):
+        # Résultats des jours précédents -> history/ + bilan (1 requête par jour à régler).
+        for a in suivre(client, cfg, date, dossier_rapports, dossier_history, memoire):
+            print(f"ALERTE : {a}")
+            donnees["alertes"].append(a)
+        if mode == "suivi":
+            memoire.sauver(date)
+            print(f"Suivi terminé : {(dossier_history / 'bilan.md').relative_to(RACINE)} "
+                  f"({client.appels} requêtes, reste aujourd'hui : {client.restant_jour})")
+            return 0
+
     log.info("Passage %s du %s (budget %d requêtes)", mode, date, budget)
-    collecter(client, cfg, donnees, mode, maintenant)
+    collecter(client, cfg, donnees, mode, maintenant, memoire)
+    memoire.sauver(date)
     dossier_donnees.mkdir(parents=True, exist_ok=True)
     chemin_donnees.write_text(json.dumps(donnees, ensure_ascii=False), encoding="utf-8")
 
-    rapport = analyser(donnees, cfg, maintenant)
+    rapport = analyser(donnees, cfg, maintenant, charger_bilan(dossier_history))
     md, js = ecrire(rapport, cfg, dossier_rapports)
     print(f"Rapport : {md.relative_to(RACINE)} et {js.relative_to(RACINE)}")
     print(f"{client.appels} requêtes utilisées, reste aujourd'hui : {client.restant_jour}")
