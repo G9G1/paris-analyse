@@ -42,16 +42,29 @@ def _marche_de(bet: dict, marches_cfg: dict) -> str | None:
     return None
 
 
-def cotes_moyennes(reponse_odds: list[dict], marches_cfg: dict) -> dict:
-    """Cote moyenne de chaque issue sur tous les bookmakers de la réponse /odds.
+GROUPES_COTES = GROUPES + [("1N", "12", "N2")]
 
-    Renvoie {"cotes": {code: cote}, "nb_bookmakers": {code: n}, "maj": date}.
+
+def cotes_moyennes(reponse_odds: list[dict], marches_cfg: dict, prefere: str | None = None) -> dict:
+    """Cote de chaque issue à partir de la réponse /odds (API-Football, jamais le site du bookmaker).
+
+    Par défaut : moyenne de tous les bookmakers. Si `prefere` (ex. "Betclic") fait partie des
+    bookmakers fournis par l'API, on prend SA cote, groupe d'issues par groupe d'issues (1/N/2,
+    chaque ligne de buts…) pour que la marge retirée reste celle d'un seul bookmaker.
+
+    Renvoie {"cotes": {code: cote}, "source": {code: "Betclic"|"moyenne"},
+             "nb_bookmakers": {code: n}, "bookmakers": [noms], "maj": date}.
     """
     valeurs: dict[str, list[float]] = {}
+    du_prefere: dict[str, float] = {}
+    noms: set[str] = set()
     maj = None
     for item in reponse_odds or []:
         maj = item.get("update") or maj
         for bk in item.get("bookmakers") or []:
+            nom = str(bk.get("name") or "")
+            noms.add(nom)
+            est_prefere = bool(prefere) and prefere.lower() in nom.lower()
             for bet in bk.get("bets") or []:
                 marche = _marche_de(bet, marches_cfg)
                 if not marche:
@@ -64,9 +77,19 @@ def cotes_moyennes(reponse_odds: list[dict], marches_cfg: dict) -> dict:
                         continue
                     if code and cote > 1.0:
                         valeurs.setdefault(code, []).append(cote)
+                        if est_prefere:
+                            du_prefere[code] = cote
+    cotes = {c: round(mean(l), 3) for c, l in valeurs.items()}
+    source = {c: "moyenne" for c in cotes}
+    for groupe in GROUPES_COTES:
+        if all(c in du_prefere for c in groupe):
+            for c in groupe:
+                cotes[c], source[c] = du_prefere[c], prefere
     return {
-        "cotes": {c: round(mean(l), 3) for c, l in valeurs.items()},
+        "cotes": cotes,
+        "source": source,
         "nb_bookmakers": {c: len(l) for c, l in valeurs.items()},
+        "bookmakers": sorted(noms),
         "maj": maj,
     }
 

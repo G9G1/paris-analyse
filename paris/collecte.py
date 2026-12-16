@@ -194,7 +194,8 @@ class Collecteur:
         data = self.appel("odds", fixture=int(fid))
         self.cotes_fraiches.add(fid)
         if data is not None:
-            c = cotes_moyennes(data.get("response") or [], self.cfg["marches_cotes"])
+            c = cotes_moyennes(data.get("response") or [], self.cfg["marches_cotes"],
+                               self.cfg.get("bookmaker_prefere"))
             if c["cotes"]:
                 self.d["cotes"][fid] = c
 
@@ -213,7 +214,7 @@ class Collecteur:
             par_match.setdefault(str(it["fixture"]["id"]), []).append(it)
         for fid, lst in par_match.items():
             if fid in self.d["matchs"]:
-                c = cotes_moyennes(lst, self.cfg["marches_cotes"])
+                c = cotes_moyennes(lst, self.cfg["marches_cotes"], self.cfg.get("bookmaker_prefere"))
                 if c["cotes"]:
                     self.d["cotes"][fid] = c
 

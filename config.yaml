@@ -381,6 +381,10 @@ suivi:
   # sans descendre sous ce facteur.
   facteur_min: 0.80
 
+# Bookmaker dont on prend la cote quand API-Football la fournit (sinon : moyenne des
+# bookmakers). Les cotes viennent toujours de l'API, jamais du site du bookmaker.
+bookmaker_prefere: "Betclic"
+
 # Noms des marchés dans l'endpoint /odds (les ids servent de secours).
 marches_cotes:
   resultat: { nom: "Match Winner", id: 1 }

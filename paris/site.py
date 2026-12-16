@@ -19,7 +19,7 @@ NOMS = [("securite", "🛡️", "Sécurité"), ("equilibre", "⚖️", "Équilib
 
 def _selection(s: dict) -> dict:
     return {k: s.get(k) for k in ("match_id", "heure", "match", "competition", "libelle", "code", "marche_betclic", "choix_betclic",
-                                   "proba", "cote", "etiquettes", "risque_surprise")}
+                                   "proba", "cote", "cote_source", "etiquettes", "risque_surprise")}
 
 
 def donnees_site(r: dict, cfg: dict, bilan: dict | None) -> dict:
@@ -56,6 +56,7 @@ def donnees_site(r: dict, cfg: dict, bilan: dict | None) -> dict:
     return {
         "date": r["date"], "genere_le": r["genere_le"], "passages": r["passages"], "alertes": r["alertes"],
         "corrections": r.get("corrections") or [], "nb_matchs": r["nb_matchs"], "nb_jouables": r["nb_jouables"],
+        "cotes_betclic": r.get("cotes_betclic"),
         "mise_par_combine": cfg["combines"].get("mise_par_combine", 5.0),
         "combines": combis, "top_solides": [_selection(s) for s in r["top_solides"]],
         "matchs": matchs, "bilan": b, "semaine": r.get("semaine"),
@@ -329,7 +330,8 @@ const tip = s => esc(esc(s));  // dataset décode une fois : on échappe deux fo
 document.getElementById("titre").innerHTML = `<span style="-webkit-text-fill-color:initial;color:initial">⚽</span> Mes paris du ${jj}`;
 document.getElementById("sous").textContent = `${D.nb_matchs} matchs suivis, ${D.nb_jouables} jouables — mis à jour le `
   + D.genere_le.slice(8, 10) + "/" + D.genere_le.slice(5, 7) + " à " + D.genere_le.slice(11, 16)
-  + (D.passages.length ? " (passage " + D.passages.map(p => p.mode).join(", ") + ")" : "");
+  + (D.passages.length ? " (passage " + D.passages.map(p => p.mode).join(", ") + ")" : "")
+  + (D.cotes_betclic ? ` · cotes Betclic pour ${D.cotes_betclic.avec} match${D.cotes_betclic.avec > 1 ? "s" : ""} sur ${D.cotes_betclic.total}` : "");
 
 // Compte à rebours jusqu'à la prochaine heure limite (premier match d'un combiné)
 function chrono() {
@@ -503,7 +505,7 @@ for (const [cle, x] of Object.entries(D.combines)) {
         <div>${esc(p.match)}</div><div class="doux">${esc(p.marche_betclic || "")}</div><div class="pari">${p.choix_betclic ? esc(p.choix_betclic) : sansReg(p.libelle)}</div>
         <div>${p.risque_surprise ? '<span class="badge b-risque">⚠️ risque surprise</span>' : ""}${(p.etiquettes || []).filter(e => e !== "SUSPECT").map(e => `<span class="badge b-${e.toLowerCase()}">${e}</span>`).join("")}<span class="doux">${pc(p.proba)} de chances</span></div>
         <div class="barre"><i data-largeur="${Math.round(p.proba * 100)}%"></i></div></div>
-      <div class="cote">${co(p.cote)}</div></label>`;
+      <div class="cote">${co(p.cote)}<div class="doux" style="font-size:11px;font-weight:600">${p.cote_source === "moyenne" ? "moyenne" : esc(p.cote_source || "")}</div></div></label>`;
   }
   h += `</div>`;
   // Deux courbes séparées (pas de double axe) : la chance baisse, le gain monte, match après match

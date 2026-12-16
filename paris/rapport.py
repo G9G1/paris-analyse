@@ -240,6 +240,8 @@ def generer_markdown(r: dict, cfg: dict) -> str:
         "",
         f"Généré le {r['genere_le'][:10]} à {r['genere_le'][11:16]} (heure de Paris) — passages : {passages or 'aucun'}.",
         f"{r['nb_matchs']} matchs suivis, {r['nb_jouables']} jouables (à venir et non « à éviter »).",
+        (f"Cotes Betclic (via API-Football) pour {r['cotes_betclic']['avec']} match(s) sur {r['cotes_betclic']['total']} avec cotes ; "
+         "les autres sont des moyennes de bookmakers." if r.get("cotes_betclic") else ""),
         "",
         "> **Tous les paris sont en temps réglementaire (t. rég)** : 90 minutes + arrêts de jeu, "
         "sans prolongation ni tirs au but (important pour les coupes).",
