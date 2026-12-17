@@ -1,17 +1,24 @@
 {
  "date": "2026-12-17",
- "genere_le": "2026-12-17T14:38+01:00",
+ "genere_le": "2026-12-17T21:16+01:00",
  "passages": [
   {
    "mode": "matin",
    "heure": "2026-12-17T14:38+01:00",
    "appels": 3,
    "restant_jour": 99
+  },
+  {
+   "mode": "tardif",
+   "heure": "2026-12-17T21:16+01:00",
+   "appels": 1,
+   "restant_jour": 99
   }
  ],
  "alertes": [
   "Suivi des résultats du 2026-12-16 impossible : Your account is suspended, check on https://dashboard.api-football.com.",
-  "Erreur API sur fixtures {'date': '2026-12-17', 'timezone': 'Europe/Paris'} : Your account is suspended, check on https://dashboard.api-football.com."
+  "Erreur API sur fixtures {'date': '2026-12-17', 'timezone': 'Europe/Paris'} : Your account is suspended, check on https://dashboard.api-football.com.",
+  "Pas de données du matin : passage complet avec le budget du soir."
  ],
  "corrections": [],
  "bilan_resume": null,
