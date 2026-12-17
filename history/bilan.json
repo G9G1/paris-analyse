@@ -1,0 +1,26 @@
+{
+ "jours": [],
+ "total": {
+  "n": 0,
+  "gagnes": 0,
+  "taux": null,
+  "attendu": null,
+  "roi": null
+ },
+ "categories": {
+  "etiquette": {},
+  "marche": {},
+  "type": {},
+  "competition": {}
+ },
+ "combines": {},
+ "euros": {
+  "mise": 0,
+  "retour": 0,
+  "net": 0,
+  "seances": 0,
+  "evolution": []
+ },
+ "corrections": [],
+ "resume": null
+}
