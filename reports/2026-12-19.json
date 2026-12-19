@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-19",
+ "genere_le": "2026-12-19T13:38+01:00",
+ "passages": [
+  {
+   "mode": "matin",
+   "heure": "2026-12-19T13:38+01:00",
+   "appels": 5,
+   "restant_jour": 99
+  }
+ ],
+ "alertes": [
+  "Suivi des résultats du 2026-12-18 impossible : Your account is suspended, check on https://dashboard.api-football.com.",
+  "Suivi des résultats du 2026-12-17 impossible : Free plans do not have access to this date, try from 2026-12-18 to 2026-12-20.",
+  "Suivi des résultats du 2026-12-16 impossible : Free plans do not have access to this date, try from 2026-12-18 to 2026-12-20.",
+  "Erreur API sur fixtures {'date': '2026-12-19', 'timezone': 'Europe/Paris'} : Your account is suspended, check on https://dashboard.api-football.com."
+ ],
+ "corrections": [],
+ "bilan_resume": null,
+ "nb_matchs": 0,
+ "nb_jouables": 0,
+ "cotes_betclic": {
+  "avec": 0,
+  "total": 0
+ },
+ "top_solides": [],
+ "top_value": [],
+ "combines": {
+  "securite": null,
+  "equilibre": null,
+  "audacieux": null,
+  "gros_coup": null
+ },
+ "matchs": [],
+ "semaine": {
+  "jouer": false,
+  "raison": "Pas assez de paris fiables aujourd'hui (0 combiné(s) sur 4, il en faut 3 dont le sécurité) : on garde les 20 €.",
+  "budget_seance": 20.0,
+  "seances_prevues": 1,
+  "lundi": "2026-12-14",
+  "semaine_pas_jouee": false,
+  "seances_jouees": 0,
+  "seance_numero": null,
+  "nb_combines": 0,
+  "programme": [
+   {
+    "date": "2026-12-19",
+    "jour": "samedi",
+    "nb_matchs": 0,
+    "score": 0,
+    "competitions": []
+   }
+  ]
+ }
+}
